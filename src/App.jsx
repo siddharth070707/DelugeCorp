@@ -1,3 +1,4 @@
+import Evaluation from "./Evaluation";
 import { useEffect, useState } from "react";
 import { MapContainer, TileLayer, CircleMarker, Popup } from "react-leaflet";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ReferenceLine, ResponsiveContainer, Legend } from "recharts";
@@ -112,10 +113,10 @@ export default function App() {
     
     <header>
       <div className="brand">
-        <div className="logo">F</div>
+        <img className="corporate-logo" src="/logo.svg" alt="DelugeCorp"/>
         <div>
-          <h1>Flood<span>IQ</span></h1>
-          <div className="small">HYDROLOGICAL INTELLIGENCE</div>
+          <h1>Deluge<span>Corp</span></h1>
+          <div className="small">PREDICT THE INEVITABLE</div>
         </div>
       </div>
       <div className="system-status">
@@ -162,6 +163,8 @@ export default function App() {
       <a href="#analytics">River analytics</a>
       <a href="#simulation">Simulation</a>
       <a href="#models">AI intelligence</a>
+<a href="#evaluation">Validation lab</a>
+
     </nav>
     
     <main id="overview">
@@ -205,6 +208,8 @@ export default function App() {
     
     </main>
     <ModelIntelligence />
+<Evaluation />
+
     <footer>
       <strong>DelugeCorp</strong> — Intelligent Flood Prediction System
       <p>Academic AI Mini Project | Random Forest &amp; LSTM</p>

@@ -3,19 +3,17 @@
 .venv/
 __pycache__/
 *.pyc
-
 # Frontend
 node_modules/
 dist/
-
 # Database and credentials
 *.sqlite3
 .env
 .env.*
 !.env.example
-
 # Temporary files
 frontend_backup/
 backend/model_backup/
 celerybeat-schedule*
 *.log
+.venv_old/

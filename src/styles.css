@@ -365,3 +365,73 @@ button {
 .track div {
   background: #3fb950 !important;
 }
+
+/* DELUGECORP V2 */
+.corporate-logo {
+  width:52px;
+  height:52px;
+  border-radius:12px;
+}
+
+.evaluation-v2 {
+  max-width:1500px;
+  margin:24px auto;
+  padding:20px;
+  color:#c9d1d9;
+}
+
+.evaluation-v2 section {
+  margin:16px 0;
+  background:#161b22;
+  border:1px solid #30363d;
+  border-radius:12px;
+  padding:20px;
+  min-width:0;
+}
+
+.evaluation-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+
+.matrix-image {
+  display:block;
+  width:100%;
+  max-width:550px;
+  margin:auto;
+  border-radius:10px;
+}
+
+.table-scroll {
+  overflow-x:auto;
+}
+
+.evaluation-v2 table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:13px;
+}
+
+.evaluation-v2 th,
+.evaluation-v2 td {
+  padding:12px;
+  border-bottom:1px solid #30363d;
+  text-align:left;
+}
+
+.evaluation-v2 th {
+  color:#3fb950;
+  background:#0d1117;
+}
+
+.evaluation-v2 tr:hover {
+  background:#21262d;
+}
+
+@media(max-width:850px) {
+  .evaluation-grid {
+    grid-template-columns:1fr;
+  }
+}
+
