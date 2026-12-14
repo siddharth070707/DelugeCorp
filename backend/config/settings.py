@@ -45,3 +45,13 @@ if EMAIL_HOST_USER:   # real email via SMTP (Gmail needs an App Password)
 else:                 # no credentials: print emails in the log
     EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
     DEFAULT_FROM_EMAIL = "alerts@floodwatch.local"
+
+# FloodIQ local development database
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": BASE_DIR / "db.sqlite3",
+    }
+}
+
+ALLOWED_HOSTS = ["localhost", "127.0.0.1"]

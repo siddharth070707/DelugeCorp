@@ -223,3 +223,14 @@ Data from [Open-Meteo](https://open-meteo.com) (ERA5 and Copernicus GloFAS). Map
 ## License
 
 Add a license of your choice (for example MIT) before publishing.
+
+## Attribution
+
+DelugeCorp is an independently developed adaptation of
+[FloodWatch-AI](https://github.com/anurag-2705/FloodWatch-AI)
+by Anurag Bhardwaj, distributed under the MIT License.
+
+DelugeCorp includes custom Random Forest and LSTM training,
+an enhanced dashboard, historical analysis and local deployment.
+
+This is an academic prototype, not an operational flood warning system.

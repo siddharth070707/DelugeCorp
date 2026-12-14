@@ -46,15 +46,15 @@ def _label(ratio):
     return "HIGH" if ratio >= ml.HIGH_AT else "MEDIUM" if ratio >= ml.MEDIUM_AT else "LOW"
 
 def _replay(st, df, i):
-    """Forecast issued on day i, using only data up to i (plus the actual next-3-day rain as a 'perfect rain forecast')."""
+    """Forecast issued on day i, using only data up to i (using a persistence-based rainfall forecast)."""
     W, H = ml.WINDOW, ml.HORIZON
     win, fut = df.iloc[i - W + 1: i + 1], df.iloc[i + 1: i + 1 + H]
-    q, risk, p = ml.predict(win.rain.tolist(), win.discharge.tolist(), st.danger_level, fut.rain.tolist())
+    q, risk, p = ml.predict(win.rain.tolist(), win.discharge.tolist(), st.danger_level, [float(win.rain.iloc[-1])] * H)
     rows = pd.concat([win, fut])
     return {"issue_date": str(df.date[i].date()), "forecast_date": str(fut.date.iloc[-1].date()),
             "series": [{"date": str(r.date.date()), "discharge": float(r.discharge)} for r in rows.itertuples()],
             "threshold": st.danger_level, "predicted_discharge": q, "predicted_risk": risk, "probability": p,
-            "actual_discharge": float(fut.discharge.iloc[-1]), "actual_risk": _label(float(fut.discharge.max()) / st.danger_level)}
+            "actual_discharge": float(fut.discharge.iloc[-1]), "actual_risk": _label(float(fut.discharge.iloc[-1]) / st.danger_level)}
 
 @api_view(["GET"])
 def replay(request, pk):
@@ -76,7 +76,7 @@ def replay_events(request, pk):
         if last is None or (r.date - last).days > 30: ev.append(r.Index)
         elif r.discharge > df.discharge[ev[-1]]: ev[-1] = r.Index
         last = r.date
-    cut = pd.Timestamp("2015-01-01"); big = lambda L: sorted(L, key=lambda i: -df.discharge[i])
+    cut = df.date.iloc[int(len(df) * 0.85)]; big = lambda L: sorted(L, key=lambda i: -df.discharge[i])
     pick = big([i for i in ev if df.date[i] >= cut])[:8] + big([i for i in ev if df.date[i] < cut])[:4]
     out = []
     for pk_i in pick:

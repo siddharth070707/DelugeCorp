@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { MapContainer, TileLayer, CircleMarker, Popup } from "react-leaflet";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ReferenceLine, ResponsiveContainer, Legend } from "recharts";
 
-const API = import.meta.env.VITE_API || "http://localhost:8000/api";
+const API = import.meta.env.VITE_API || "http://127.0.0.1:8000/api";
 const COLOR = { LOW: "#3fb27f", MEDIUM: "#e8b73a", HIGH: "#e5484d" };
 const get = (p) => fetch(API + p).then((r) => r.json());
 const post = (p, b) => fetch(API + p, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) });
@@ -41,8 +41,8 @@ function Replay({ id }) {
   const hit = (events || []).filter((e) => e.predicted !== "LOW").length;
   return (
     <section><h2>Replay past floods</h2>
-      <p className="small">Pick a real past date. The model sees only data up to that day and forecasts 3 days ahead. Rain forecast is assumed perfect (actual rain used).</p>
-      <div className="row"><input type="date" min="1984-02-01" max="2024-12-01" value={date} onChange={(e) => setDate(e.target.value)} /><button style={{ marginTop: 0 }} onClick={() => run(date)}>Replay this date</button></div>
+      <p className="small">Pick a real past date. The model sees only data up to that day and forecasts 3 days ahead. Rainfall is estimated using a persistence forecast.</p>
+      <div className="row"><input type="date" min="1997-01-14" max="2024-12-01" value={date} onChange={(e) => setDate(e.target.value)} /><button style={{ marginTop: 0 }} onClick={() => run(date)}>Replay this date</button></div>
       {err && <p className="small">{err}</p>}
       {r && <>
         <p>Predicted <Badge risk={r.predicted_risk} /> · Actual <Badge risk={r.actual_risk} /> · forecast {Math.round(r.predicted_discharge).toLocaleString()} vs actual {Math.round(r.actual_discharge).toLocaleString()} m³/s</p>
@@ -69,7 +69,7 @@ function WhatIf() {
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
   const run = async () => setOut(await (await post("/predict/", f)).json());
   return (
-    <section><h2>What-if simulator</h2>
+    <section><h2>Flood scenario simulator</h2><p className="small">Educational simulation using simplified rainfall and discharge inputs.</p>
       <div className="row"><label>River discharge (m³/s)<input type="number" value={f.discharge} onChange={set("discharge")} /></label>
         <label>Rain, last 3 days (mm)<input type="number" value={f.rain_3d} onChange={set("rain_3d")} /></label></div>
       <label>Forecast rain, next 3 days (mm)<input type="number" value={f.rain_next3} onChange={set("rain_next3")} /></label>
@@ -109,28 +109,157 @@ export default function App() {
   }, []);
   const cur = stations.find((s) => s.id === sel);
   return (<>
-    <header><h1>FloodWatch</h1><span className="small">Model {cur?.latest?.model_version || "v1"} · data from ERA5 + GloFAS</span></header>
-    <main>
+    
+    <header>
+      <div className="brand">
+        <div className="logo">F</div>
+        <div>
+          <h1>Flood<span>IQ</span></h1>
+          <div className="small">HYDROLOGICAL INTELLIGENCE</div>
+        </div>
+      </div>
+      <div className="system-status">
+        <span className="status-dot"></span>
+        Historical analysis mode
+      </div>
+    </header>
+
+    <div className="hero">
+      <div className="eyebrow">AI-POWERED FLOOD PREDICTION</div>
+      <h1>Flood Intelligence Center</h1>
+      <p>River discharge forecasting and flood risk analysis
+      powered by Random Forest and LSTM.</p>
+      <div className="notice">
+        Academic prototype — historical data, not a live warning system.
+      </div>
+    </div>
+
+    <div className="stats-grid">
+      <div className="stat">
+        <span>RIVER STATIONS</span>
+        <strong>{stations.length}</strong>
+        <small>Regional datasets</small>
+      </div>
+      <div className="stat">
+        <span>AI MODELS</span>
+        <strong>02</strong>
+        <small>Random Forest + LSTM</small>
+      </div>
+      <div className="stat">
+        <span>FORECAST HORIZON</span>
+        <strong>72h</strong>
+        <small>14-day historical input</small>
+      </div>
+      <div className="stat">
+        <span>HIGH RISK CLASSIFICATIONS</span>
+        <strong>{stations.filter(s => s.latest?.risk_level === "HIGH").length}</strong>
+        <small>Historical predictions only</small>
+      </div>
+    </div>
+
+    <nav className="navigation">
+      <a href="#overview">Overview</a>
+      <a href="#analytics">River analytics</a>
+      <a href="#simulation">Simulation</a>
+      <a href="#models">AI intelligence</a>
+    </nav>
+    
+    <main id="overview">
       <div style={{ display: "grid", gap: 16 }}>
-        <section><h2>Stations</h2>
-          <MapContainer center={[24, 82]} zoom={5} className="map">
-            <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" attribution="© OpenStreetMap" />
+        
+    <section>
+      <div className="eyebrow">GEOSPATIAL ANALYSIS</div>
+      <h2>River Monitoring Network</h2>
+      <p className="small">Select a river location to explore historical predictions.</p>
+      <div className="station-grid">
+        {stations.map(s => (
+          <button key={s.id}
+            className={"station-button " + (sel === s.id ? "selected" : "")}
+            onClick={() => setSel(s.id)}>
+            <strong>{s.name}</strong>
+            <small>{s.river}</small>
+            <Badge risk={s.latest?.risk_level} />
+          </button>
+        ))}
+      </div>
+    
+          <MapContainer center={[23, 81]} zoom={5} scrollWheelZoom={true} className="map">
+            <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" attribution="© OpenStreetMap contributors" />
             {stations.map((s) => (
               <CircleMarker key={s.id} center={[s.lat, s.lon]} radius={s.id === sel ? 14 : 10}
                 pathOptions={{ color: COLOR[s.latest?.risk_level] || "#8fa3bb", fillOpacity: 0.7 }} eventHandlers={{ click: () => setSel(s.id) }}>
                 <Popup>{s.name} ({s.river})<br />Risk: {s.latest?.risk_level || "no data"}</Popup>
               </CircleMarker>))}
           </MapContainer></section>
-        <section><h2>{cur ? `${cur.name}, ${cur.river}` : "Select a station"} {cur && <Badge risk={cur.latest?.risk_level} />}</h2>
+        <section id="analytics"><h2>{cur ? `${cur.name}, ${cur.river}` : "Select a station"} {cur && <Badge risk={cur.latest?.risk_level} />}</h2>
           {sel && <Chart id={sel} />}</section>
         {sel && <Replay id={sel} key={sel} />}
       </div>
       <div style={{ display: "grid", gap: 16, alignContent: "start" }}>
         <section><h2>Active alerts</h2>
-          {alerts.length === 0 && <p className="small">No alerts. All stations are below the warning threshold.</p>}
+          {alerts.length === 0 && <p className="small">No recorded alerts. Live monitoring is disabled.</p>}
           {alerts.map((a) => <div key={a.id} className="alert" style={{ borderColor: COLOR[a.severity] }}><Badge risk={a.severity} /> {a.message}<div className="small">{new Date(a.sent_at).toLocaleString()}</div></div>)}
         </section>
-        <WhatIf /><Subscribe stations={stations} />
+        <div id="simulation"><WhatIf /></div>
       </div>
-    </main></>);
+    
+    </main>
+    <ModelIntelligence />
+    <footer>
+      <strong>DelugeCorp</strong> — Intelligent Flood Prediction System
+      <p>Academic AI Mini Project | Random Forest &amp; LSTM</p>
+    </footer>
+    </>);
+    
+}
+
+function ModelIntelligence() {
+  const [metrics, setMetrics] = useState(null);
+
+  useEffect(() => {
+    fetch("/metrics.json")
+      .then(r => {
+        if (!r.ok) throw new Error("Metrics unavailable");
+        return r.json();
+      })
+      .then(setMetrics)
+      .catch(() => setMetrics(null));
+  }, []);
+
+  return (
+    <div id="models" className="model-section">
+      <div className="eyebrow">MACHINE LEARNING ANALYTICS</div>
+      <h2>AI Model Intelligence</h2>
+      <p className="small">Evaluation on held-out historical data.</p>
+      {metrics ? <div className="model-grid">
+        <section>
+          <div className="eyebrow">CLASSIFICATION ENGINE</div>
+          <h2>Random Forest</h2>
+          {Object.entries(metrics.random_forest).map(([k,v]) => (
+            <div className="metric" key={k}>
+              <div className="metric-label">
+                <span>{k.toUpperCase()}</span>
+                <strong>{(v*100).toFixed(2)}%</strong>
+              </div>
+              <div className="track">
+                <div style={{width: (v*100)+"%"}} />
+              </div>
+            </div>
+          ))}
+        </section>
+        <section>
+          <div className="eyebrow">FORECASTING ENGINE</div>
+          <h2>Long Short-Term Memory</h2>
+          <div className="model-score">
+            {metrics.lstm.r2.toFixed(4)}
+          </div>
+          <p className="small">R² regression score</p>
+          <p>MAE: {metrics.lstm.mae.toFixed(2)} m³/s</p>
+          <p>RMSE: {metrics.lstm.rmse.toFixed(2)} m³/s</p>
+          <p>Test samples: {metrics.samples.test.toLocaleString()}</p>
+        </section>
+      </div> : <p>Evaluation metrics unavailable.</p>}
+      <p className="small">These metrics do not establish operational flood warning reliability.</p>
+    </div>
+  );
 }

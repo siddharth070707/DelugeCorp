@@ -1,0 +1,8 @@
+[
+  {"slug":"ganga_varanasi","name":"Varanasi","river":"Ganga","lat":25.3176,"lon":83.0062},
+  {"slug":"yamuna_delhi","name":"Delhi","river":"Yamuna","lat":28.6562,"lon":77.2500},
+  {"slug":"brahmaputra_guwahati","name":"Guwahati","river":"Brahmaputra","lat":26.1800,"lon":91.7400},
+  {"slug":"godavari_rajahmundry","name":"Rajahmundry","river":"Godavari","lat":17.0005,"lon":81.7700},
+  {"slug":"krishna_vijayawada","name":"Vijayawada","river":"Krishna","lat":16.5100,"lon":80.6100},
+  {"slug":"mahanadi_cuttack","name":"Cuttack","river":"Mahanadi","lat":20.4800,"lon":85.8800}
+]
