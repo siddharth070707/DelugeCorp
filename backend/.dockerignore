@@ -1,0 +1,9 @@
+__pycache__
+**/__pycache__
+*.pyc
+*.sqlite3
+.env
+.env.*
+model_backup/
+ml_candidates/
+celerybeat-schedule*
