@@ -1,3 +1,4 @@
+import ModelComparison from "./ModelComparison";
 import Evaluation from "./Evaluation";
 import { useEffect, useState } from "react";
 import { MapContainer, TileLayer, CircleMarker, Popup } from "react-leaflet";
@@ -209,6 +210,7 @@ export default function App() {
     </main>
     <ModelIntelligence />
 <Evaluation />
+<ModelComparison />
 
     <footer>
       <strong>DelugeCorp</strong> — Intelligent Flood Prediction System

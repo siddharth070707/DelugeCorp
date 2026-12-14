@@ -435,3 +435,55 @@ button {
   }
 }
 
+
+/* DELUGECORP MODEL EVOLUTION */
+.model-comparison {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 14px;
+  padding: 24px;
+  margin: 24px 0;
+  color: #e6edf3;
+}
+.comparison-tag {
+  color: #3fb950;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+.comparison-grid article {
+  background: #0d1117;
+  border: 1px solid #30363d;
+  padding: 20px;
+  border-radius: 10px;
+}
+.comparison-grid h2 {
+  color: #3fb950;
+  font-size: 32px;
+  margin: 12px 0;
+}
+.comparison-grid small {
+  color: #8b949e;
+  letter-spacing: 1px;
+}
+.model-comparison table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.model-comparison th,
+.model-comparison td {
+  padding: 14px;
+  border-bottom: 1px solid #30363d;
+  text-align: left;
+}
+.comparison-note {
+  color: #8b949e;
+  font-size: 12px;
+  margin-top: 20px;
+}
