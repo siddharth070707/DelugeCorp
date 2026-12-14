@@ -17,3 +17,5 @@ backend/model_backup/
 celerybeat-schedule*
 *.log
 .venv_old/
+
+backend/ml_candidates/

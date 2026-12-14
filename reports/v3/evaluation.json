@@ -1,0 +1,3440 @@
+{
+  "samples": 9198,
+  "classes": [
+    "LOW",
+    "MEDIUM",
+    "HIGH"
+  ],
+  "confusion_matrix": [
+    [
+      7644,
+      300,
+      202
+    ],
+    [
+      117,
+      206,
+      113
+    ],
+    [
+      121,
+      95,
+      400
+    ]
+  ],
+  "classification_report": {
+    "LOW": {
+      "precision": 0.9698046181172292,
+      "recall": 0.9383746624109993,
+      "f1-score": 0.9538307961068131,
+      "support": 8146.0
+    },
+    "MEDIUM": {
+      "precision": 0.3427620632279534,
+      "recall": 0.4724770642201835,
+      "f1-score": 0.39729990356798456,
+      "support": 436.0
+    },
+    "HIGH": {
+      "precision": 0.5594405594405595,
+      "recall": 0.6493506493506493,
+      "f1-score": 0.6010518407212622,
+      "support": 616.0
+    },
+    "accuracy": 0.8969341161121983,
+    "macro avg": {
+      "precision": 0.6240024135952473,
+      "recall": 0.6867341253272774,
+      "f1-score": 0.6507275134653533,
+      "support": 9198.0
+    },
+    "weighted avg": {
+      "precision": 0.9125992675979258,
+      "recall": 0.8969341161121983,
+      "f1-score": 0.903824348437273,
+      "support": 9198.0
+    }
+  },
+  "stations": [
+    {
+      "station": "brahmaputra_guwahati",
+      "samples": 1533,
+      "mae": 2.523637432346761,
+      "baseline_mae": 2.2785127201565554,
+      "r2": 0.6723330885507711,
+      "accuracy": 0.9171559034572733
+    },
+    {
+      "station": "ganga_varanasi",
+      "samples": 1533,
+      "mae": 573.6509183350405,
+      "baseline_mae": 421.0002413568168,
+      "r2": 0.942864005501813,
+      "accuracy": 0.9452054794520548
+    },
+    {
+      "station": "godavari_rajahmundry",
+      "samples": 1533,
+      "mae": 0.3968231517784127,
+      "baseline_mae": 0.5060665362035225,
+      "r2": 0.24669577232038598,
+      "accuracy": 0.857795172863666
+    },
+    {
+      "station": "krishna_vijayawada",
+      "samples": 1533,
+      "mae": 3.977757593619614,
+      "baseline_mae": 4.64754076973255,
+      "r2": 0.47196297734705006,
+      "accuracy": 0.923679060665362
+    },
+    {
+      "station": "mahanadi_cuttack",
+      "samples": 1533,
+      "mae": 679.0305175575709,
+      "baseline_mae": 528.2077951728637,
+      "r2": 0.8202549472556246,
+      "accuracy": 0.9360730593607306
+    },
+    {
+      "station": "yamuna_delhi",
+      "samples": 1533,
+      "mae": 0.47035603322239383,
+      "baseline_mae": 0.536836268754077,
+      "r2": 0.11436401396098184,
+      "accuracy": 0.8016960208741031
+    }
+  ],
+  "data_quality": [
+    {
+      "station": "brahmaputra_guwahati",
+      "records": 10227,
+      "missing_values": 0,
+      "duplicate_dates": 0,
+      "negative_rain": 0,
+      "negative_discharge": 0,
+      "date_gaps": 0,
+      "start": "1997-01-01",
+      "end": "2024-12-31"
+    },
+    {
+      "station": "ganga_varanasi",
+      "records": 10227,
+      "missing_values": 0,
+      "duplicate_dates": 0,
+      "negative_rain": 0,
+      "negative_discharge": 0,
+      "date_gaps": 0,
+      "start": "1997-01-01",
+      "end": "2024-12-31"
+    },
+    {
+      "station": "godavari_rajahmundry",
+      "records": 10227,
+      "missing_values": 0,
+      "duplicate_dates": 0,
+      "negative_rain": 0,
+      "negative_discharge": 0,
+      "date_gaps": 0,
+      "start": "1997-01-01",
+      "end": "2024-12-31"
+    },
+    {
+      "station": "krishna_vijayawada",
+      "records": 10227,
+      "missing_values": 0,
+      "duplicate_dates": 0,
+      "negative_rain": 0,
+      "negative_discharge": 0,
+      "date_gaps": 0,
+      "start": "1997-01-01",
+      "end": "2024-12-31"
+    },
+    {
+      "station": "mahanadi_cuttack",
+      "records": 10227,
+      "missing_values": 0,
+      "duplicate_dates": 0,
+      "negative_rain": 0,
+      "negative_discharge": 0,
+      "date_gaps": 0,
+      "start": "1997-01-01",
+      "end": "2024-12-31"
+    },
+    {
+      "station": "yamuna_delhi",
+      "records": 10227,
+      "missing_values": 0,
+      "duplicate_dates": 0,
+      "negative_rain": 0,
+      "negative_discharge": 0,
+      "date_gaps": 0,
+      "start": "1997-01-01",
+      "end": "2024-12-31"
+    }
+  ],
+  "series": {
+    "brahmaputra_guwahati": [
+      {
+        "date": "2024-10-03",
+        "actual": 9.14,
+        "predicted": 11.98,
+        "baseline": 8.75
+      },
+      {
+        "date": "2024-10-04",
+        "actual": 17.54,
+        "predicted": 11.55,
+        "baseline": 8.55
+      },
+      {
+        "date": "2024-10-05",
+        "actual": 25.42,
+        "predicted": 11.67,
+        "baseline": 8.59
+      },
+      {
+        "date": "2024-10-06",
+        "actual": 50.29,
+        "predicted": 12.58,
+        "baseline": 9.14
+      },
+      {
+        "date": "2024-10-07",
+        "actual": 27.31,
+        "predicted": 19.52,
+        "baseline": 17.54
+      },
+      {
+        "date": "2024-10-08",
+        "actual": 14.67,
+        "predicted": 23.57,
+        "baseline": 25.42
+      },
+      {
+        "date": "2024-10-09",
+        "actual": 13.45,
+        "predicted": 36.63,
+        "baseline": 50.29
+      },
+      {
+        "date": "2024-10-10",
+        "actual": 11.45,
+        "predicted": 21.23,
+        "baseline": 27.31
+      },
+      {
+        "date": "2024-10-11",
+        "actual": 8.82,
+        "predicted": 14.68,
+        "baseline": 14.67
+      },
+      {
+        "date": "2024-10-12",
+        "actual": 8.02,
+        "predicted": 16.61,
+        "baseline": 13.45
+      },
+      {
+        "date": "2024-10-13",
+        "actual": 7.73,
+        "predicted": 15.64,
+        "baseline": 11.45
+      },
+      {
+        "date": "2024-10-14",
+        "actual": 7.02,
+        "predicted": 12.59,
+        "baseline": 8.82
+      },
+      {
+        "date": "2024-10-15",
+        "actual": 6.28,
+        "predicted": 11.44,
+        "baseline": 8.02
+      },
+      {
+        "date": "2024-10-16",
+        "actual": 6.08,
+        "predicted": 10.69,
+        "baseline": 7.73
+      },
+      {
+        "date": "2024-10-17",
+        "actual": 5.9,
+        "predicted": 9.45,
+        "baseline": 7.02
+      },
+      {
+        "date": "2024-10-18",
+        "actual": 5.84,
+        "predicted": 9.24,
+        "baseline": 6.28
+      },
+      {
+        "date": "2024-10-19",
+        "actual": 5.41,
+        "predicted": 9.02,
+        "baseline": 6.08
+      },
+      {
+        "date": "2024-10-20",
+        "actual": 4.64,
+        "predicted": 8.6,
+        "baseline": 5.9
+      },
+      {
+        "date": "2024-10-21",
+        "actual": 4.16,
+        "predicted": 8.06,
+        "baseline": 5.84
+      },
+      {
+        "date": "2024-10-22",
+        "actual": 3.94,
+        "predicted": 7.15,
+        "baseline": 5.41
+      },
+      {
+        "date": "2024-10-23",
+        "actual": 3.66,
+        "predicted": 6.04,
+        "baseline": 4.64
+      },
+      {
+        "date": "2024-10-24",
+        "actual": 4.04,
+        "predicted": 5.47,
+        "baseline": 4.16
+      },
+      {
+        "date": "2024-10-25",
+        "actual": 6.41,
+        "predicted": 5.11,
+        "baseline": 3.94
+      },
+      {
+        "date": "2024-10-26",
+        "actual": 5.03,
+        "predicted": 5.33,
+        "baseline": 3.66
+      },
+      {
+        "date": "2024-10-27",
+        "actual": 4.16,
+        "predicted": 6.01,
+        "baseline": 4.04
+      },
+      {
+        "date": "2024-10-28",
+        "actual": 3.6,
+        "predicted": 7.84,
+        "baseline": 6.41
+      },
+      {
+        "date": "2024-10-29",
+        "actual": 3.21,
+        "predicted": 5.82,
+        "baseline": 5.03
+      },
+      {
+        "date": "2024-10-30",
+        "actual": 4.62,
+        "predicted": 4.82,
+        "baseline": 4.16
+      },
+      {
+        "date": "2024-10-31",
+        "actual": 4.14,
+        "predicted": 4.45,
+        "baseline": 3.6
+      },
+      {
+        "date": "2024-11-01",
+        "actual": 3.01,
+        "predicted": 5.06,
+        "baseline": 3.21
+      },
+      {
+        "date": "2024-11-02",
+        "actual": 2.66,
+        "predicted": 6.5,
+        "baseline": 4.62
+      },
+      {
+        "date": "2024-11-03",
+        "actual": 2.36,
+        "predicted": 5.73,
+        "baseline": 4.14
+      },
+      {
+        "date": "2024-11-04",
+        "actual": 1.99,
+        "predicted": 3.78,
+        "baseline": 3.01
+      },
+      {
+        "date": "2024-11-05",
+        "actual": 1.82,
+        "predicted": 3.54,
+        "baseline": 2.66
+      },
+      {
+        "date": "2024-11-06",
+        "actual": 1.67,
+        "predicted": 3.41,
+        "baseline": 2.36
+      },
+      {
+        "date": "2024-11-07",
+        "actual": 1.54,
+        "predicted": 3.09,
+        "baseline": 1.99
+      },
+      {
+        "date": "2024-11-08",
+        "actual": 1.42,
+        "predicted": 2.88,
+        "baseline": 1.82
+      },
+      {
+        "date": "2024-11-09",
+        "actual": 1.3,
+        "predicted": 2.62,
+        "baseline": 1.67
+      },
+      {
+        "date": "2024-11-10",
+        "actual": 1.2,
+        "predicted": 2.27,
+        "baseline": 1.54
+      },
+      {
+        "date": "2024-11-11",
+        "actual": 1.09,
+        "predicted": 2.06,
+        "baseline": 1.42
+      },
+      {
+        "date": "2024-11-12",
+        "actual": 0.99,
+        "predicted": 1.89,
+        "baseline": 1.3
+      },
+      {
+        "date": "2024-11-13",
+        "actual": 0.89,
+        "predicted": 1.75,
+        "baseline": 1.2
+      },
+      {
+        "date": "2024-11-14",
+        "actual": 0.8,
+        "predicted": 1.59,
+        "baseline": 1.09
+      },
+      {
+        "date": "2024-11-15",
+        "actual": 0.73,
+        "predicted": 1.78,
+        "baseline": 0.99
+      },
+      {
+        "date": "2024-11-16",
+        "actual": 0.66,
+        "predicted": 1.11,
+        "baseline": 0.89
+      },
+      {
+        "date": "2024-11-17",
+        "actual": 0.64,
+        "predicted": 0.93,
+        "baseline": 0.8
+      },
+      {
+        "date": "2024-11-18",
+        "actual": 0.63,
+        "predicted": 0.85,
+        "baseline": 0.73
+      },
+      {
+        "date": "2024-11-19",
+        "actual": 0.63,
+        "predicted": 1.05,
+        "baseline": 0.66
+      },
+      {
+        "date": "2024-11-20",
+        "actual": 0.63,
+        "predicted": 0.73,
+        "baseline": 0.64
+      },
+      {
+        "date": "2024-11-21",
+        "actual": 0.63,
+        "predicted": 0.71,
+        "baseline": 0.63
+      },
+      {
+        "date": "2024-11-22",
+        "actual": 0.62,
+        "predicted": 0.7,
+        "baseline": 0.63
+      },
+      {
+        "date": "2024-11-23",
+        "actual": 0.65,
+        "predicted": 0.7,
+        "baseline": 0.63
+      },
+      {
+        "date": "2024-11-24",
+        "actual": 0.71,
+        "predicted": 0.7,
+        "baseline": 0.63
+      },
+      {
+        "date": "2024-11-25",
+        "actual": 0.78,
+        "predicted": 1.18,
+        "baseline": 0.62
+      },
+      {
+        "date": "2024-11-26",
+        "actual": 0.72,
+        "predicted": 0.82,
+        "baseline": 0.65
+      },
+      {
+        "date": "2024-11-27",
+        "actual": 0.68,
+        "predicted": 1.07,
+        "baseline": 0.71
+      },
+      {
+        "date": "2024-11-28",
+        "actual": 0.66,
+        "predicted": 0.81,
+        "baseline": 0.78
+      },
+      {
+        "date": "2024-11-29",
+        "actual": 0.64,
+        "predicted": 0.82,
+        "baseline": 0.72
+      },
+      {
+        "date": "2024-11-30",
+        "actual": 0.63,
+        "predicted": 0.73,
+        "baseline": 0.68
+      },
+      {
+        "date": "2024-12-01",
+        "actual": 0.63,
+        "predicted": 0.73,
+        "baseline": 0.66
+      },
+      {
+        "date": "2024-12-02",
+        "actual": 0.62,
+        "predicted": 0.72,
+        "baseline": 0.64
+      },
+      {
+        "date": "2024-12-03",
+        "actual": 0.57,
+        "predicted": 0.71,
+        "baseline": 0.63
+      },
+      {
+        "date": "2024-12-04",
+        "actual": 0.55,
+        "predicted": 0.71,
+        "baseline": 0.63
+      },
+      {
+        "date": "2024-12-05",
+        "actual": 0.54,
+        "predicted": 0.7,
+        "baseline": 0.62
+      },
+      {
+        "date": "2024-12-06",
+        "actual": 0.54,
+        "predicted": 0.65,
+        "baseline": 0.57
+      },
+      {
+        "date": "2024-12-07",
+        "actual": 0.54,
+        "predicted": 0.96,
+        "baseline": 0.55
+      },
+      {
+        "date": "2024-12-08",
+        "actual": 0.53,
+        "predicted": 0.73,
+        "baseline": 0.54
+      },
+      {
+        "date": "2024-12-09",
+        "actual": 0.53,
+        "predicted": 0.64,
+        "baseline": 0.54
+      },
+      {
+        "date": "2024-12-10",
+        "actual": 0.53,
+        "predicted": 0.87,
+        "baseline": 0.54
+      },
+      {
+        "date": "2024-12-11",
+        "actual": 0.53,
+        "predicted": 0.54,
+        "baseline": 0.53
+      },
+      {
+        "date": "2024-12-12",
+        "actual": 0.52,
+        "predicted": 0.55,
+        "baseline": 0.53
+      },
+      {
+        "date": "2024-12-13",
+        "actual": 0.52,
+        "predicted": 0.71,
+        "baseline": 0.53
+      },
+      {
+        "date": "2024-12-14",
+        "actual": 0.52,
+        "predicted": 0.65,
+        "baseline": 0.53
+      },
+      {
+        "date": "2024-12-15",
+        "actual": 0.52,
+        "predicted": 0.56,
+        "baseline": 0.52
+      },
+      {
+        "date": "2024-12-16",
+        "actual": 0.52,
+        "predicted": 0.56,
+        "baseline": 0.52
+      },
+      {
+        "date": "2024-12-17",
+        "actual": 0.52,
+        "predicted": 0.57,
+        "baseline": 0.52
+      },
+      {
+        "date": "2024-12-18",
+        "actual": 0.52,
+        "predicted": 0.57,
+        "baseline": 0.52
+      },
+      {
+        "date": "2024-12-19",
+        "actual": 0.51,
+        "predicted": 0.58,
+        "baseline": 0.52
+      },
+      {
+        "date": "2024-12-20",
+        "actual": 0.51,
+        "predicted": 0.58,
+        "baseline": 0.52
+      },
+      {
+        "date": "2024-12-21",
+        "actual": 0.51,
+        "predicted": 0.56,
+        "baseline": 0.52
+      },
+      {
+        "date": "2024-12-22",
+        "actual": 0.51,
+        "predicted": 0.55,
+        "baseline": 0.51
+      },
+      {
+        "date": "2024-12-23",
+        "actual": 0.5,
+        "predicted": 0.63,
+        "baseline": 0.51
+      },
+      {
+        "date": "2024-12-24",
+        "actual": 0.5,
+        "predicted": 0.53,
+        "baseline": 0.51
+      },
+      {
+        "date": "2024-12-25",
+        "actual": 0.5,
+        "predicted": 0.53,
+        "baseline": 0.51
+      },
+      {
+        "date": "2024-12-26",
+        "actual": 0.5,
+        "predicted": 0.52,
+        "baseline": 0.5
+      },
+      {
+        "date": "2024-12-27",
+        "actual": 0.5,
+        "predicted": 0.51,
+        "baseline": 0.5
+      },
+      {
+        "date": "2024-12-28",
+        "actual": 0.49,
+        "predicted": 0.5,
+        "baseline": 0.5
+      },
+      {
+        "date": "2024-12-29",
+        "actual": 0.49,
+        "predicted": 0.5,
+        "baseline": 0.5
+      },
+      {
+        "date": "2024-12-30",
+        "actual": 0.49,
+        "predicted": 0.5,
+        "baseline": 0.5
+      },
+      {
+        "date": "2024-12-31",
+        "actual": 0.49,
+        "predicted": 0.49,
+        "baseline": 0.49
+      }
+    ],
+    "ganga_varanasi": [
+      {
+        "date": "2024-10-03",
+        "actual": 12386.96,
+        "predicted": 14154.5,
+        "baseline": 14353.9
+      },
+      {
+        "date": "2024-10-04",
+        "actual": 11747.98,
+        "predicted": 13496.13,
+        "baseline": 13644.84
+      },
+      {
+        "date": "2024-10-05",
+        "actual": 11065.24,
+        "predicted": 12868.54,
+        "baseline": 13000.69
+      },
+      {
+        "date": "2024-10-06",
+        "actual": 10302.86,
+        "predicted": 12235.88,
+        "baseline": 12386.96
+      },
+      {
+        "date": "2024-10-07",
+        "actual": 9570.94,
+        "predicted": 11449.6,
+        "baseline": 11747.98
+      },
+      {
+        "date": "2024-10-08",
+        "actual": 8850.16,
+        "predicted": 10901.49,
+        "baseline": 11065.24
+      },
+      {
+        "date": "2024-10-09",
+        "actual": 8183.65,
+        "predicted": 10328.61,
+        "baseline": 10302.86
+      },
+      {
+        "date": "2024-10-10",
+        "actual": 7549.92,
+        "predicted": 9442.82,
+        "baseline": 9570.94
+      },
+      {
+        "date": "2024-10-11",
+        "actual": 6981.33,
+        "predicted": 8745.64,
+        "baseline": 8850.16
+      },
+      {
+        "date": "2024-10-12",
+        "actual": 6440.69,
+        "predicted": 8832.76,
+        "baseline": 8183.65
+      },
+      {
+        "date": "2024-10-13",
+        "actual": 5955.62,
+        "predicted": 7542.95,
+        "baseline": 7549.92
+      },
+      {
+        "date": "2024-10-14",
+        "actual": 5494.41,
+        "predicted": 7099.91,
+        "baseline": 6981.33
+      },
+      {
+        "date": "2024-10-15",
+        "actual": 5068.91,
+        "predicted": 6628.54,
+        "baseline": 6440.69
+      },
+      {
+        "date": "2024-10-16",
+        "actual": 4676.35,
+        "predicted": 6198.08,
+        "baseline": 5955.62
+      },
+      {
+        "date": "2024-10-17",
+        "actual": 4334.11,
+        "predicted": 5796.74,
+        "baseline": 5494.41
+      },
+      {
+        "date": "2024-10-18",
+        "actual": 4016.91,
+        "predicted": 5363.46,
+        "baseline": 5068.91
+      },
+      {
+        "date": "2024-10-19",
+        "actual": 3740.11,
+        "predicted": 5059.65,
+        "baseline": 4676.35
+      },
+      {
+        "date": "2024-10-20",
+        "actual": 3498.45,
+        "predicted": 4713.1,
+        "baseline": 4334.11
+      },
+      {
+        "date": "2024-10-21",
+        "actual": 3295.1,
+        "predicted": 4366.16,
+        "baseline": 4016.91
+      },
+      {
+        "date": "2024-10-22",
+        "actual": 3110.72,
+        "predicted": 4106.54,
+        "baseline": 3740.11
+      },
+      {
+        "date": "2024-10-23",
+        "actual": 2943.42,
+        "predicted": 3894.49,
+        "baseline": 3498.45
+      },
+      {
+        "date": "2024-10-24",
+        "actual": 2791.54,
+        "predicted": 3666.67,
+        "baseline": 3295.1
+      },
+      {
+        "date": "2024-10-25",
+        "actual": 2659.73,
+        "predicted": 3472.71,
+        "baseline": 3110.72
+      },
+      {
+        "date": "2024-10-26",
+        "actual": 2534.13,
+        "predicted": 3278.24,
+        "baseline": 2943.42
+      },
+      {
+        "date": "2024-10-27",
+        "actual": 2414.46,
+        "predicted": 3224.73,
+        "baseline": 2791.54
+      },
+      {
+        "date": "2024-10-28",
+        "actual": 2300.44,
+        "predicted": 2941.62,
+        "baseline": 2659.73
+      },
+      {
+        "date": "2024-10-29",
+        "actual": 2191.81,
+        "predicted": 2805.79,
+        "baseline": 2534.13
+      },
+      {
+        "date": "2024-10-30",
+        "actual": 2093.11,
+        "predicted": 3002.5,
+        "baseline": 2414.46
+      },
+      {
+        "date": "2024-10-31",
+        "actual": 2003.47,
+        "predicted": 2831.51,
+        "baseline": 2300.44
+      },
+      {
+        "date": "2024-11-01",
+        "actual": 1930.97,
+        "predicted": 2439.01,
+        "baseline": 2191.81
+      },
+      {
+        "date": "2024-11-02",
+        "actual": 1869.68,
+        "predicted": 2339.39,
+        "baseline": 2093.11
+      },
+      {
+        "date": "2024-11-03",
+        "actual": 1814.52,
+        "predicted": 2248.56,
+        "baseline": 2003.47
+      },
+      {
+        "date": "2024-11-04",
+        "actual": 1769.11,
+        "predicted": 2174.78,
+        "baseline": 1930.97
+      },
+      {
+        "date": "2024-11-05",
+        "actual": 1728.82,
+        "predicted": 2113.43,
+        "baseline": 1869.68
+      },
+      {
+        "date": "2024-11-06",
+        "actual": 1693.34,
+        "predicted": 2056.83,
+        "baseline": 1814.52
+      },
+      {
+        "date": "2024-11-07",
+        "actual": 1662.41,
+        "predicted": 2032.17,
+        "baseline": 1769.11
+      },
+      {
+        "date": "2024-11-08",
+        "actual": 1632.05,
+        "predicted": 1967.01,
+        "baseline": 1728.82
+      },
+      {
+        "date": "2024-11-09",
+        "actual": 1605.94,
+        "predicted": 1928.43,
+        "baseline": 1693.34
+      },
+      {
+        "date": "2024-11-10",
+        "actual": 1580.25,
+        "predicted": 1891.64,
+        "baseline": 1662.41
+      },
+      {
+        "date": "2024-11-11",
+        "actual": 1558.55,
+        "predicted": 1920.12,
+        "baseline": 1632.05
+      },
+      {
+        "date": "2024-11-12",
+        "actual": 1533.62,
+        "predicted": 1842.56,
+        "baseline": 1605.94
+      },
+      {
+        "date": "2024-11-13",
+        "actual": 1509.08,
+        "predicted": 1797.49,
+        "baseline": 1580.25
+      },
+      {
+        "date": "2024-11-14",
+        "actual": 1484.94,
+        "predicted": 1740.66,
+        "baseline": 1558.55
+      },
+      {
+        "date": "2024-11-15",
+        "actual": 1464.55,
+        "predicted": 1714.13,
+        "baseline": 1533.62
+      },
+      {
+        "date": "2024-11-16",
+        "actual": 1444.44,
+        "predicted": 1688.02,
+        "baseline": 1509.08
+      },
+      {
+        "date": "2024-11-17",
+        "actual": 1427.89,
+        "predicted": 1662.16,
+        "baseline": 1484.94
+      },
+      {
+        "date": "2024-11-18",
+        "actual": 1408.29,
+        "predicted": 1639.68,
+        "baseline": 1464.55
+      },
+      {
+        "date": "2024-11-19",
+        "actual": 1385.76,
+        "predicted": 1617.21,
+        "baseline": 1444.44
+      },
+      {
+        "date": "2024-11-20",
+        "actual": 1366.73,
+        "predicted": 1597.53,
+        "baseline": 1427.89
+      },
+      {
+        "date": "2024-11-21",
+        "actual": 1347.96,
+        "predicted": 1574.36,
+        "baseline": 1408.29
+      },
+      {
+        "date": "2024-11-22",
+        "actual": 1329.45,
+        "predicted": 1549.51,
+        "baseline": 1385.76
+      },
+      {
+        "date": "2024-11-23",
+        "actual": 1308.18,
+        "predicted": 1528.07,
+        "baseline": 1366.73
+      },
+      {
+        "date": "2024-11-24",
+        "actual": 1293.2,
+        "predicted": 1506.69,
+        "baseline": 1347.96
+      },
+      {
+        "date": "2024-11-25",
+        "actual": 1275.44,
+        "predicted": 1482.87,
+        "baseline": 1329.45
+      },
+      {
+        "date": "2024-11-26",
+        "actual": 1260.83,
+        "predicted": 1458.2,
+        "baseline": 1308.18
+      },
+      {
+        "date": "2024-11-27",
+        "actual": 1246.38,
+        "predicted": 1439.68,
+        "baseline": 1293.2
+      },
+      {
+        "date": "2024-11-28",
+        "actual": 1234.95,
+        "predicted": 1419.21,
+        "baseline": 1275.44
+      },
+      {
+        "date": "2024-11-29",
+        "actual": 1226.44,
+        "predicted": 1401.86,
+        "baseline": 1260.83
+      },
+      {
+        "date": "2024-11-30",
+        "actual": 1217.99,
+        "predicted": 1384.74,
+        "baseline": 1246.38
+      },
+      {
+        "date": "2024-12-01",
+        "actual": 1212.39,
+        "predicted": 1370.61,
+        "baseline": 1234.95
+      },
+      {
+        "date": "2024-12-02",
+        "actual": 1204.04,
+        "predicted": 1359.33,
+        "baseline": 1226.44
+      },
+      {
+        "date": "2024-12-03",
+        "actual": 1195.74,
+        "predicted": 1348.27,
+        "baseline": 1217.99
+      },
+      {
+        "date": "2024-12-04",
+        "actual": 1184.77,
+        "predicted": 1340.2,
+        "baseline": 1212.39
+      },
+      {
+        "date": "2024-12-05",
+        "actual": 1176.61,
+        "predicted": 1329.85,
+        "baseline": 1204.04
+      },
+      {
+        "date": "2024-12-06",
+        "actual": 1168.5,
+        "predicted": 1319.97,
+        "baseline": 1195.74
+      },
+      {
+        "date": "2024-12-07",
+        "actual": 1160.45,
+        "predicted": 1307.86,
+        "baseline": 1184.77
+      },
+      {
+        "date": "2024-12-08",
+        "actual": 1152.45,
+        "predicted": 1298.56,
+        "baseline": 1176.61
+      },
+      {
+        "date": "2024-12-09",
+        "actual": 1141.88,
+        "predicted": 1289.22,
+        "baseline": 1168.5
+      },
+      {
+        "date": "2024-12-10",
+        "actual": 1131.4,
+        "predicted": 1279.91,
+        "baseline": 1160.45
+      },
+      {
+        "date": "2024-12-11",
+        "actual": 1121.02,
+        "predicted": 1270.67,
+        "baseline": 1152.45
+      },
+      {
+        "date": "2024-12-12",
+        "actual": 1108.18,
+        "predicted": 1293.25,
+        "baseline": 1141.88
+      },
+      {
+        "date": "2024-12-13",
+        "actual": 1098.01,
+        "predicted": 1247.89,
+        "baseline": 1131.4
+      },
+      {
+        "date": "2024-12-14",
+        "actual": 1085.43,
+        "predicted": 1237.39,
+        "baseline": 1121.02
+      },
+      {
+        "date": "2024-12-15",
+        "actual": 1072.99,
+        "predicted": 1224.38,
+        "baseline": 1108.18
+      },
+      {
+        "date": "2024-12-16",
+        "actual": 1063.14,
+        "predicted": 1213.57,
+        "baseline": 1098.01
+      },
+      {
+        "date": "2024-12-17",
+        "actual": 1055.82,
+        "predicted": 1200.11,
+        "baseline": 1085.43
+      },
+      {
+        "date": "2024-12-18",
+        "actual": 1046.13,
+        "predicted": 1186.62,
+        "baseline": 1072.99
+      },
+      {
+        "date": "2024-12-19",
+        "actual": 1038.92,
+        "predicted": 1175.42,
+        "baseline": 1063.14
+      },
+      {
+        "date": "2024-12-20",
+        "actual": 1031.76,
+        "predicted": 1166.41,
+        "baseline": 1055.82
+      },
+      {
+        "date": "2024-12-21",
+        "actual": 1024.65,
+        "predicted": 1155.11,
+        "baseline": 1046.13
+      },
+      {
+        "date": "2024-12-22",
+        "actual": 1019.94,
+        "predicted": 1146.25,
+        "baseline": 1038.92
+      },
+      {
+        "date": "2024-12-23",
+        "actual": 1017.59,
+        "predicted": 1137.45,
+        "baseline": 1031.76
+      },
+      {
+        "date": "2024-12-24",
+        "actual": 1017.59,
+        "predicted": 1128.76,
+        "baseline": 1024.65
+      },
+      {
+        "date": "2024-12-25",
+        "actual": 1019.94,
+        "predicted": 1122.38,
+        "baseline": 1019.94
+      },
+      {
+        "date": "2024-12-26",
+        "actual": 1019.94,
+        "predicted": 1116.92,
+        "baseline": 1017.59
+      },
+      {
+        "date": "2024-12-27",
+        "actual": 1019.94,
+        "predicted": 1115.33,
+        "baseline": 1017.59
+      },
+      {
+        "date": "2024-12-28",
+        "actual": 1019.94,
+        "predicted": 1292.38,
+        "baseline": 1019.94
+      },
+      {
+        "date": "2024-12-29",
+        "actual": 1027.02,
+        "predicted": 1115.93,
+        "baseline": 1019.94
+      },
+      {
+        "date": "2024-12-30",
+        "actual": 1031.76,
+        "predicted": 1120.6,
+        "baseline": 1019.94
+      },
+      {
+        "date": "2024-12-31",
+        "actual": 1034.14,
+        "predicted": 1426.61,
+        "baseline": 1019.94
+      }
+    ],
+    "godavari_rajahmundry": [
+      {
+        "date": "2024-10-03",
+        "actual": 1.04,
+        "predicted": 1.5,
+        "baseline": 1.28
+      },
+      {
+        "date": "2024-10-04",
+        "actual": 0.87,
+        "predicted": 1.34,
+        "baseline": 1.08
+      },
+      {
+        "date": "2024-10-05",
+        "actual": 0.71,
+        "predicted": 1.13,
+        "baseline": 0.89
+      },
+      {
+        "date": "2024-10-06",
+        "actual": 0.66,
+        "predicted": 1.18,
+        "baseline": 1.04
+      },
+      {
+        "date": "2024-10-07",
+        "actual": 0.61,
+        "predicted": 0.96,
+        "baseline": 0.87
+      },
+      {
+        "date": "2024-10-08",
+        "actual": 0.87,
+        "predicted": 0.83,
+        "baseline": 0.71
+      },
+      {
+        "date": "2024-10-09",
+        "actual": 0.94,
+        "predicted": 0.77,
+        "baseline": 0.66
+      },
+      {
+        "date": "2024-10-10",
+        "actual": 0.75,
+        "predicted": 0.83,
+        "baseline": 0.61
+      },
+      {
+        "date": "2024-10-11",
+        "actual": 1.33,
+        "predicted": 1.04,
+        "baseline": 0.87
+      },
+      {
+        "date": "2024-10-12",
+        "actual": 1.01,
+        "predicted": 1.1,
+        "baseline": 0.94
+      },
+      {
+        "date": "2024-10-13",
+        "actual": 0.7,
+        "predicted": 0.91,
+        "baseline": 0.75
+      },
+      {
+        "date": "2024-10-14",
+        "actual": 0.58,
+        "predicted": 1.44,
+        "baseline": 1.33
+      },
+      {
+        "date": "2024-10-15",
+        "actual": 0.72,
+        "predicted": 1.13,
+        "baseline": 1.01
+      },
+      {
+        "date": "2024-10-16",
+        "actual": 0.69,
+        "predicted": 0.82,
+        "baseline": 0.7
+      },
+      {
+        "date": "2024-10-17",
+        "actual": 1.17,
+        "predicted": 0.8,
+        "baseline": 0.58
+      },
+      {
+        "date": "2024-10-18",
+        "actual": 1.25,
+        "predicted": 0.93,
+        "baseline": 0.72
+      },
+      {
+        "date": "2024-10-19",
+        "actual": 0.96,
+        "predicted": 0.9,
+        "baseline": 0.69
+      },
+      {
+        "date": "2024-10-20",
+        "actual": 1.38,
+        "predicted": 1.33,
+        "baseline": 1.17
+      },
+      {
+        "date": "2024-10-21",
+        "actual": 0.99,
+        "predicted": 1.34,
+        "baseline": 1.25
+      },
+      {
+        "date": "2024-10-22",
+        "actual": 1.07,
+        "predicted": 1.09,
+        "baseline": 0.96
+      },
+      {
+        "date": "2024-10-23",
+        "actual": 0.7,
+        "predicted": 1.48,
+        "baseline": 1.38
+      },
+      {
+        "date": "2024-10-24",
+        "actual": 0.52,
+        "predicted": 1.15,
+        "baseline": 0.99
+      },
+      {
+        "date": "2024-10-25",
+        "actual": 0.39,
+        "predicted": 1.2,
+        "baseline": 1.07
+      },
+      {
+        "date": "2024-10-26",
+        "actual": 0.33,
+        "predicted": 0.88,
+        "baseline": 0.7
+      },
+      {
+        "date": "2024-10-27",
+        "actual": 0.29,
+        "predicted": 0.73,
+        "baseline": 0.52
+      },
+      {
+        "date": "2024-10-28",
+        "actual": 0.25,
+        "predicted": 0.6,
+        "baseline": 0.39
+      },
+      {
+        "date": "2024-10-29",
+        "actual": 0.22,
+        "predicted": 0.52,
+        "baseline": 0.33
+      },
+      {
+        "date": "2024-10-30",
+        "actual": 0.2,
+        "predicted": 0.46,
+        "baseline": 0.29
+      },
+      {
+        "date": "2024-10-31",
+        "actual": 0.3,
+        "predicted": 0.39,
+        "baseline": 0.25
+      },
+      {
+        "date": "2024-11-01",
+        "actual": 0.24,
+        "predicted": 0.36,
+        "baseline": 0.22
+      },
+      {
+        "date": "2024-11-02",
+        "actual": 0.23,
+        "predicted": 0.36,
+        "baseline": 0.2
+      },
+      {
+        "date": "2024-11-03",
+        "actual": 0.18,
+        "predicted": 0.37,
+        "baseline": 0.3
+      },
+      {
+        "date": "2024-11-04",
+        "actual": 0.15,
+        "predicted": 0.3,
+        "baseline": 0.24
+      },
+      {
+        "date": "2024-11-05",
+        "actual": 0.17,
+        "predicted": 0.31,
+        "baseline": 0.23
+      },
+      {
+        "date": "2024-11-06",
+        "actual": 0.19,
+        "predicted": 0.22,
+        "baseline": 0.18
+      },
+      {
+        "date": "2024-11-07",
+        "actual": 0.22,
+        "predicted": 0.18,
+        "baseline": 0.15
+      },
+      {
+        "date": "2024-11-08",
+        "actual": 0.25,
+        "predicted": 0.2,
+        "baseline": 0.17
+      },
+      {
+        "date": "2024-11-09",
+        "actual": 0.28,
+        "predicted": 0.22,
+        "baseline": 0.19
+      },
+      {
+        "date": "2024-11-10",
+        "actual": 0.3,
+        "predicted": 0.26,
+        "baseline": 0.22
+      },
+      {
+        "date": "2024-11-11",
+        "actual": 0.32,
+        "predicted": 0.28,
+        "baseline": 0.25
+      },
+      {
+        "date": "2024-11-12",
+        "actual": 0.34,
+        "predicted": 0.3,
+        "baseline": 0.28
+      },
+      {
+        "date": "2024-11-13",
+        "actual": 0.55,
+        "predicted": 0.32,
+        "baseline": 0.3
+      },
+      {
+        "date": "2024-11-14",
+        "actual": 0.69,
+        "predicted": 0.35,
+        "baseline": 0.32
+      },
+      {
+        "date": "2024-11-15",
+        "actual": 0.65,
+        "predicted": 0.39,
+        "baseline": 0.34
+      },
+      {
+        "date": "2024-11-16",
+        "actual": 0.4,
+        "predicted": 0.57,
+        "baseline": 0.55
+      },
+      {
+        "date": "2024-11-17",
+        "actual": 0.32,
+        "predicted": 0.7,
+        "baseline": 0.69
+      },
+      {
+        "date": "2024-11-18",
+        "actual": 0.29,
+        "predicted": 0.63,
+        "baseline": 0.65
+      },
+      {
+        "date": "2024-11-19",
+        "actual": 0.26,
+        "predicted": 0.44,
+        "baseline": 0.4
+      },
+      {
+        "date": "2024-11-20",
+        "actual": 0.23,
+        "predicted": 0.39,
+        "baseline": 0.32
+      },
+      {
+        "date": "2024-11-21",
+        "actual": 0.21,
+        "predicted": 0.38,
+        "baseline": 0.29
+      },
+      {
+        "date": "2024-11-22",
+        "actual": 0.19,
+        "predicted": 0.35,
+        "baseline": 0.26
+      },
+      {
+        "date": "2024-11-23",
+        "actual": 0.17,
+        "predicted": 0.3,
+        "baseline": 0.23
+      },
+      {
+        "date": "2024-11-24",
+        "actual": 0.15,
+        "predicted": 0.27,
+        "baseline": 0.21
+      },
+      {
+        "date": "2024-11-25",
+        "actual": 0.13,
+        "predicted": 0.24,
+        "baseline": 0.19
+      },
+      {
+        "date": "2024-11-26",
+        "actual": 0.12,
+        "predicted": 0.22,
+        "baseline": 0.17
+      },
+      {
+        "date": "2024-11-27",
+        "actual": 0.1,
+        "predicted": 0.19,
+        "baseline": 0.15
+      },
+      {
+        "date": "2024-11-28",
+        "actual": 0.09,
+        "predicted": 0.17,
+        "baseline": 0.13
+      },
+      {
+        "date": "2024-11-29",
+        "actual": 0.08,
+        "predicted": 0.14,
+        "baseline": 0.12
+      },
+      {
+        "date": "2024-11-30",
+        "actual": 0.08,
+        "predicted": 0.12,
+        "baseline": 0.1
+      },
+      {
+        "date": "2024-12-01",
+        "actual": 0.42,
+        "predicted": 0.11,
+        "baseline": 0.09
+      },
+      {
+        "date": "2024-12-02",
+        "actual": 0.92,
+        "predicted": 0.1,
+        "baseline": 0.08
+      },
+      {
+        "date": "2024-12-03",
+        "actual": 0.42,
+        "predicted": 0.16,
+        "baseline": 0.08
+      },
+      {
+        "date": "2024-12-04",
+        "actual": 0.19,
+        "predicted": 0.42,
+        "baseline": 0.42
+      },
+      {
+        "date": "2024-12-05",
+        "actual": 0.13,
+        "predicted": 0.76,
+        "baseline": 0.92
+      },
+      {
+        "date": "2024-12-06",
+        "actual": 0.11,
+        "predicted": 0.37,
+        "baseline": 0.42
+      },
+      {
+        "date": "2024-12-07",
+        "actual": 0.09,
+        "predicted": 0.22,
+        "baseline": 0.19
+      },
+      {
+        "date": "2024-12-08",
+        "actual": 0.09,
+        "predicted": 0.22,
+        "baseline": 0.13
+      },
+      {
+        "date": "2024-12-09",
+        "actual": 0.09,
+        "predicted": 0.2,
+        "baseline": 0.11
+      },
+      {
+        "date": "2024-12-10",
+        "actual": 0.08,
+        "predicted": 0.18,
+        "baseline": 0.09
+      },
+      {
+        "date": "2024-12-11",
+        "actual": 0.08,
+        "predicted": 0.16,
+        "baseline": 0.09
+      },
+      {
+        "date": "2024-12-12",
+        "actual": 0.08,
+        "predicted": 0.15,
+        "baseline": 0.09
+      },
+      {
+        "date": "2024-12-13",
+        "actual": 0.07,
+        "predicted": 0.13,
+        "baseline": 0.08
+      },
+      {
+        "date": "2024-12-14",
+        "actual": 0.07,
+        "predicted": 0.12,
+        "baseline": 0.08
+      },
+      {
+        "date": "2024-12-15",
+        "actual": 0.07,
+        "predicted": 0.12,
+        "baseline": 0.08
+      },
+      {
+        "date": "2024-12-16",
+        "actual": 0.07,
+        "predicted": 0.1,
+        "baseline": 0.07
+      },
+      {
+        "date": "2024-12-17",
+        "actual": 0.07,
+        "predicted": 0.09,
+        "baseline": 0.07
+      },
+      {
+        "date": "2024-12-18",
+        "actual": 0.18,
+        "predicted": 0.08,
+        "baseline": 0.07
+      },
+      {
+        "date": "2024-12-19",
+        "actual": 0.55,
+        "predicted": 0.08,
+        "baseline": 0.07
+      },
+      {
+        "date": "2024-12-20",
+        "actual": 0.25,
+        "predicted": 0.13,
+        "baseline": 0.07
+      },
+      {
+        "date": "2024-12-21",
+        "actual": 0.23,
+        "predicted": 0.22,
+        "baseline": 0.18
+      },
+      {
+        "date": "2024-12-22",
+        "actual": 0.24,
+        "predicted": 0.53,
+        "baseline": 0.55
+      },
+      {
+        "date": "2024-12-23",
+        "actual": 0.29,
+        "predicted": 0.26,
+        "baseline": 0.25
+      },
+      {
+        "date": "2024-12-24",
+        "actual": 0.54,
+        "predicted": 0.25,
+        "baseline": 0.23
+      },
+      {
+        "date": "2024-12-25",
+        "actual": 2.52,
+        "predicted": 0.26,
+        "baseline": 0.24
+      },
+      {
+        "date": "2024-12-26",
+        "actual": 0.88,
+        "predicted": 0.4,
+        "baseline": 0.29
+      },
+      {
+        "date": "2024-12-27",
+        "actual": 0.2,
+        "predicted": 0.56,
+        "baseline": 0.54
+      },
+      {
+        "date": "2024-12-28",
+        "actual": 0.14,
+        "predicted": 1.71,
+        "baseline": 2.52
+      },
+      {
+        "date": "2024-12-29",
+        "actual": 0.11,
+        "predicted": 0.51,
+        "baseline": 0.88
+      },
+      {
+        "date": "2024-12-30",
+        "actual": 0.09,
+        "predicted": 0.24,
+        "baseline": 0.2
+      },
+      {
+        "date": "2024-12-31",
+        "actual": 0.09,
+        "predicted": 0.35,
+        "baseline": 0.14
+      }
+    ],
+    "krishna_vijayawada": [
+      {
+        "date": "2024-10-03",
+        "actual": 50.17,
+        "predicted": 50.29,
+        "baseline": 55.49
+      },
+      {
+        "date": "2024-10-04",
+        "actual": 48.32,
+        "predicted": 49.08,
+        "baseline": 53.58
+      },
+      {
+        "date": "2024-10-05",
+        "actual": 45.03,
+        "predicted": 46.86,
+        "baseline": 51.24
+      },
+      {
+        "date": "2024-10-06",
+        "actual": 42.95,
+        "predicted": 45.63,
+        "baseline": 50.17
+      },
+      {
+        "date": "2024-10-07",
+        "actual": 41.17,
+        "predicted": 43.89,
+        "baseline": 48.32
+      },
+      {
+        "date": "2024-10-08",
+        "actual": 40.21,
+        "predicted": 40.98,
+        "baseline": 45.03
+      },
+      {
+        "date": "2024-10-09",
+        "actual": 40.3,
+        "predicted": 39.41,
+        "baseline": 42.95
+      },
+      {
+        "date": "2024-10-10",
+        "actual": 39.27,
+        "predicted": 39.13,
+        "baseline": 41.17
+      },
+      {
+        "date": "2024-10-11",
+        "actual": 38.9,
+        "predicted": 39.37,
+        "baseline": 40.21
+      },
+      {
+        "date": "2024-10-12",
+        "actual": 39.09,
+        "predicted": 39.74,
+        "baseline": 40.3
+      },
+      {
+        "date": "2024-10-13",
+        "actual": 37.02,
+        "predicted": 39.63,
+        "baseline": 39.27
+      },
+      {
+        "date": "2024-10-14",
+        "actual": 34.56,
+        "predicted": 37.71,
+        "baseline": 38.9
+      },
+      {
+        "date": "2024-10-15",
+        "actual": 34.65,
+        "predicted": 39.07,
+        "baseline": 39.09
+      },
+      {
+        "date": "2024-10-16",
+        "actual": 33.51,
+        "predicted": 36.24,
+        "baseline": 37.02
+      },
+      {
+        "date": "2024-10-17",
+        "actual": 33.43,
+        "predicted": 35.24,
+        "baseline": 34.56
+      },
+      {
+        "date": "2024-10-18",
+        "actual": 32.65,
+        "predicted": 35.39,
+        "baseline": 34.65
+      },
+      {
+        "date": "2024-10-19",
+        "actual": 31.14,
+        "predicted": 33.76,
+        "baseline": 33.51
+      },
+      {
+        "date": "2024-10-20",
+        "actual": 30.41,
+        "predicted": 34.36,
+        "baseline": 33.43
+      },
+      {
+        "date": "2024-10-21",
+        "actual": 29.83,
+        "predicted": 33.54,
+        "baseline": 32.65
+      },
+      {
+        "date": "2024-10-22",
+        "actual": 28.79,
+        "predicted": 32.2,
+        "baseline": 31.14
+      },
+      {
+        "date": "2024-10-23",
+        "actual": 28.11,
+        "predicted": 31.75,
+        "baseline": 30.41
+      },
+      {
+        "date": "2024-10-24",
+        "actual": 26.99,
+        "predicted": 31.03,
+        "baseline": 29.83
+      },
+      {
+        "date": "2024-10-25",
+        "actual": 30.19,
+        "predicted": 29.36,
+        "baseline": 28.79
+      },
+      {
+        "date": "2024-10-26",
+        "actual": 29.41,
+        "predicted": 28.5,
+        "baseline": 28.11
+      },
+      {
+        "date": "2024-10-27",
+        "actual": 28.04,
+        "predicted": 27.35,
+        "baseline": 26.99
+      },
+      {
+        "date": "2024-10-28",
+        "actual": 26.67,
+        "predicted": 30.27,
+        "baseline": 30.19
+      },
+      {
+        "date": "2024-10-29",
+        "actual": 25.42,
+        "predicted": 29.03,
+        "baseline": 29.41
+      },
+      {
+        "date": "2024-10-30",
+        "actual": 24.18,
+        "predicted": 27.69,
+        "baseline": 28.04
+      },
+      {
+        "date": "2024-10-31",
+        "actual": 23.66,
+        "predicted": 26.49,
+        "baseline": 26.67
+      },
+      {
+        "date": "2024-11-01",
+        "actual": 23.04,
+        "predicted": 26.0,
+        "baseline": 25.42
+      },
+      {
+        "date": "2024-11-02",
+        "actual": 22.44,
+        "predicted": 26.08,
+        "baseline": 24.18
+      },
+      {
+        "date": "2024-11-03",
+        "actual": 21.28,
+        "predicted": 24.38,
+        "baseline": 23.66
+      },
+      {
+        "date": "2024-11-04",
+        "actual": 20.18,
+        "predicted": 23.54,
+        "baseline": 23.04
+      },
+      {
+        "date": "2024-11-05",
+        "actual": 20.58,
+        "predicted": 23.13,
+        "baseline": 22.44
+      },
+      {
+        "date": "2024-11-06",
+        "actual": 21.34,
+        "predicted": 21.94,
+        "baseline": 21.28
+      },
+      {
+        "date": "2024-11-07",
+        "actual": 22.07,
+        "predicted": 20.96,
+        "baseline": 20.18
+      },
+      {
+        "date": "2024-11-08",
+        "actual": 22.77,
+        "predicted": 21.35,
+        "baseline": 20.58
+      },
+      {
+        "date": "2024-11-09",
+        "actual": 23.43,
+        "predicted": 22.03,
+        "baseline": 21.34
+      },
+      {
+        "date": "2024-11-10",
+        "actual": 24.18,
+        "predicted": 22.53,
+        "baseline": 22.07
+      },
+      {
+        "date": "2024-11-11",
+        "actual": 24.82,
+        "predicted": 23.08,
+        "baseline": 22.77
+      },
+      {
+        "date": "2024-11-12",
+        "actual": 25.42,
+        "predicted": 23.49,
+        "baseline": 23.43
+      },
+      {
+        "date": "2024-11-13",
+        "actual": 26.04,
+        "predicted": 23.98,
+        "baseline": 24.18
+      },
+      {
+        "date": "2024-11-14",
+        "actual": 26.73,
+        "predicted": 24.43,
+        "baseline": 24.82
+      },
+      {
+        "date": "2024-11-15",
+        "actual": 25.98,
+        "predicted": 25.71,
+        "baseline": 25.42
+      },
+      {
+        "date": "2024-11-16",
+        "actual": 24.94,
+        "predicted": 26.07,
+        "baseline": 26.04
+      },
+      {
+        "date": "2024-11-17",
+        "actual": 23.66,
+        "predicted": 26.2,
+        "baseline": 26.73
+      },
+      {
+        "date": "2024-11-18",
+        "actual": 22.55,
+        "predicted": 25.86,
+        "baseline": 25.98
+      },
+      {
+        "date": "2024-11-19",
+        "actual": 21.49,
+        "predicted": 25.2,
+        "baseline": 24.94
+      },
+      {
+        "date": "2024-11-20",
+        "actual": 20.53,
+        "predicted": 24.24,
+        "baseline": 23.66
+      },
+      {
+        "date": "2024-11-21",
+        "actual": 19.61,
+        "predicted": 23.26,
+        "baseline": 22.55
+      },
+      {
+        "date": "2024-11-22",
+        "actual": 18.68,
+        "predicted": 22.27,
+        "baseline": 21.49
+      },
+      {
+        "date": "2024-11-23",
+        "actual": 17.88,
+        "predicted": 21.32,
+        "baseline": 20.53
+      },
+      {
+        "date": "2024-11-24",
+        "actual": 17.07,
+        "predicted": 20.4,
+        "baseline": 19.61
+      },
+      {
+        "date": "2024-11-25",
+        "actual": 16.3,
+        "predicted": 19.46,
+        "baseline": 18.68
+      },
+      {
+        "date": "2024-11-26",
+        "actual": 15.6,
+        "predicted": 18.66,
+        "baseline": 17.88
+      },
+      {
+        "date": "2024-11-27",
+        "actual": 14.92,
+        "predicted": 17.87,
+        "baseline": 17.07
+      },
+      {
+        "date": "2024-11-28",
+        "actual": 14.28,
+        "predicted": 17.14,
+        "baseline": 16.3
+      },
+      {
+        "date": "2024-11-29",
+        "actual": 13.66,
+        "predicted": 16.47,
+        "baseline": 15.6
+      },
+      {
+        "date": "2024-11-30",
+        "actual": 13.06,
+        "predicted": 15.81,
+        "baseline": 14.92
+      },
+      {
+        "date": "2024-12-01",
+        "actual": 12.84,
+        "predicted": 15.21,
+        "baseline": 14.28
+      },
+      {
+        "date": "2024-12-02",
+        "actual": 12.84,
+        "predicted": 15.26,
+        "baseline": 13.66
+      },
+      {
+        "date": "2024-12-03",
+        "actual": 12.49,
+        "predicted": 15.7,
+        "baseline": 13.06
+      },
+      {
+        "date": "2024-12-04",
+        "actual": 11.79,
+        "predicted": 15.37,
+        "baseline": 12.84
+      },
+      {
+        "date": "2024-12-05",
+        "actual": 11.16,
+        "predicted": 14.24,
+        "baseline": 12.84
+      },
+      {
+        "date": "2024-12-06",
+        "actual": 10.53,
+        "predicted": 14.22,
+        "baseline": 12.49
+      },
+      {
+        "date": "2024-12-07",
+        "actual": 9.99,
+        "predicted": 14.15,
+        "baseline": 11.79
+      },
+      {
+        "date": "2024-12-08",
+        "actual": 9.54,
+        "predicted": 13.55,
+        "baseline": 11.16
+      },
+      {
+        "date": "2024-12-09",
+        "actual": 9.09,
+        "predicted": 12.64,
+        "baseline": 10.53
+      },
+      {
+        "date": "2024-12-10",
+        "actual": 8.68,
+        "predicted": 11.87,
+        "baseline": 9.99
+      },
+      {
+        "date": "2024-12-11",
+        "actual": 8.27,
+        "predicted": 12.19,
+        "baseline": 9.54
+      },
+      {
+        "date": "2024-12-12",
+        "actual": 7.89,
+        "predicted": 10.74,
+        "baseline": 9.09
+      },
+      {
+        "date": "2024-12-13",
+        "actual": 7.55,
+        "predicted": 10.28,
+        "baseline": 8.68
+      },
+      {
+        "date": "2024-12-14",
+        "actual": 7.22,
+        "predicted": 9.93,
+        "baseline": 8.27
+      },
+      {
+        "date": "2024-12-15",
+        "actual": 6.91,
+        "predicted": 9.32,
+        "baseline": 7.89
+      },
+      {
+        "date": "2024-12-16",
+        "actual": 6.6,
+        "predicted": 8.88,
+        "baseline": 7.55
+      },
+      {
+        "date": "2024-12-17",
+        "actual": 6.31,
+        "predicted": 8.33,
+        "baseline": 7.22
+      },
+      {
+        "date": "2024-12-18",
+        "actual": 6.05,
+        "predicted": 7.88,
+        "baseline": 6.91
+      },
+      {
+        "date": "2024-12-19",
+        "actual": 5.84,
+        "predicted": 7.52,
+        "baseline": 6.6
+      },
+      {
+        "date": "2024-12-20",
+        "actual": 5.9,
+        "predicted": 7.17,
+        "baseline": 6.31
+      },
+      {
+        "date": "2024-12-21",
+        "actual": 5.76,
+        "predicted": 6.84,
+        "baseline": 6.05
+      },
+      {
+        "date": "2024-12-22",
+        "actual": 5.31,
+        "predicted": 7.83,
+        "baseline": 5.84
+      },
+      {
+        "date": "2024-12-23",
+        "actual": 5.1,
+        "predicted": 7.41,
+        "baseline": 5.9
+      },
+      {
+        "date": "2024-12-24",
+        "actual": 5.44,
+        "predicted": 6.55,
+        "baseline": 5.76
+      },
+      {
+        "date": "2024-12-25",
+        "actual": 12.27,
+        "predicted": 5.99,
+        "baseline": 5.31
+      },
+      {
+        "date": "2024-12-26",
+        "actual": 9.3,
+        "predicted": 5.96,
+        "baseline": 5.1
+      },
+      {
+        "date": "2024-12-27",
+        "actual": 5.0,
+        "predicted": 7.51,
+        "baseline": 5.44
+      },
+      {
+        "date": "2024-12-28",
+        "actual": 4.79,
+        "predicted": 12.54,
+        "baseline": 12.27
+      },
+      {
+        "date": "2024-12-29",
+        "actual": 4.65,
+        "predicted": 9.62,
+        "baseline": 9.3
+      },
+      {
+        "date": "2024-12-30",
+        "actual": 4.53,
+        "predicted": 5.78,
+        "baseline": 5.0
+      },
+      {
+        "date": "2024-12-31",
+        "actual": 4.45,
+        "predicted": 6.25,
+        "baseline": 4.79
+      }
+    ],
+    "mahanadi_cuttack": [
+      {
+        "date": "2024-10-03",
+        "actual": 6791.04,
+        "predicted": 8414.45,
+        "baseline": 7978.95
+      },
+      {
+        "date": "2024-10-04",
+        "actual": 5753.4,
+        "predicted": 8346.87,
+        "baseline": 8335.81
+      },
+      {
+        "date": "2024-10-05",
+        "actual": 4964.92,
+        "predicted": 7953.27,
+        "baseline": 7905.79
+      },
+      {
+        "date": "2024-10-06",
+        "actual": 4752.35,
+        "predicted": 6968.96,
+        "baseline": 6791.04
+      },
+      {
+        "date": "2024-10-07",
+        "actual": 4129.47,
+        "predicted": 6229.95,
+        "baseline": 5753.4
+      },
+      {
+        "date": "2024-10-08",
+        "actual": 3740.11,
+        "predicted": 5689.86,
+        "baseline": 4964.92
+      },
+      {
+        "date": "2024-10-09",
+        "actual": 3442.5,
+        "predicted": 5521.99,
+        "baseline": 4752.35
+      },
+      {
+        "date": "2024-10-10",
+        "actual": 3234.94,
+        "predicted": 5182.57,
+        "baseline": 4129.47
+      },
+      {
+        "date": "2024-10-11",
+        "actual": 3075.1,
+        "predicted": 4651.38,
+        "baseline": 3740.11
+      },
+      {
+        "date": "2024-10-12",
+        "actual": 2943.42,
+        "predicted": 4217.33,
+        "baseline": 3442.5
+      },
+      {
+        "date": "2024-10-13",
+        "actual": 2804.43,
+        "predicted": 3812.93,
+        "baseline": 3234.94
+      },
+      {
+        "date": "2024-10-14",
+        "actual": 2696.74,
+        "predicted": 3605.39,
+        "baseline": 3075.1
+      },
+      {
+        "date": "2024-10-15",
+        "actual": 2605.15,
+        "predicted": 3462.73,
+        "baseline": 2943.42
+      },
+      {
+        "date": "2024-10-16",
+        "actual": 2510.89,
+        "predicted": 3434.11,
+        "baseline": 2804.43
+      },
+      {
+        "date": "2024-10-17",
+        "actual": 2403.36,
+        "predicted": 3172.37,
+        "baseline": 2696.74
+      },
+      {
+        "date": "2024-10-18",
+        "actual": 2284.6,
+        "predicted": 3030.03,
+        "baseline": 2605.15
+      },
+      {
+        "date": "2024-10-19",
+        "actual": 2176.71,
+        "predicted": 3134.15,
+        "baseline": 2510.89
+      },
+      {
+        "date": "2024-10-20",
+        "actual": 2083.49,
+        "predicted": 3083.7,
+        "baseline": 2403.36
+      },
+      {
+        "date": "2024-10-21",
+        "actual": 2003.47,
+        "predicted": 3068.8,
+        "baseline": 2284.6
+      },
+      {
+        "date": "2024-10-22",
+        "actual": 1935.42,
+        "predicted": 3158.28,
+        "baseline": 2176.71
+      },
+      {
+        "date": "2024-10-23",
+        "actual": 1882.65,
+        "predicted": 2526.99,
+        "baseline": 2083.49
+      },
+      {
+        "date": "2024-10-24",
+        "actual": 1852.53,
+        "predicted": 2340.76,
+        "baseline": 2003.47
+      },
+      {
+        "date": "2024-10-25",
+        "actual": 1962.36,
+        "predicted": 2324.6,
+        "baseline": 1935.42
+      },
+      {
+        "date": "2024-10-26",
+        "actual": 1926.53,
+        "predicted": 2761.43,
+        "baseline": 1882.65
+      },
+      {
+        "date": "2024-10-27",
+        "actual": 1740.81,
+        "predicted": 3052.86,
+        "baseline": 1852.53
+      },
+      {
+        "date": "2024-10-28",
+        "actual": 1666.25,
+        "predicted": 2749.13,
+        "baseline": 1962.36
+      },
+      {
+        "date": "2024-10-29",
+        "actual": 1598.56,
+        "predicted": 2768.03,
+        "baseline": 1926.53
+      },
+      {
+        "date": "2024-10-30",
+        "actual": 1526.57,
+        "predicted": 2455.3,
+        "baseline": 1740.81
+      },
+      {
+        "date": "2024-10-31",
+        "actual": 1461.18,
+        "predicted": 2535.35,
+        "baseline": 1666.25
+      },
+      {
+        "date": "2024-11-01",
+        "actual": 1408.29,
+        "predicted": 2319.79,
+        "baseline": 1598.56
+      },
+      {
+        "date": "2024-11-02",
+        "actual": 1360.44,
+        "predicted": 2277.32,
+        "baseline": 1526.57
+      },
+      {
+        "date": "2024-11-03",
+        "actual": 1302.17,
+        "predicted": 2097.72,
+        "baseline": 1461.18
+      },
+      {
+        "date": "2024-11-04",
+        "actual": 1260.83,
+        "predicted": 2068.83,
+        "baseline": 1408.29
+      },
+      {
+        "date": "2024-11-05",
+        "actual": 1232.11,
+        "predicted": 1906.33,
+        "baseline": 1360.44
+      },
+      {
+        "date": "2024-11-06",
+        "actual": 1215.19,
+        "predicted": 1843.69,
+        "baseline": 1302.17
+      },
+      {
+        "date": "2024-11-07",
+        "actual": 1198.5,
+        "predicted": 1801.82,
+        "baseline": 1260.83
+      },
+      {
+        "date": "2024-11-08",
+        "actual": 1182.04,
+        "predicted": 1931.16,
+        "baseline": 1232.11
+      },
+      {
+        "date": "2024-11-09",
+        "actual": 1168.5,
+        "predicted": 1697.41,
+        "baseline": 1215.19
+      },
+      {
+        "date": "2024-11-10",
+        "actual": 1155.11,
+        "predicted": 1548.09,
+        "baseline": 1198.5
+      },
+      {
+        "date": "2024-11-11",
+        "actual": 1147.15,
+        "predicted": 1459.13,
+        "baseline": 1182.04
+      },
+      {
+        "date": "2024-11-12",
+        "actual": 1139.25,
+        "predicted": 1373.85,
+        "baseline": 1168.5
+      },
+      {
+        "date": "2024-11-13",
+        "actual": 1131.4,
+        "predicted": 1336.87,
+        "baseline": 1155.11
+      },
+      {
+        "date": "2024-11-14",
+        "actual": 1121.02,
+        "predicted": 1304.03,
+        "baseline": 1147.15
+      },
+      {
+        "date": "2024-11-15",
+        "actual": 1110.73,
+        "predicted": 1308.92,
+        "baseline": 1139.25
+      },
+      {
+        "date": "2024-11-16",
+        "actual": 1100.54,
+        "predicted": 1277.49,
+        "baseline": 1131.4
+      },
+      {
+        "date": "2024-11-17",
+        "actual": 1090.44,
+        "predicted": 1265.08,
+        "baseline": 1121.02
+      },
+      {
+        "date": "2024-11-18",
+        "actual": 1082.93,
+        "predicted": 1248.67,
+        "baseline": 1110.73
+      },
+      {
+        "date": "2024-11-19",
+        "actual": 1075.47,
+        "predicted": 1236.66,
+        "baseline": 1100.54
+      },
+      {
+        "date": "2024-11-20",
+        "actual": 1065.6,
+        "predicted": 1224.09,
+        "baseline": 1090.44
+      },
+      {
+        "date": "2024-11-21",
+        "actual": 1058.25,
+        "predicted": 1213.44,
+        "baseline": 1082.93
+      },
+      {
+        "date": "2024-11-22",
+        "actual": 1053.39,
+        "predicted": 1193.06,
+        "baseline": 1075.47
+      },
+      {
+        "date": "2024-11-23",
+        "actual": 1046.13,
+        "predicted": 1182.22,
+        "baseline": 1065.6
+      },
+      {
+        "date": "2024-11-24",
+        "actual": 1043.72,
+        "predicted": 1173.89,
+        "baseline": 1058.25
+      },
+      {
+        "date": "2024-11-25",
+        "actual": 1048.54,
+        "predicted": 1167.87,
+        "baseline": 1053.39
+      },
+      {
+        "date": "2024-11-26",
+        "actual": 1053.39,
+        "predicted": 1159.58,
+        "baseline": 1046.13
+      },
+      {
+        "date": "2024-11-27",
+        "actual": 1053.39,
+        "predicted": 1155.98,
+        "baseline": 1043.72
+      },
+      {
+        "date": "2024-11-28",
+        "actual": 1048.54,
+        "predicted": 1159.1,
+        "baseline": 1048.54
+      },
+      {
+        "date": "2024-11-29",
+        "actual": 1043.72,
+        "predicted": 1161.77,
+        "baseline": 1053.39
+      },
+      {
+        "date": "2024-11-30",
+        "actual": 1041.32,
+        "predicted": 1160.64,
+        "baseline": 1053.39
+      },
+      {
+        "date": "2024-12-01",
+        "actual": 1038.92,
+        "predicted": 1155.66,
+        "baseline": 1048.54
+      },
+      {
+        "date": "2024-12-02",
+        "actual": 1038.92,
+        "predicted": 1374.22,
+        "baseline": 1043.72
+      },
+      {
+        "date": "2024-12-03",
+        "actual": 1036.53,
+        "predicted": 1142.55,
+        "baseline": 1041.32
+      },
+      {
+        "date": "2024-12-04",
+        "actual": 1031.76,
+        "predicted": 1366.45,
+        "baseline": 1038.92
+      },
+      {
+        "date": "2024-12-05",
+        "actual": 1027.02,
+        "predicted": 1155.81,
+        "baseline": 1038.92
+      },
+      {
+        "date": "2024-12-06",
+        "actual": 1024.65,
+        "predicted": 1158.28,
+        "baseline": 1036.53
+      },
+      {
+        "date": "2024-12-07",
+        "actual": 1019.94,
+        "predicted": 1168.97,
+        "baseline": 1031.76
+      },
+      {
+        "date": "2024-12-08",
+        "actual": 1017.59,
+        "predicted": 1175.8,
+        "baseline": 1027.02
+      },
+      {
+        "date": "2024-12-09",
+        "actual": 1017.59,
+        "predicted": 1182.45,
+        "baseline": 1024.65
+      },
+      {
+        "date": "2024-12-10",
+        "actual": 1017.59,
+        "predicted": 1197.35,
+        "baseline": 1019.94
+      },
+      {
+        "date": "2024-12-11",
+        "actual": 1015.25,
+        "predicted": 1410.92,
+        "baseline": 1017.59
+      },
+      {
+        "date": "2024-12-12",
+        "actual": 1012.91,
+        "predicted": 1435.04,
+        "baseline": 1017.59
+      },
+      {
+        "date": "2024-12-13",
+        "actual": 1010.58,
+        "predicted": 1191.04,
+        "baseline": 1017.59
+      },
+      {
+        "date": "2024-12-14",
+        "actual": 1010.58,
+        "predicted": 1174.03,
+        "baseline": 1015.25
+      },
+      {
+        "date": "2024-12-15",
+        "actual": 1008.25,
+        "predicted": 1178.42,
+        "baseline": 1012.91
+      },
+      {
+        "date": "2024-12-16",
+        "actual": 1005.93,
+        "predicted": 1157.37,
+        "baseline": 1010.58
+      },
+      {
+        "date": "2024-12-17",
+        "actual": 1005.93,
+        "predicted": 1163.42,
+        "baseline": 1010.58
+      },
+      {
+        "date": "2024-12-18",
+        "actual": 1003.62,
+        "predicted": 1153.71,
+        "baseline": 1008.25
+      },
+      {
+        "date": "2024-12-19",
+        "actual": 1001.31,
+        "predicted": 1155.69,
+        "baseline": 1005.93
+      },
+      {
+        "date": "2024-12-20",
+        "actual": 999.0,
+        "predicted": 1157.88,
+        "baseline": 1005.93
+      },
+      {
+        "date": "2024-12-21",
+        "actual": 1001.31,
+        "predicted": 1156.24,
+        "baseline": 1003.62
+      },
+      {
+        "date": "2024-12-22",
+        "actual": 1008.25,
+        "predicted": 1153.15,
+        "baseline": 1001.31
+      },
+      {
+        "date": "2024-12-23",
+        "actual": 1024.65,
+        "predicted": 1030.09,
+        "baseline": 999.0
+      },
+      {
+        "date": "2024-12-24",
+        "actual": 1017.59,
+        "predicted": 1464.13,
+        "baseline": 1001.31
+      },
+      {
+        "date": "2024-12-25",
+        "actual": 1024.65,
+        "predicted": 877.62,
+        "baseline": 1008.25
+      },
+      {
+        "date": "2024-12-26",
+        "actual": 1038.92,
+        "predicted": 1059.13,
+        "baseline": 1024.65
+      },
+      {
+        "date": "2024-12-27",
+        "actual": 1001.31,
+        "predicted": 1516.37,
+        "baseline": 1017.59
+      },
+      {
+        "date": "2024-12-28",
+        "actual": 992.12,
+        "predicted": 1667.16,
+        "baseline": 1024.65
+      },
+      {
+        "date": "2024-12-29",
+        "actual": 985.28,
+        "predicted": 1399.75,
+        "baseline": 1038.92
+      },
+      {
+        "date": "2024-12-30",
+        "actual": 985.28,
+        "predicted": 1405.55,
+        "baseline": 1001.31
+      },
+      {
+        "date": "2024-12-31",
+        "actual": 973.99,
+        "predicted": 1433.8,
+        "baseline": 992.12
+      }
+    ],
+    "yamuna_delhi": [
+      {
+        "date": "2024-10-03",
+        "actual": 1.4,
+        "predicted": 1.63,
+        "baseline": 1.55
+      },
+      {
+        "date": "2024-10-04",
+        "actual": 1.39,
+        "predicted": 1.61,
+        "baseline": 1.53
+      },
+      {
+        "date": "2024-10-05",
+        "actual": 1.39,
+        "predicted": 1.59,
+        "baseline": 1.52
+      },
+      {
+        "date": "2024-10-06",
+        "actual": 1.39,
+        "predicted": 1.49,
+        "baseline": 1.4
+      },
+      {
+        "date": "2024-10-07",
+        "actual": 1.38,
+        "predicted": 1.49,
+        "baseline": 1.39
+      },
+      {
+        "date": "2024-10-08",
+        "actual": 1.38,
+        "predicted": 1.49,
+        "baseline": 1.39
+      },
+      {
+        "date": "2024-10-09",
+        "actual": 1.38,
+        "predicted": 1.49,
+        "baseline": 1.39
+      },
+      {
+        "date": "2024-10-10",
+        "actual": 1.38,
+        "predicted": 1.48,
+        "baseline": 1.38
+      },
+      {
+        "date": "2024-10-11",
+        "actual": 1.38,
+        "predicted": 1.48,
+        "baseline": 1.38
+      },
+      {
+        "date": "2024-10-12",
+        "actual": 1.38,
+        "predicted": 1.47,
+        "baseline": 1.38
+      },
+      {
+        "date": "2024-10-13",
+        "actual": 1.38,
+        "predicted": 1.47,
+        "baseline": 1.38
+      },
+      {
+        "date": "2024-10-14",
+        "actual": 1.38,
+        "predicted": 1.47,
+        "baseline": 1.38
+      },
+      {
+        "date": "2024-10-15",
+        "actual": 1.38,
+        "predicted": 1.48,
+        "baseline": 1.38
+      },
+      {
+        "date": "2024-10-16",
+        "actual": 1.38,
+        "predicted": 1.48,
+        "baseline": 1.38
+      },
+      {
+        "date": "2024-10-17",
+        "actual": 1.38,
+        "predicted": 1.48,
+        "baseline": 1.38
+      },
+      {
+        "date": "2024-10-18",
+        "actual": 1.38,
+        "predicted": 1.48,
+        "baseline": 1.38
+      },
+      {
+        "date": "2024-10-19",
+        "actual": 1.38,
+        "predicted": 1.48,
+        "baseline": 1.38
+      },
+      {
+        "date": "2024-10-20",
+        "actual": 1.38,
+        "predicted": 1.48,
+        "baseline": 1.38
+      },
+      {
+        "date": "2024-10-21",
+        "actual": 1.38,
+        "predicted": 1.48,
+        "baseline": 1.38
+      },
+      {
+        "date": "2024-10-22",
+        "actual": 1.38,
+        "predicted": 1.48,
+        "baseline": 1.38
+      },
+      {
+        "date": "2024-10-23",
+        "actual": 1.38,
+        "predicted": 1.48,
+        "baseline": 1.38
+      },
+      {
+        "date": "2024-10-24",
+        "actual": 1.38,
+        "predicted": 1.48,
+        "baseline": 1.38
+      },
+      {
+        "date": "2024-10-25",
+        "actual": 1.38,
+        "predicted": 1.48,
+        "baseline": 1.38
+      },
+      {
+        "date": "2024-10-26",
+        "actual": 1.38,
+        "predicted": 1.48,
+        "baseline": 1.38
+      },
+      {
+        "date": "2024-10-27",
+        "actual": 1.38,
+        "predicted": 1.48,
+        "baseline": 1.38
+      },
+      {
+        "date": "2024-10-28",
+        "actual": 1.38,
+        "predicted": 1.48,
+        "baseline": 1.38
+      },
+      {
+        "date": "2024-10-29",
+        "actual": 1.39,
+        "predicted": 1.48,
+        "baseline": 1.38
+      },
+      {
+        "date": "2024-10-30",
+        "actual": 1.39,
+        "predicted": 1.48,
+        "baseline": 1.38
+      },
+      {
+        "date": "2024-10-31",
+        "actual": 1.39,
+        "predicted": 1.48,
+        "baseline": 1.38
+      },
+      {
+        "date": "2024-11-01",
+        "actual": 1.39,
+        "predicted": 1.49,
+        "baseline": 1.39
+      },
+      {
+        "date": "2024-11-02",
+        "actual": 1.39,
+        "predicted": 1.49,
+        "baseline": 1.39
+      },
+      {
+        "date": "2024-11-03",
+        "actual": 1.35,
+        "predicted": 1.49,
+        "baseline": 1.39
+      },
+      {
+        "date": "2024-11-04",
+        "actual": 1.35,
+        "predicted": 1.49,
+        "baseline": 1.39
+      },
+      {
+        "date": "2024-11-05",
+        "actual": 1.35,
+        "predicted": 1.49,
+        "baseline": 1.39
+      },
+      {
+        "date": "2024-11-06",
+        "actual": 1.35,
+        "predicted": 1.45,
+        "baseline": 1.35
+      },
+      {
+        "date": "2024-11-07",
+        "actual": 1.34,
+        "predicted": 1.45,
+        "baseline": 1.35
+      },
+      {
+        "date": "2024-11-08",
+        "actual": 1.34,
+        "predicted": 1.45,
+        "baseline": 1.35
+      },
+      {
+        "date": "2024-11-09",
+        "actual": 1.33,
+        "predicted": 1.45,
+        "baseline": 1.35
+      },
+      {
+        "date": "2024-11-10",
+        "actual": 1.33,
+        "predicted": 1.44,
+        "baseline": 1.34
+      },
+      {
+        "date": "2024-11-11",
+        "actual": 1.33,
+        "predicted": 1.44,
+        "baseline": 1.34
+      },
+      {
+        "date": "2024-11-12",
+        "actual": 1.33,
+        "predicted": 1.43,
+        "baseline": 1.33
+      },
+      {
+        "date": "2024-11-13",
+        "actual": 1.33,
+        "predicted": 1.43,
+        "baseline": 1.33
+      },
+      {
+        "date": "2024-11-14",
+        "actual": 1.33,
+        "predicted": 1.43,
+        "baseline": 1.33
+      },
+      {
+        "date": "2024-11-15",
+        "actual": 1.33,
+        "predicted": 1.43,
+        "baseline": 1.33
+      },
+      {
+        "date": "2024-11-16",
+        "actual": 1.33,
+        "predicted": 1.43,
+        "baseline": 1.33
+      },
+      {
+        "date": "2024-11-17",
+        "actual": 1.33,
+        "predicted": 1.43,
+        "baseline": 1.33
+      },
+      {
+        "date": "2024-11-18",
+        "actual": 1.33,
+        "predicted": 1.43,
+        "baseline": 1.33
+      },
+      {
+        "date": "2024-11-19",
+        "actual": 1.33,
+        "predicted": 1.43,
+        "baseline": 1.33
+      },
+      {
+        "date": "2024-11-20",
+        "actual": 1.33,
+        "predicted": 1.43,
+        "baseline": 1.33
+      },
+      {
+        "date": "2024-11-21",
+        "actual": 1.33,
+        "predicted": 1.43,
+        "baseline": 1.33
+      },
+      {
+        "date": "2024-11-22",
+        "actual": 1.33,
+        "predicted": 1.43,
+        "baseline": 1.33
+      },
+      {
+        "date": "2024-11-23",
+        "actual": 1.33,
+        "predicted": 1.43,
+        "baseline": 1.33
+      },
+      {
+        "date": "2024-11-24",
+        "actual": 1.33,
+        "predicted": 1.43,
+        "baseline": 1.33
+      },
+      {
+        "date": "2024-11-25",
+        "actual": 1.33,
+        "predicted": 1.43,
+        "baseline": 1.33
+      },
+      {
+        "date": "2024-11-26",
+        "actual": 1.33,
+        "predicted": 1.43,
+        "baseline": 1.33
+      },
+      {
+        "date": "2024-11-27",
+        "actual": 1.33,
+        "predicted": 1.43,
+        "baseline": 1.33
+      },
+      {
+        "date": "2024-11-28",
+        "actual": 1.33,
+        "predicted": 1.43,
+        "baseline": 1.33
+      },
+      {
+        "date": "2024-11-29",
+        "actual": 1.33,
+        "predicted": 1.43,
+        "baseline": 1.33
+      },
+      {
+        "date": "2024-11-30",
+        "actual": 1.33,
+        "predicted": 1.43,
+        "baseline": 1.33
+      },
+      {
+        "date": "2024-12-01",
+        "actual": 1.33,
+        "predicted": 1.43,
+        "baseline": 1.33
+      },
+      {
+        "date": "2024-12-02",
+        "actual": 1.33,
+        "predicted": 1.43,
+        "baseline": 1.33
+      },
+      {
+        "date": "2024-12-03",
+        "actual": 1.16,
+        "predicted": 1.43,
+        "baseline": 1.33
+      },
+      {
+        "date": "2024-12-04",
+        "actual": 1.15,
+        "predicted": 1.43,
+        "baseline": 1.33
+      },
+      {
+        "date": "2024-12-05",
+        "actual": 1.15,
+        "predicted": 1.43,
+        "baseline": 1.33
+      },
+      {
+        "date": "2024-12-06",
+        "actual": 1.15,
+        "predicted": 1.27,
+        "baseline": 1.16
+      },
+      {
+        "date": "2024-12-07",
+        "actual": 1.16,
+        "predicted": 1.27,
+        "baseline": 1.15
+      },
+      {
+        "date": "2024-12-08",
+        "actual": 1.16,
+        "predicted": 1.26,
+        "baseline": 1.15
+      },
+      {
+        "date": "2024-12-09",
+        "actual": 1.2,
+        "predicted": 1.26,
+        "baseline": 1.15
+      },
+      {
+        "date": "2024-12-10",
+        "actual": 1.19,
+        "predicted": 1.26,
+        "baseline": 1.16
+      },
+      {
+        "date": "2024-12-11",
+        "actual": 1.16,
+        "predicted": 1.28,
+        "baseline": 1.16
+      },
+      {
+        "date": "2024-12-12",
+        "actual": 1.16,
+        "predicted": 1.29,
+        "baseline": 1.2
+      },
+      {
+        "date": "2024-12-13",
+        "actual": 1.16,
+        "predicted": 1.28,
+        "baseline": 1.19
+      },
+      {
+        "date": "2024-12-14",
+        "actual": 1.16,
+        "predicted": 1.25,
+        "baseline": 1.16
+      },
+      {
+        "date": "2024-12-15",
+        "actual": 1.16,
+        "predicted": 1.26,
+        "baseline": 1.16
+      },
+      {
+        "date": "2024-12-16",
+        "actual": 1.16,
+        "predicted": 1.26,
+        "baseline": 1.16
+      },
+      {
+        "date": "2024-12-17",
+        "actual": 1.16,
+        "predicted": 1.26,
+        "baseline": 1.16
+      },
+      {
+        "date": "2024-12-18",
+        "actual": 1.16,
+        "predicted": 1.25,
+        "baseline": 1.16
+      },
+      {
+        "date": "2024-12-19",
+        "actual": 1.16,
+        "predicted": 1.25,
+        "baseline": 1.16
+      },
+      {
+        "date": "2024-12-20",
+        "actual": 1.16,
+        "predicted": 1.25,
+        "baseline": 1.16
+      },
+      {
+        "date": "2024-12-21",
+        "actual": 1.16,
+        "predicted": 1.25,
+        "baseline": 1.16
+      },
+      {
+        "date": "2024-12-22",
+        "actual": 1.16,
+        "predicted": 1.25,
+        "baseline": 1.16
+      },
+      {
+        "date": "2024-12-23",
+        "actual": 1.16,
+        "predicted": 1.25,
+        "baseline": 1.16
+      },
+      {
+        "date": "2024-12-24",
+        "actual": 1.23,
+        "predicted": 1.25,
+        "baseline": 1.16
+      },
+      {
+        "date": "2024-12-25",
+        "actual": 2.33,
+        "predicted": 1.25,
+        "baseline": 1.16
+      },
+      {
+        "date": "2024-12-26",
+        "actual": 1.81,
+        "predicted": 1.29,
+        "baseline": 1.16
+      },
+      {
+        "date": "2024-12-27",
+        "actual": 1.23,
+        "predicted": 1.38,
+        "baseline": 1.23
+      },
+      {
+        "date": "2024-12-28",
+        "actual": 3.94,
+        "predicted": 2.09,
+        "baseline": 2.33
+      },
+      {
+        "date": "2024-12-29",
+        "actual": 2.44,
+        "predicted": 1.62,
+        "baseline": 1.81
+      },
+      {
+        "date": "2024-12-30",
+        "actual": 1.77,
+        "predicted": 1.28,
+        "baseline": 1.23
+      },
+      {
+        "date": "2024-12-31",
+        "actual": 1.54,
+        "predicted": 3.18,
+        "baseline": 3.94
+      }
+    ]
+  },
+  "comparison": {
+    "lstm_mae": 210.00833501726314,
+    "persistence_mae": 159.52949880408786,
+    "lstm_rmse": 776.7731667032199,
+    "persistence_rmse": 700.9256257285252,
+    "rf_accuracy": 0.8969341161121983,
+    "persistence_accuracy": 0.9091106762339639,
+    "rf_macro_f1": 0.6507275134653533,
+    "persistence_macro_f1": 0.6508835795729255
+  }
+}
