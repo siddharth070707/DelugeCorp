@@ -577,6 +577,12 @@ export default function GlobalIntelligence({ stations, onOpenStationInDashboard 
                       </div>
                     </div>
                   )}
+                  {flood?.gridQuality === "uncertain_offset" && (
+                    <div className="glofas-uncertainty-flag" style={{ marginTop: 8 }}>
+                      <strong>Uncertain River Grid Match:</strong>{" "}
+                      {flood.uncertaintyReason}
+                    </div>
+                  )}
                   {envError && <p className="small env-error-text">{envError}</p>}
                 </div>
 
@@ -922,6 +928,18 @@ export default function GlobalIntelligence({ stations, onOpenStationInDashboard 
                     <p className="small" style={{ marginTop: 10, marginBottom: 0 }}>
                       {flood.coverageNote} GloFAS estimates represent modeled hydrological grids rather than physical river gauges, and DelugeCorp V2 LSTM/RF models are not applied to unvalidated global locations.
                     </p>
+                    {flood.gridQuality === "uncertain_offset" && flood.nearbyMainstem && (
+                      <div className="glofas-uncertainty-flag" style={{ marginTop: 10 }}>
+                        <strong>Data Quality Flag — Uncertain River Grid Alignment:</strong>{" "}
+                        Requested coordinate ({selected.lat.toFixed(3)}°, {selected.lon.toFixed(3)}°) snapped to a low-flow/urban GloFAS cell rather than the nearby river mainstem. Nearest active mainstem cell at{" "}
+                        <code>
+                          {flood.nearbyMainstem.gridLat.toFixed(3)}°, {flood.nearbyMainstem.gridLon.toFixed(3)}°
+                        </code>{" "}
+                        ({flood.nearbyMainstem.distanceKm.toFixed(1)} km away) estimates{" "}
+                        <strong>{flood.nearbyMainstem.latestDischarge.toFixed(1)} m³/s</strong> current /{" "}
+                        <strong>{flood.nearbyMainstem.peakDischarge.toFixed(1)} m³/s</strong> 14d peak. Original V2 thresholds remain unmodified.
+                      </div>
+                    )}
                   </>
                 ) : (
                   <p className="small">GloFAS hydrological data unavailable for this request.</p>

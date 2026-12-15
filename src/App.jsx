@@ -6,6 +6,7 @@ import { MapContainer, TileLayer, CircleMarker, Popup, useMap } from "react-leaf
 import { LineChart, Line, XAxis, YAxis, Tooltip, ReferenceLine, ResponsiveContainer, Legend } from "recharts";
 
 const GlobalIntelligence = lazy(() => import("./GlobalIntelligence"));
+const FloodIntelligence = lazy(() => import("./FloodIntelligence"));
 
 const EXTERNAL_API = import.meta.env.VITE_API ? import.meta.env.VITE_API.replace(/\/+$/, "") : "";
 const COLOR = { LOW: "#3fb27f", MEDIUM: "#e8b73a", HIGH: "#e5484d" };
@@ -98,7 +99,11 @@ function WhatIf() {
 
 export default function App() {
   const [stations, setStations] = useState([]); const [alerts, setAlerts] = useState([]); const [sel, setSel] = useState(null);
-  const [page, setPage] = useState(() => (window.location.hash === "#global-intelligence" ? "global" : "regional"));
+  const [page, setPage] = useState(() => {
+    if (window.location.hash === "#global-intelligence") return "global";
+    if (window.location.hash === "#flood-intelligence") return "flood";
+    return "regional";
+  });
   const [tileUrl, setTileUrl] = useState("https://tile.openstreetmap.org/{z}/{x}/{y}.png");
   useEffect(() => {
     const load = () => { get("/stations/").then((s) => { setStations(s); setSel((c) => c ?? s[0]?.id); }); get("/alerts/").then(setAlerts); };
@@ -177,6 +182,16 @@ export default function App() {
       >
         Global Intelligence
       </button>
+      <button
+        type="button"
+        className={`nav-tab ${page === "flood" ? "active" : ""}`}
+        onClick={() => {
+          setPage("flood");
+          window.history.replaceState(null, "", "#flood-intelligence");
+        }}
+      >
+        Flood Intelligence
+      </button>
     </nav>
     
     {page === "global" ? (
@@ -188,6 +203,10 @@ export default function App() {
             openRegionalAnchor("analytics");
           }}
         />
+      </Suspense>
+    ) : page === "flood" ? (
+      <Suspense fallback={<div className="global-intel-shell"><section><p className="small">Loading Satellite Flood Intelligence…</p></section></div>}>
+        <FloodIntelligence stations={stations} />
       </Suspense>
     ) : (
     <>

@@ -6,6 +6,7 @@
  */
 
 export const WEATHER_API_BASE = "https://api.open-meteo.com/v1/forecast";
+export const ARCHIVE_API_BASE = "https://archive-api.open-meteo.com/v1/archive";
 export const FLOOD_API_BASE = "https://flood-api.open-meteo.com/v1/flood";
 
 export const WEATHER_REFRESH_MS = 15 * 60 * 1000; // Matches Open-Meteo current.interval = 900s
@@ -321,6 +322,40 @@ export async function fetchEnvironmentalData(lat, lon, { force = false, signal }
     }
 
     const fetchedIso = new Date(now).toISOString();
+
+    // Phase 4 Data-Quality Check: when GloFAS snaps to a very low-flow grid cell (e.g. urban center
+    // offset from a river channel such as Delhi, Guwahati, Rajahmundry, or Vijayawada), probe
+    // neighboring 0.05°/0.10° cells so we transparently flag uncertain river-grid matches without
+    // silently substituting another cell's value.
+    if (flood && flood.coverage !== "unsupported") {
+      const peakVal = Math.max(
+        0,
+        ...flood.series.map((r) => (Number.isFinite(r.discharge) ? r.discharge : 0))
+      );
+      if (peakVal < 50) {
+        try {
+          const probe = await probeNearbyRiverMainstem(lat, lon, peakVal, { signal });
+          if (probe) {
+            flood = {
+              ...flood,
+              gridQuality: "uncertain_offset",
+              uncertaintyReason:
+                `Coordinate snapped to a low-flow 0.05° cell (max ${peakVal.toFixed(2)} m³/s). ` +
+                `Nearby mainstem cell (${probe.offsetLabel}, ${probe.distanceKm.toFixed(1)} km away) ` +
+                `shows ${probe.peakDischarge.toFixed(1)} m³/s peak discharge.`,
+              nearbyMainstem: probe,
+            };
+          } else {
+            flood = { ...flood, gridQuality: "verified_low_flow" };
+          }
+        } catch (probeErr) {
+          if (probeErr.name === "AbortError") throw probeErr;
+        }
+      } else {
+        flood = { ...flood, gridQuality: "matched" };
+      }
+    }
+
     const record = {
       key,
       requestedLat: lat,
@@ -356,4 +391,161 @@ export async function fetchEnvironmentalData(lat, lon, { force = false, signal }
     }
     throw err;
   }
+}
+
+const NEARBY_OFFSETS = [
+  [0, -0.05],
+  [0, 0.05],
+  [-0.05, 0],
+  [0.05, 0],
+  [0, -0.10],
+  [0, 0.10],
+  [-0.10, 0],
+  [0.10, 0],
+  [-0.10, -0.05],
+  [-0.05, -0.10],
+  [0.10, 0.05],
+  [-0.10, 0.05],
+];
+
+async function probeNearbyRiverMainstem(lat, lon, centerPeak, { startDate, endDate, signal } = {}) {
+  const candidates = NEARBY_OFFSETS.map(([dLat, dLon]) => ({
+    lat: Math.max(-89.9, Math.min(89.9, lat + dLat)),
+    lon: Math.max(-179.9, Math.min(179.9, lon + dLon)),
+    dLat,
+    dLon,
+  }));
+  const lats = candidates.map((c) => c.lat.toFixed(4)).join(",");
+  const lons = candidates.map((c) => c.lon.toFixed(4)).join(",");
+  const dateParams =
+    startDate && endDate
+      ? `&start_date=${startDate}&end_date=${endDate}`
+      : "&past_days=14&forecast_days=1";
+  const url = `${FLOOD_API_BASE}?latitude=${lats}&longitude=${lons}&daily=river_discharge${dateParams}`;
+  const raw = await fetchJsonWithRetry(url, { signal, retries: 1 });
+  const arr = Array.isArray(raw) ? raw : [raw];
+  let best = null;
+  for (let i = 0; i < arr.length; i++) {
+    const item = arr[i];
+    const dis = item?.daily?.river_discharge;
+    if (!Array.isArray(dis)) continue;
+    const vals = dis.map(finiteOrNull).filter((v) => v !== null);
+    if (!vals.length) continue;
+    const peak = Math.max(...vals);
+    const latest = vals[vals.length - 1];
+    if (peak >= Math.max(100, centerPeak * 5)) {
+      if (!best || peak > best.peakDischarge) {
+        const gLat = finiteOrNull(item.latitude) ?? candidates[i].lat;
+        const gLon = finiteOrNull(item.longitude) ?? candidates[i].lon;
+        const { dLat, dLon } = candidates[i];
+        best = {
+          gridLat: gLat,
+          gridLon: gLon,
+          distanceKm: haversineKm(lat, lon, gLat, gLon),
+          offsetLabel: `${dLat >= 0 ? "+" : ""}${dLat.toFixed(2)}° lat, ${dLon >= 0 ? "+" : ""}${dLon.toFixed(2)}° lon`,
+          latestDischarge: latest,
+          peakDischarge: peak,
+        };
+      }
+    }
+  }
+  return best;
+}
+
+const historicalCache = new Map();
+
+/**
+ * Fetch historical daily precipitation (Open-Meteo ERA5/Archive) & GloFAS river discharge
+ * for a documented flood event window.
+ */
+export async function fetchHistoricalEventHydrology(lat, lon, startDate, endDate, { signal } = {}) {
+  const key = `${lat.toFixed(2)},${lon.toFixed(2)}:${startDate}:${endDate}`;
+  if (historicalCache.has(key)) {
+    return { ...historicalCache.get(key), fromCache: true };
+  }
+
+  const weatherUrl =
+    `${ARCHIVE_API_BASE}?latitude=${lat.toFixed(4)}&longitude=${lon.toFixed(4)}` +
+    `&start_date=${startDate}&end_date=${endDate}&daily=precipitation_sum,rain_sum&timezone=UTC`;
+  const floodUrl =
+    `${FLOOD_API_BASE}?latitude=${lat.toFixed(4)}&longitude=${lon.toFixed(4)}` +
+    `&start_date=${startDate}&end_date=${endDate}&daily=river_discharge,river_discharge_max`;
+
+  const [wRes, fRes] = await Promise.allSettled([
+    fetchJsonWithRetry(weatherUrl, { signal, retries: 1 }),
+    fetchJsonWithRetry(floodUrl, { signal, retries: 1 }),
+  ]);
+
+  if (
+    (wRes.status === "rejected" && wRes.reason?.name === "AbortError") ||
+    (fRes.status === "rejected" && fRes.reason?.name === "AbortError")
+  ) {
+    throw new DOMException("Aborted", "AbortError");
+  }
+
+  const byDate = new Map();
+  if (wRes.status === "fulfilled" && wRes.value?.daily?.time) {
+    const t = wRes.value.daily.time;
+    const p = wRes.value.daily.precipitation_sum || [];
+    for (let i = 0; i < t.length; i++) {
+      byDate.set(t[i], {
+        date: t[i],
+        label: t[i].slice(5),
+        precipitation: finiteOrNull(p[i]),
+        discharge: null,
+      });
+    }
+  }
+
+  let floodGridLat = null;
+  let floodGridLon = null;
+  let maxDischarge = 0;
+  let validFloodPts = 0;
+
+  if (fRes.status === "fulfilled" && fRes.value?.daily?.time) {
+    floodGridLat = finiteOrNull(fRes.value.latitude);
+    floodGridLon = finiteOrNull(fRes.value.longitude);
+    const t = fRes.value.daily.time;
+    const q = fRes.value.daily.river_discharge || [];
+    for (let i = 0; i < t.length; i++) {
+      const val = finiteOrNull(q[i]);
+      if (val !== null) {
+        validFloodPts += 1;
+        if (val > maxDischarge) maxDischarge = val;
+      }
+      const existing = byDate.get(t[i]) || { date: t[i], label: t[i].slice(5), precipitation: null, discharge: null };
+      existing.discharge = val;
+      byDate.set(t[i], existing);
+    }
+  }
+
+  let nearbyMainstem = null;
+  if (validFloodPts > 0 && maxDischarge < 50) {
+    try {
+      nearbyMainstem = await probeNearbyRiverMainstem(lat, lon, maxDischarge, {
+        startDate,
+        endDate,
+        signal,
+      });
+    } catch (probeErr) {
+      if (probeErr.name === "AbortError") throw probeErr;
+    }
+  }
+
+  const series = Array.from(byDate.values()).sort((a, b) => a.date.localeCompare(b.date));
+  const payload = {
+    series,
+    floodGridLat,
+    floodGridLon,
+    gridDistanceKm: floodGridLat !== null && floodGridLon !== null ? haversineKm(lat, lon, floodGridLat, floodGridLon) : null,
+    maxDischarge: validFloodPts > 0 ? maxDischarge : null,
+    maxPrecipitation: series.reduce((mx, r) => (r.precipitation !== null && r.precipitation > mx ? r.precipitation : mx), 0),
+    nearbyMainstem,
+    weatherError: wRes.status === "rejected" ? wRes.reason?.message || "Historical weather unavailable." : "",
+    floodError: fRes.status === "rejected" ? fRes.reason?.message || "Historical GloFAS unavailable." : "",
+    fromCache: false,
+  };
+
+  historicalCache.set(key, payload);
+  return payload;
 }
