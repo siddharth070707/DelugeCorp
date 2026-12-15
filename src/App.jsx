@@ -7,6 +7,7 @@ import { LineChart, Line, XAxis, YAxis, Tooltip, ReferenceLine, ResponsiveContai
 
 const GlobalIntelligence = lazy(() => import("./GlobalIntelligence"));
 const FloodIntelligence = lazy(() => import("./FloodIntelligence"));
+const AiIntelligence = lazy(() => import("./AiIntelligence"));
 
 const EXTERNAL_API = import.meta.env.VITE_API ? import.meta.env.VITE_API.replace(/\/+$/, "") : "";
 const COLOR = { LOW: "#3fb27f", MEDIUM: "#e8b73a", HIGH: "#e5484d" };
@@ -102,6 +103,7 @@ export default function App() {
   const [page, setPage] = useState(() => {
     if (window.location.hash === "#global-intelligence") return "global";
     if (window.location.hash === "#flood-intelligence") return "flood";
+    if (window.location.hash === "#ai-intelligence") return "ai";
     return "regional";
   });
   const [tileUrl, setTileUrl] = useState("https://tile.openstreetmap.org/{z}/{x}/{y}.png");
@@ -192,6 +194,16 @@ export default function App() {
       >
         Flood Intelligence
       </button>
+      <button
+        type="button"
+        className={`nav-tab ${page === "ai" ? "active" : ""}`}
+        onClick={() => {
+          setPage("ai");
+          window.history.replaceState(null, "", "#ai-intelligence");
+        }}
+      >
+        AI Intelligence
+      </button>
     </nav>
     
     {page === "global" ? (
@@ -207,6 +219,10 @@ export default function App() {
     ) : page === "flood" ? (
       <Suspense fallback={<div className="global-intel-shell"><section><p className="small">Loading Satellite Flood Intelligence…</p></section></div>}>
         <FloodIntelligence stations={stations} />
+      </Suspense>
+    ) : page === "ai" ? (
+      <Suspense fallback={<div className="global-intel-shell"><section><p className="small">Loading Global AI Intelligence…</p></section></div>}>
+        <AiIntelligence />
       </Suspense>
     ) : (
     <>

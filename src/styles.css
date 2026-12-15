@@ -1762,3 +1762,147 @@ button {
     flex: 1;
   }
 }
+
+/* =========================================================
+   PHASE 5 — GLOBAL AI INTELLIGENCE & MODEL GATING
+   ========================================================= */
+
+.ai-intel-shell {
+  display: grid;
+  gap: 18px;
+}
+
+.ai-header-card {
+  display: grid;
+  gap: 14px;
+}
+
+.ai-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ai-workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(290px, 0.9fr) minmax(0, 2fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.ai-registry-col,
+.ai-main-col {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.ai-continent-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.ai-river-list {
+  display: grid;
+  gap: 8px;
+  max-height: 680px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.ai-river-item {
+  width: 100%;
+  margin-top: 0 !important;
+  text-align: left;
+  background: #0d1117 !important;
+  border: 1px solid #30363d !important;
+  border-radius: 10px !important;
+  padding: 10px 12px !important;
+  display: grid;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.ai-river-item:hover {
+  border-color: #58a6ff !important;
+}
+
+.ai-river-item.selected {
+  background: #12261b !important;
+  border-color: #3fb950 !important;
+}
+
+.ai-river-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.ai-river-head strong {
+  font-size: 13px;
+  color: #e6edf3;
+}
+
+.ai-river-item small {
+  font-size: 11px;
+  color: #8b949e;
+}
+
+.ai-detail-card code,
+.ai-prediction-box code {
+  background: #0d1117;
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: #79c0ff;
+}
+
+.ai-monitoring-banner {
+  background: rgba(88, 166, 255, 0.08);
+  border: 1px solid rgba(88, 166, 255, 0.4);
+  border-radius: 10px;
+  padding: 12px;
+  color: #79c0ff;
+  font-size: 13px;
+}
+
+.ai-prediction-box {
+  background: #0d1117;
+  border: 1px solid rgba(63, 185, 80, 0.4);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.ai-prediction-box .env-metric small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #8b949e;
+}
+
+.ai-subgrid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 1100px) {
+  .ai-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ai-workspace-grid,
+  .ai-subgrid {
+    grid-template-columns: 1fr;
+  }
+  .ai-river-list {
+    max-height: 360px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ai-kpi-strip {
+    grid-template-columns: 1fr;
+  }
+}
