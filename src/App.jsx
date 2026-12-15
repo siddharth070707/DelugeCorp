@@ -1,17 +1,26 @@
 import ModelComparison from "./ModelComparison";
 import Evaluation from "./Evaluation";
+import { localRequest } from "./localApi";
 import { useEffect, useState } from "react";
-import { MapContainer, TileLayer, CircleMarker, Popup } from "react-leaflet";
+import { MapContainer, TileLayer, CircleMarker, Popup, useMap } from "react-leaflet";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ReferenceLine, ResponsiveContainer, Legend } from "recharts";
 
-const API = (
-  import.meta.env.VITE_API ||
-  (import.meta.env.PROD ? "/api" : "http://127.0.0.1:8000/api")
-).replace(/\/+$/, "");
+const EXTERNAL_API = import.meta.env.VITE_API ? import.meta.env.VITE_API.replace(/\/+$/, "") : "";
 const COLOR = { LOW: "#3fb27f", MEDIUM: "#e8b73a", HIGH: "#e5484d" };
-const get = (p) => fetch(API + p).then((r) => r.json());
-const post = (p, b) => fetch(API + p, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) });
+const apiFetch = (p, opts) => (EXTERNAL_API ? fetch(EXTERNAL_API + p, opts) : localRequest(p, opts));
+const get = (p) => apiFetch(p).then((r) => r.json());
+const post = (p, b) => apiFetch(p, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) });
 const Badge = ({ risk }) => <span className="badge" style={{ background: COLOR[risk] || "#8fa3bb" }}>{risk || "NO DATA"}</span>;
+
+function MapInvalidator() {
+  const map = useMap();
+  useEffect(() => {
+    map.invalidateSize();
+    const timer = setTimeout(() => map.invalidateSize(), 250);
+    return () => clearTimeout(timer);
+  }, [map]);
+  return null;
+}
 
 function Chart({ id }) {
   const [d, setD] = useState(null);
@@ -39,7 +48,7 @@ function Replay({ id }) {
   useEffect(() => { get(`/replay/events/${id}/`).then((j) => setEvents(j.events || [])).catch(() => setEvents([])); }, [id]);
   const run = async (d) => {
     if (!d) return; setDate(d); setErr("");
-    const res = await fetch(`${API}/replay/${id}/?date=${d}`); const j = await res.json();
+    const res = await apiFetch(`/replay/${id}/?date=${d}`); const j = await res.json();
     if (res.ok) setR(j); else { setR(null); setErr(j.error || "Replay failed"); }
   };
   const rows = r ? r.series.map((x) => ({ t: x.date.slice(2), observed: Math.round(x.discharge), forecast: x.date === r.forecast_date ? Math.round(r.predicted_discharge) : undefined })) : [];
@@ -87,6 +96,7 @@ function WhatIf() {
 
 export default function App() {
   const [stations, setStations] = useState([]); const [alerts, setAlerts] = useState([]); const [sel, setSel] = useState(null);
+  const [tileUrl, setTileUrl] = useState("https://tile.openstreetmap.org/{z}/{x}/{y}.png");
   useEffect(() => {
     const load = () => { get("/stations/").then((s) => { setStations(s); setSel((c) => c ?? s[0]?.id); }); get("/alerts/").then(setAlerts); };
     load(); const t = setInterval(load, 60000); return () => clearInterval(t);
@@ -96,7 +106,7 @@ export default function App() {
     
     <header>
       <div className="brand">
-        <img className="corporate-logo" src="/logo.svg" alt="DelugeCorp"/>
+        <img className="corporate-logo" src={`${import.meta.env.BASE_URL}logo.svg`} alt="DelugeCorp"/>
         <div>
           <h1>Deluge<span>Corp</span></h1>
           <div className="small">PREDICT THE INEVITABLE</div>
@@ -170,7 +180,16 @@ export default function App() {
       </div>
     
           <MapContainer center={[23, 81]} zoom={5} scrollWheelZoom={true} className="map">
-            <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" attribution="© OpenStreetMap contributors" />
+            <MapInvalidator />
+            <TileLayer
+              key={tileUrl}
+              url={tileUrl}
+              maxZoom={18}
+              attribution="© OpenStreetMap contributors"
+              eventHandlers={{
+                tileerror: () => setTileUrl((cur) => cur.includes("openstreetmap.org") ? "https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png" : cur)
+              }}
+            />
             {stations.map((s) => (
               <CircleMarker key={s.id} center={[s.lat, s.lon]} radius={s.id === sel ? 14 : 10}
                 pathOptions={{ color: COLOR[s.latest?.risk_level] || "#8fa3bb", fillOpacity: 0.7 }} eventHandlers={{ click: () => setSel(s.id) }}>
@@ -206,7 +225,7 @@ function ModelIntelligence() {
   const [metrics, setMetrics] = useState(null);
 
   useEffect(() => {
-    fetch("/metrics.json")
+    fetch(`${import.meta.env.BASE_URL}metrics.json`)
       .then(r => {
         if (!r.ok) throw new Error("Metrics unavailable");
         return r.json();
