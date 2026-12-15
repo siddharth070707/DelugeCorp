@@ -1,0 +1,660 @@
+{
+  "generated_at_utc": "2026-12-15T15:34:59.725460+00:00",
+  "requested_target_span": "1990-01-01 .. 2025-12-31",
+  "effective_source_span": "1997-01-01 .. 2025-12-31 (Open-Meteo GloFAS v4 reanalysis returns null for 1990-1995)",
+  "sources": {
+    "rainfall": {
+      "provider": "Open-Meteo Historical Weather API (ECMWF ERA5 / ERA5-Land)",
+      "variable": "precipitation_sum",
+      "unit": "mm/day",
+      "license": "CC BY 4.0 (attribution required)"
+    },
+    "discharge": {
+      "provider": "Open-Meteo Global Flood API (Copernicus GloFAS v4 reanalysis)",
+      "variable": "river_discharge",
+      "unit": "m^3/s",
+      "license": "Copernicus CEMS / EFAS-GloFAS (free non-commercial & research)"
+    }
+  },
+  "stations": [
+    {
+      "id": "varanasi_ganga",
+      "name": "Ganga at Varanasi",
+      "river": "Ganga",
+      "country": "India",
+      "continent": "Asia",
+      "requested_lat": 25.325,
+      "requested_lon": 83.025,
+      "weather_grid": [
+        25.342705,
+        82.98701
+      ],
+      "flood_grid": [
+        25.325005,
+        83.025024
+      ],
+      "channel_to_grid_km": 2.06,
+      "rows": 10592,
+      "start_date": "1997-01-01",
+      "end_date": "2025-12-31",
+      "date_gaps": 0,
+      "rain_mean_mm": 2.827,
+      "rain_max_mm": 148.7,
+      "discharge_min_m3s": 212.8,
+      "discharge_median_m3s": 858.01,
+      "discharge_mean_m3s": 3078.47,
+      "discharge_max_m3s": 31259.79,
+      "csv_bytes": 292641
+    },
+    {
+      "id": "cuttack_mahanadi",
+      "name": "Mahanadi at Cuttack",
+      "river": "Mahanadi",
+      "country": "India",
+      "continent": "Asia",
+      "requested_lat": 20.475,
+      "requested_lon": 85.875,
+      "weather_grid": [
+        20.49209,
+        85.83082
+      ],
+      "flood_grid": [
+        20.475006,
+        85.875
+      ],
+      "channel_to_grid_km": 0.76,
+      "rows": 10592,
+      "start_date": "1997-01-01",
+      "end_date": "2025-12-31",
+      "date_gaps": 0,
+      "rain_mean_mm": 4.595,
+      "rain_max_mm": 147.8,
+      "discharge_min_m3s": 0.0,
+      "discharge_median_m3s": 778.83,
+      "discharge_mean_m3s": 2199.37,
+      "discharge_max_m3s": 34672.68,
+      "csv_bytes": 291348
+    },
+    {
+      "id": "delhi_yamuna_mainstem",
+      "name": "Yamuna at Delhi (Mainstem)",
+      "river": "Yamuna",
+      "country": "India",
+      "continent": "Asia",
+      "requested_lat": 28.725,
+      "requested_lon": 77.175,
+      "weather_grid": [
+        28.717047,
+        77.15754
+      ],
+      "flood_grid": [
+        28.725006,
+        77.17502
+      ],
+      "channel_to_grid_km": 3.3,
+      "rows": 10592,
+      "start_date": "1997-01-01",
+      "end_date": "2025-12-31",
+      "date_gaps": 0,
+      "rain_mean_mm": 1.886,
+      "rain_max_mm": 184.1,
+      "discharge_min_m3s": 79.54,
+      "discharge_median_m3s": 164.2,
+      "discharge_mean_m3s": 311.42,
+      "discharge_max_m3s": 3588.22,
+      "csv_bytes": 286637
+    },
+    {
+      "id": "guwahati_brahmaputra_mainstem",
+      "name": "Brahmaputra at Guwahati (Mainstem)",
+      "river": "Brahmaputra",
+      "country": "India",
+      "continent": "Asia",
+      "requested_lat": 26.225,
+      "requested_lon": 91.725,
+      "weather_grid": [
+        26.25659,
+        91.679474
+      ],
+      "flood_grid": [
+        26.225006,
+        91.725006
+      ],
+      "channel_to_grid_km": 4.62,
+      "rows": 10592,
+      "start_date": "1997-01-01",
+      "end_date": "2025-12-31",
+      "date_gaps": 0,
+      "rain_mean_mm": 7.755,
+      "rain_max_mm": 185.5,
+      "discharge_min_m3s": 1620.81,
+      "discharge_median_m3s": 10446.2,
+      "discharge_mean_m3s": 14445.51,
+      "discharge_max_m3s": 68075.96,
+      "csv_bytes": 304606
+    },
+    {
+      "id": "rajahmundry_godavari_mainstem",
+      "name": "Godavari at Rajahmundry (Mainstem)",
+      "river": "Godavari",
+      "country": "India",
+      "continent": "Asia",
+      "requested_lat": 16.925,
+      "requested_lon": 81.725,
+      "weather_grid": [
+        16.906853,
+        81.72414
+      ],
+      "flood_grid": [
+        16.925003,
+        81.725006
+      ],
+      "channel_to_grid_km": 3.2,
+      "rows": 10592,
+      "start_date": "1997-01-01",
+      "end_date": "2025-12-31",
+      "date_gaps": 0,
+      "rain_mean_mm": 3.427,
+      "rain_max_mm": 190.7,
+      "discharge_min_m3s": 0.0,
+      "discharge_median_m3s": 509.5,
+      "discharge_mean_m3s": 3661.83,
+      "discharge_max_m3s": 57410.62,
+      "csv_bytes": 291296
+    },
+    {
+      "id": "vijayawada_krishna_mainstem",
+      "name": "Krishna at Vijayawada (Mainstem)",
+      "river": "Krishna",
+      "country": "India",
+      "continent": "Asia",
+      "requested_lat": 16.425,
+      "requested_lon": 80.625,
+      "weather_grid": [
+        16.414762,
+        80.66604
+      ],
+      "flood_grid": [
+        16.425003,
+        80.625
+      ],
+      "channel_to_grid_km": 2.83,
+      "rows": 10592,
+      "start_date": "1997-01-01",
+      "end_date": "2025-12-31",
+      "date_gaps": 0,
+      "rain_mean_mm": 2.949,
+      "rain_max_mm": 197.3,
+      "discharge_min_m3s": 0.0,
+      "discharge_median_m3s": 263.24,
+      "discharge_mean_m3s": 1161.72,
+      "discharge_max_m3s": 33727.72,
+      "csv_bytes": 286396
+    },
+    {
+      "id": "mekong_kratie",
+      "name": "Mekong at Kratie",
+      "river": "Mekong",
+      "country": "Cambodia",
+      "continent": "Asia",
+      "requested_lat": 12.425,
+      "requested_lon": 105.975,
+      "weather_grid": [
+        12.407733,
+        106.00181
+      ],
+      "flood_grid": [
+        12.425003,
+        105.975006
+      ],
+      "channel_to_grid_km": 2.33,
+      "rows": 10592,
+      "start_date": "1997-01-01",
+      "end_date": "2025-12-31",
+      "date_gaps": 0,
+      "rain_mean_mm": 4.739,
+      "rain_max_mm": 127.3,
+      "discharge_min_m3s": 18.23,
+      "discharge_median_m3s": 6207.69,
+      "discharge_mean_m3s": 12340.07,
+      "discharge_max_m3s": 95498.27,
+      "csv_bytes": 302081
+    },
+    {
+      "id": "yangtze_wuhan",
+      "name": "Yangtze at Wuhan",
+      "river": "Yangtze",
+      "country": "China",
+      "continent": "Asia",
+      "requested_lat": 30.575,
+      "requested_lon": 114.225,
+      "weather_grid": [
+        30.544815,
+        114.24706
+      ],
+      "flood_grid": [
+        30.575005,
+        114.225006
+      ],
+      "channel_to_grid_km": 2.21,
+      "rows": 10592,
+      "start_date": "1997-01-01",
+      "end_date": "2025-12-31",
+      "date_gaps": 0,
+      "rain_mean_mm": 3.776,
+      "rain_max_mm": 218.4,
+      "discharge_min_m3s": 4687.13,
+      "discharge_median_m3s": 18619.87,
+      "discharge_mean_m3s": 23471.16,
+      "discharge_max_m3s": 107645.54,
+      "csv_bytes": 306279
+    },
+    {
+      "id": "indus_sukkur",
+      "name": "Indus at Sukkur",
+      "river": "Indus",
+      "country": "Pakistan",
+      "continent": "Asia",
+      "requested_lat": 27.675,
+      "requested_lon": 68.825,
+      "weather_grid": [
+        27.662565,
+        68.78788
+      ],
+      "flood_grid": [
+        27.675003,
+        68.82501
+      ],
+      "channel_to_grid_km": 2.23,
+      "rows": 10592,
+      "start_date": "1997-01-01",
+      "end_date": "2025-12-31",
+      "date_gaps": 0,
+      "rain_mean_mm": 0.461,
+      "rain_max_mm": 128.0,
+      "discharge_min_m3s": 0.0,
+      "discharge_median_m3s": 2545.83,
+      "discharge_mean_m3s": 3973.34,
+      "discharge_max_m3s": 30407.84,
+      "csv_bytes": 297254
+    },
+    {
+      "id": "amazon_obidos",
+      "name": "Amazon at \u00d3bidos",
+      "river": "Amazon",
+      "country": "Brazil",
+      "continent": "South America",
+      "requested_lat": -1.925,
+      "requested_lon": -55.575,
+      "weather_grid": [
+        -1.9332162,
+        -55.560852
+      ],
+      "flood_grid": [
+        -1.9249992,
+        -55.57499
+      ],
+      "channel_to_grid_km": 1.11,
+      "rows": 10592,
+      "start_date": "1997-01-01",
+      "end_date": "2025-12-31",
+      "date_gaps": 0,
+      "rain_mean_mm": 7.517,
+      "rain_max_mm": 226.3,
+      "discharge_min_m3s": 34196.94,
+      "discharge_median_m3s": 184500.46,
+      "discharge_mean_m3s": 188887.7,
+      "discharge_max_m3s": 344349.08,
+      "csv_bytes": 319278
+    },
+    {
+      "id": "parana_corrientes",
+      "name": "Paran\u00e1 at Corrientes",
+      "river": "Paran\u00e1",
+      "country": "Argentina",
+      "continent": "South America",
+      "requested_lat": -27.475,
+      "requested_lon": -58.925,
+      "weather_grid": [
+        -27.45167,
+        -58.89261
+      ],
+      "flood_grid": [
+        -27.474998,
+        -58.924995
+      ],
+      "channel_to_grid_km": 2.53,
+      "rows": 10592,
+      "start_date": "1997-01-01",
+      "end_date": "2025-12-31",
+      "date_gaps": 0,
+      "rain_mean_mm": 3.997,
+      "rain_max_mm": 165.8,
+      "discharge_min_m3s": 7094.78,
+      "discharge_median_m3s": 19407.86,
+      "discharge_mean_m3s": 20923.73,
+      "discharge_max_m3s": 87699.05,
+      "csv_bytes": 308009
+    },
+    {
+      "id": "orinoco_ciudad_bolivar",
+      "name": "Orinoco at Ciudad Bol\u00edvar",
+      "river": "Orinoco",
+      "country": "Venezuela",
+      "continent": "South America",
+      "requested_lat": 8.175,
+      "requested_lon": -63.575,
+      "weather_grid": [
+        8.189807,
+        -63.57022
+      ],
+      "flood_grid": [
+        8.175003,
+        -63.57499
+      ],
+      "channel_to_grid_km": 1.56,
+      "rows": 10592,
+      "start_date": "1997-01-01",
+      "end_date": "2025-12-31",
+      "date_gaps": 0,
+      "rain_mean_mm": 3.22,
+      "rain_max_mm": 131.2,
+      "discharge_min_m3s": 1878.32,
+      "discharge_median_m3s": 28839.32,
+      "discharge_mean_m3s": 30329.96,
+      "discharge_max_m3s": 74643.9,
+      "csv_bytes": 306343
+    },
+    {
+      "id": "mississippi_vicksburg",
+      "name": "Mississippi at Vicksburg",
+      "river": "Mississippi",
+      "country": "United States",
+      "continent": "North America",
+      "requested_lat": 32.275,
+      "requested_lon": -90.975,
+      "weather_grid": [
+        32.302284,
+        -90.98181
+      ],
+      "flood_grid": [
+        32.275,
+        -90.97499
+      ],
+      "channel_to_grid_km": 2.63,
+      "rows": 10592,
+      "start_date": "1997-01-01",
+      "end_date": "2025-12-31",
+      "date_gaps": 0,
+      "rain_mean_mm": 3.442,
+      "rain_max_mm": 216.7,
+      "discharge_min_m3s": 5151.29,
+      "discharge_median_m3s": 17377.0,
+      "discharge_mean_m3s": 19805.23,
+      "discharge_max_m3s": 82034.17,
+      "csv_bytes": 306467
+    },
+    {
+      "id": "missouri_hermann",
+      "name": "Missouri at Hermann",
+      "river": "Missouri",
+      "country": "United States",
+      "continent": "North America",
+      "requested_lat": 38.725,
+      "requested_lon": -91.375,
+      "weather_grid": [
+        38.69947,
+        -91.348755
+      ],
+      "flood_grid": [
+        38.725006,
+        -91.37499
+      ],
+      "channel_to_grid_km": 2.44,
+      "rows": 10592,
+      "start_date": "1997-01-01",
+      "end_date": "2025-12-31",
+      "date_gaps": 0,
+      "rain_mean_mm": 2.86,
+      "rain_max_mm": 91.5,
+      "discharge_min_m3s": 858.01,
+      "discharge_median_m3s": 1939.89,
+      "discharge_mean_m3s": 2556.53,
+      "discharge_max_m3s": 20136.24,
+      "csv_bytes": 297322
+    },
+    {
+      "id": "mackenzie_norman_wells",
+      "name": "Mackenzie at Norman Wells",
+      "river": "Mackenzie",
+      "country": "Canada",
+      "continent": "North America",
+      "requested_lat": 65.275,
+      "requested_lon": -126.875,
+      "weather_grid": [
+        65.27241,
+        -126.91011
+      ],
+      "flood_grid": [
+        65.275,
+        -126.87499
+      ],
+      "channel_to_grid_km": 1.31,
+      "rows": 10592,
+      "start_date": "1997-01-01",
+      "end_date": "2025-12-31",
+      "date_gaps": 0,
+      "rain_mean_mm": 0.927,
+      "rain_max_mm": 41.6,
+      "discharge_min_m3s": 2869.78,
+      "discharge_median_m3s": 7193.49,
+      "discharge_mean_m3s": 8742.72,
+      "discharge_max_m3s": 27163.4,
+      "csv_bytes": 300641
+    },
+    {
+      "id": "danube_budapest",
+      "name": "Danube at Budapest",
+      "river": "Danube",
+      "country": "Hungary",
+      "continent": "Europe",
+      "requested_lat": 47.525,
+      "requested_lon": 19.025,
+      "weather_grid": [
+        47.486816,
+        19.06404
+      ],
+      "flood_grid": [
+        47.525,
+        19.02501
+      ],
+      "channel_to_grid_km": 2.49,
+      "rows": 10592,
+      "start_date": "1997-01-01",
+      "end_date": "2025-12-31",
+      "date_gaps": 0,
+      "rain_mean_mm": 1.768,
+      "rain_max_mm": 45.3,
+      "discharge_min_m3s": 1024.65,
+      "discharge_median_m3s": 2327.09,
+      "discharge_mean_m3s": 2536.88,
+      "discharge_max_m3s": 12646.37,
+      "csv_bytes": 297102
+    },
+    {
+      "id": "rhine_cologne",
+      "name": "Rhine at Cologne",
+      "river": "Rhine",
+      "country": "Germany",
+      "continent": "Europe",
+      "requested_lat": 50.875,
+      "requested_lon": 6.975,
+      "weather_grid": [
+        50.861156,
+        6.8983955
+      ],
+      "flood_grid": [
+        50.875,
+        6.975006
+      ],
+      "channel_to_grid_km": 2.25,
+      "rows": 10592,
+      "start_date": "1997-01-01",
+      "end_date": "2025-12-31",
+      "date_gaps": 0,
+      "rain_mean_mm": 2.542,
+      "rain_max_mm": 157.2,
+      "discharge_min_m3s": 537.27,
+      "discharge_median_m3s": 1873.99,
+      "discharge_mean_m3s": 2110.7,
+      "discharge_max_m3s": 10422.18,
+      "csv_bytes": 296339
+    },
+    {
+      "id": "elbe_dresden",
+      "name": "Elbe at Dresden",
+      "river": "Elbe",
+      "country": "Germany",
+      "continent": "Europe",
+      "requested_lat": 51.025,
+      "requested_lon": 13.775,
+      "weather_grid": [
+        51.001755,
+        13.846153
+      ],
+      "flood_grid": [
+        51.025,
+        13.775009
+      ],
+      "channel_to_grid_km": 2.63,
+      "rows": 10592,
+      "start_date": "1997-01-01",
+      "end_date": "2025-12-31",
+      "date_gaps": 0,
+      "rain_mean_mm": 2.196,
+      "rain_max_mm": 117.3,
+      "discharge_min_m3s": 19.18,
+      "discharge_median_m3s": 238.88,
+      "discharge_mean_m3s": 304.17,
+      "discharge_max_m3s": 3434.58,
+      "csv_bytes": 284652
+    },
+    {
+      "id": "nile_cairo",
+      "name": "Nile at Cairo",
+      "river": "Nile",
+      "country": "Egypt",
+      "continent": "Africa",
+      "requested_lat": 29.975,
+      "requested_lon": 31.175,
+      "weather_grid": [
+        29.982424,
+        31.153847
+      ],
+      "flood_grid": [
+        29.975006,
+        31.175003
+      ],
+      "channel_to_grid_km": 2.21,
+      "rows": 10592,
+      "start_date": "1997-01-01",
+      "end_date": "2025-12-31",
+      "date_gaps": 0,
+      "rain_mean_mm": 0.048,
+      "rain_max_mm": 41.4,
+      "discharge_min_m3s": 2420.03,
+      "discharge_median_m3s": 9077.2,
+      "discharge_mean_m3s": 11069.35,
+      "discharge_max_m3s": 29990.64,
+      "csv_bytes": 300899
+    },
+    {
+      "id": "congo_kinshasa",
+      "name": "Congo at Kinshasa",
+      "river": "Congo",
+      "country": "DR Congo",
+      "continent": "Africa",
+      "requested_lat": -4.275,
+      "requested_lon": 15.275,
+      "weather_grid": [
+        -4.253075,
+        15.294118
+      ],
+      "flood_grid": [
+        -4.2749977,
+        15.275009
+      ],
+      "channel_to_grid_km": 1.24,
+      "rows": 10592,
+      "start_date": "1997-01-01",
+      "end_date": "2025-12-31",
+      "date_gaps": 0,
+      "rain_mean_mm": 3.202,
+      "rain_max_mm": 120.2,
+      "discharge_min_m3s": 16787.04,
+      "discharge_median_m3s": 33341.63,
+      "discharge_mean_m3s": 36093.61,
+      "discharge_max_m3s": 91832.22,
+      "csv_bytes": 308211
+    },
+    {
+      "id": "niger_niamey",
+      "name": "Niger at Niamey",
+      "river": "Niger",
+      "country": "Niger",
+      "continent": "Africa",
+      "requested_lat": 13.475,
+      "requested_lon": 2.075,
+      "weather_grid": [
+        13.462214,
+        2.0585544
+      ],
+      "flood_grid": [
+        13.475006,
+        2.0750122
+      ],
+      "channel_to_grid_km": 2.33,
+      "rows": 10592,
+      "start_date": "1997-01-01",
+      "end_date": "2025-12-31",
+      "date_gaps": 0,
+      "rain_mean_mm": 0.806,
+      "rain_max_mm": 90.2,
+      "discharge_min_m3s": 4.42,
+      "discharge_median_m3s": 643.17,
+      "discharge_mean_m3s": 1603.21,
+      "discharge_max_m3s": 9659.51,
+      "csv_bytes": 287067
+    },
+    {
+      "id": "murray_mildura",
+      "name": "Murray at Mildura",
+      "river": "Murray",
+      "country": "Australia",
+      "continent": "Oceania",
+      "requested_lat": -34.225,
+      "requested_lon": 142.175,
+      "weather_grid": [
+        -34.27065,
+        142.17064
+      ],
+      "flood_grid": [
+        -34.225,
+        142.17502
+      ],
+      "channel_to_grid_km": 2.82,
+      "rows": 10592,
+      "start_date": "1997-01-01",
+      "end_date": "2025-12-31",
+      "date_gaps": 0,
+      "rain_mean_mm": 0.711,
+      "rain_max_mm": 95.5,
+      "discharge_min_m3s": 39.18,
+      "discharge_median_m3s": 132.66,
+      "discharge_mean_m3s": 252.56,
+      "discharge_max_m3s": 7045.93,
+      "csv_bytes": 283805
+    }
+  ],
+  "total_csv_bytes": 6554673
+}
