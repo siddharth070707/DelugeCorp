@@ -155,6 +155,20 @@ export async function evaluateLiveStationInference(river, envRecord) {
   const { windowDates, rain14, discharge14, fcFlowByDate } = aligned;
   const threshold = river.trainThreshold;
   const latestQ = discharge14[WINDOW - 1];
+  const maxQ14 = Math.max(...discharge14);
+  const maxRain14 = Math.max(...rain14);
+
+  // Refuse severe out-of-distribution inputs instead of returning clipped/saturated V2 predictions
+  if (maxQ14 > threshold * 5.0 || maxRain14 > 500) {
+    return {
+      eligible: false,
+      status: "severe_ood",
+      reason:
+        `Severely out-of-distribution input blocked for ${river.name}: observed flow (${maxQ14.toFixed(0)} m³/s) ` +
+        `or 24h precipitation (${maxRain14.toFixed(1)} mm) exceeds the V2 training normalization cap (${(threshold * 5).toFixed(0)} m³/s / 500 mm).`,
+    };
+  }
+
   const latestRain = rain14[WINDOW - 1];
   const predictor = await getV2BrowserPredictor();
   const pred = predictor.predict(rain14, discharge14, threshold, [latestRain, latestRain, latestRain]);
@@ -215,9 +229,22 @@ export async function evaluateLiveV4Inference(river, envRecord, v4Meta) {
 
   const oodWarnings = [];
   const zMaxObserved = (Math.log1p(maxQ14) - v4Meta.mu_log) / v4Meta.sigma_log;
-  if (zMaxObserved > 5.0 || maxQ14 > threshold * 4.0) {
+  const zMinObserved = (Math.log1p(Math.min(...discharge14)) - v4Meta.mu_log) / v4Meta.sigma_log;
+
+  // Hard-refuse severely out-of-distribution inputs that exceed the training domain
+  if (zMaxObserved > 6.0 || zMinObserved < -6.0 || maxQ14 > threshold * 8.0 || maxRain14 > 500) {
+    return {
+      eligible: false,
+      status: "severe_ood",
+      reason:
+        `Severely out-of-distribution input blocked for ${v4Meta.name}: input flow (${maxQ14.toFixed(0)} m³/s, ` +
+        `z=${zMaxObserved.toFixed(1)}) or rainfall (${maxRain14.toFixed(1)} mm/d) lies outside safe model extrapolation bounds.`,
+    };
+  }
+
+  if (zMaxObserved > 4.2 || maxQ14 > threshold * 3.0) {
     oodWarnings.push(
-      `Observed GloFAS flow (${maxQ14.toFixed(0)} m³/s) sits in extreme upper tail (>4x training p95 scaling reference).`
+      `Observed GloFAS flow (${maxQ14.toFixed(0)} m³/s) sits in upper hydrological tail (>3x training p95 scaling reference).`
     );
   }
   if (maxRain14 > 250) {

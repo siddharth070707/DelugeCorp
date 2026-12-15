@@ -344,9 +344,21 @@ export default function AiIntelligence() {
               <p className="small">Validating 14-day aligned inputs and running browser inference…</p>
             )}
 
-            {v4Inference && !v4Inference.eligible && (
-              <div className="ai-monitoring-banner">
-                <strong>Environmental Monitoring Only — Experimental V4 Gated Off</strong>
+              {v4Inference && !v4Inference.eligible && (
+              <div
+                className={
+                  v4Inference.status === "severe_ood" || v4Inference.status === "stale_inputs"
+                    ? "glofas-uncertainty-flag"
+                    : "ai-monitoring-banner"
+                }
+              >
+                <strong>
+                  {v4Inference.status === "severe_ood"
+                    ? "Severely Out-of-Distribution Input Blocked — Safety Gate Active"
+                    : v4Inference.status === "stale_inputs"
+                      ? "Inference Paused — Stale Environmental Inputs"
+                      : "Environmental Monitoring Only — Experimental V4 Gated Off"}
+                </strong>
                 <p className="small" style={{ margin: "4px 0 0 0", color: "#e6edf3" }}>
                   {v4Inference.reason}
                 </p>
@@ -743,6 +755,25 @@ export default function AiIntelligence() {
                 </tbody>
               </table>
             </div>
+          </section>
+
+          <section>
+            <div className="eyebrow">SCIENTIFIC DISCLOSURES &amp; VALIDATION SCOPE</div>
+            <h3>Methodological Limitations &amp; Promotion Governance</h3>
+            <ul className="flood-distinction-list">
+              <li>
+                <strong>Promotion Selection Bias Disclosure:</strong> Individual river promotion (18 experimental basins promoted vs 4 megabasins held back) was decided on each basin&apos;s held-out chronological test split (`2021–2025`). Independent prospective forward validation on unseen future hydrological years remains necessary before operational reliance.
+              </li>
+              <li>
+                <strong>No Superiority Claim Over GloFAS:</strong> Live Open-Meteo GloFAS v4 `+72h` forecasts are shown for context alongside V4 `+72h`, because multi-year archived GloFAS NWP reforecasts are unavailable for identical historical window benchmarking.
+              </li>
+              <li>
+                <strong>No Global Accuracy Claim &amp; OOD Gating:</strong> V4 evaluation applies only to the 22 verified mainstem coordinates, and zero-shot Leave-One-Continent-Out skill varies substantially across regimes. Stale, incomplete, gapped, or severely out-of-distribution inputs are automatically blocked from generating risk classifications.
+              </li>
+              <li>
+                <strong>Academic Research Prototype Only:</strong> Training-derived 95th-percentile discharge scales are internal dimensionless normalization constants, never official flood danger levels or emergency advisories.
+              </li>
+            </ul>
           </section>
         </div>
       </div>
