@@ -15,6 +15,20 @@ if not SECRET_KEY:
         raise RuntimeError("DJANGO_SECRET_KEY environment variable must be set in production.")
 
 if _is_readonly:
+    INSTALLED_APPS = [
+        "django.contrib.auth",
+        "django.contrib.contenttypes",
+        "rest_framework",
+        "corsheaders",
+        "flood",
+    ]
+    MIDDLEWARE = [
+        "corsheaders.middleware.CorsMiddleware",
+        "django.middleware.security.SecurityMiddleware",
+        "django.middleware.common.CommonMiddleware",
+        "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    ]
+    TEMPLATES = [{"BACKEND": "django.template.backends.django.DjangoTemplates", "APP_DIRS": False, "OPTIONS": {}}]
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.sqlite3",

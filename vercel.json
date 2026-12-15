@@ -1,12 +1,17 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
-  "buildCommand": "npm run build",
+  "buildCommand": "npm run build && rm -rf node_modules",
   "outputDirectory": "dist",
+  "build": {
+    "env": {
+      "VERCEL_ANALYZE_BUILD_OUTPUT": "1"
+    }
+  },
   "functions": {
-    "api/index.py": {
+    "api/**/*.py": {
       "maxDuration": 30,
-      "excludeFiles": "{backend/ml_candidates/**,reports/**,src/**,public/**,node_modules/**,dist/**,*.sh,README.md,LICENSE,docker-compose.yml}"
+      "excludeFiles": "{.git/**,**/.git/**,node_modules/**,**/node_modules/**,dist/**,src/**,public/**,reports/**,backend/ml_candidates/**,**/ml_candidates/**,**/tests/**,**/test/**,**/__tests__/**,**/testing/**,**/doc/**,**/docs/**,**/examples/**,**/datasets/**,**/locale/**,**/__pycache__/**,**/*.pyc,**/*.pyo,**/*.pyi,**/django/contrib/admin/**,**/django/contrib/admindocs/**,**/django/contrib/gis/**,**/django/contrib/sitemaps/**,**/django/contrib/flatpages/**,**/django/contrib/redirects/**,**/django/contrib/syndication/**,backend/train*.py,backend/evaluate*.py,backend/download_data.py,backend/verify_runtime.py,backend/requirements*.txt,backend/Dockerfile,backend/.dockerignore,backend/config/celery.py,backend/flood/tasks.py,*.sh,*.md,LICENSE,docker-compose.yml,package*.json,vite.config.js,index.html,.env*}"
     }
   },
   "rewrites": [
