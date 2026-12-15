@@ -6,7 +6,7 @@
 
 ### Global Satellite Intelligence & Flood Prediction System
 
-**Live Website:** [https://siddharth070707.github.io/DelugeCorp/](https://siddharth070707.github.io/DelugeCorp/)
+**Live Website:** [https://siddharth070707.github.io/DelugeCorp/](https://siddharth070707.github.io/DelugeCorp/) · **Technical Report:** [docs/PROJECT_REPORT.md](docs/PROJECT_REPORT.md)
 
 ![React](https://img.shields.io/badge/React-18.3-61DAFB)
 ![Vite](https://img.shields.io/badge/Vite-6.4-646CFF)
@@ -21,6 +21,18 @@
 DelugeCorp V4 is an academic hydro-meteorological research prototype combining browser-native **Long Short-Term Memory (LSTM)** and **Random Forest (RF)** models, **interactive 3D Earth satellite visualization**, **multi-date flood extent comparison**, and **on-demand global river and weather telemetry** hosted statically via GitHub Pages.
 
 > **Important Notice:** DelugeCorp is an academic prototype for historical research and environmental exploration only. It is **not** an operational flood forecasting or public emergency warning system.
+
+## Screenshot Gallery
+
+| Regional Hydrology & Simulator | 3D Global Earth Observatory |
+| :---: | :---: |
+| ![Regional Dashboard](docs/screenshots/01-regional-dashboard.png) | ![3D Earth Observatory](docs/screenshots/02-global-3d-earth.png) |
+| **Multi-Layer NASA GIBS Overlays** | **Open-Meteo Weather & GloFAS Grid Alert** |
+| ![NASA GIBS Overlays](docs/screenshots/03-nasa-satellite-imagery.png) | ![Global Weather & Hydrology](docs/screenshots/04-global-weather-monitoring.png) |
+| **Before / After MODIS Flood Split Slider** | **OPERA Sentinel-1 C-Band SAR Water** |
+| ![Before After Flood Comparison](docs/screenshots/07-before-after-flood-comparison.png) | ![Sentinel-1 SAR Water](docs/screenshots/08-sentinel-1-sar-imagery.png) |
+| **Live V4 +72h Inference vs GloFAS & Persistence** | **22-Basin Coverage & Persistence Gate** |
+| ![Live V4 Prediction](docs/screenshots/11-v4-live-ai-prediction.png) | ![22 Basin Coverage](docs/screenshots/14-global-river-coverage.png) |
 
 ## Key Features
 
