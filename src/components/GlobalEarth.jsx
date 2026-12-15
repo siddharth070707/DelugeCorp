@@ -12,21 +12,52 @@ import {
   latLonToVector3,
   vector3ToLatLon,
 } from "../globe/geoUtils";
+import {
+  buildTileUrl,
+  getVisibleGibsTiles,
+  GibsTileCache,
+} from "../globe/gibsClient";
+import { SATELLITE_LAYERS } from "../globe/layerRegistry";
 
+const DEG2RAD = Math.PI / 180;
 const RISK_HEX = {
   LOW: 0x3fb27f,
   MEDIUM: 0xe8b73a,
   HIGH: 0xe5484d,
 };
-
 const DEFAULT_VIEW = { lat: 20, lon: 65, distance: 2.55 };
 
 function easeInOutCubic(t) {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 }
 
+function getOrCreateTileGeometry(geomCache, z, row, col, bounds, radius) {
+  const gKey = `${z}:${row}:${col}:${radius.toFixed(4)}`;
+  let geom = geomCache.get(gKey);
+  if (!geom) {
+    const phiStart = (bounds.west + 180) * DEG2RAD;
+    const phiLength = Math.max(1e-4, (bounds.east - bounds.west) * DEG2RAD);
+    const thetaStart = (90 - bounds.north) * DEG2RAD;
+    const thetaLength = Math.max(1e-4, (bounds.north - bounds.south) * DEG2RAD);
+    geom = new THREE.SphereGeometry(radius, 14, 10, phiStart, phiLength, thetaStart, thetaLength);
+    geomCache.set(gKey, geom);
+  }
+  return geom;
+}
+
 const GlobalEarth = forwardRef(function GlobalEarth(
-  { stations, layers, selectedLocation, onCountriesReady, onSelectLocation, onHoverCoord },
+  {
+    stations,
+    layers,
+    opacities,
+    observationDate,
+    layerAvailability,
+    selectedLocation,
+    onCountriesReady,
+    onSelectLocation,
+    onHoverCoord,
+    onTileStatusChange,
+  },
   ref
 ) {
   const containerRef = useRef(null);
@@ -38,10 +69,34 @@ const GlobalEarth = forwardRef(function GlobalEarth(
     graticuleLines: null,
     stationGroup: null,
     selectionGroup: null,
+    satelliteRoot: null,
+    layerGroups: new Map(),
+    tileCache: null,
+    geomCache: new Map(),
     countries: [],
+    syncTiles: null,
   });
-  const callbacksRef = useRef({ onSelectLocation, onHoverCoord, onCountriesReady });
-  callbacksRef.current = { onSelectLocation, onHoverCoord, onCountriesReady };
+
+  const propsRef = useRef({
+    layers,
+    opacities,
+    observationDate,
+    layerAvailability,
+  });
+  propsRef.current = { layers, opacities, observationDate, layerAvailability };
+
+  const callbacksRef = useRef({
+    onSelectLocation,
+    onHoverCoord,
+    onCountriesReady,
+    onTileStatusChange,
+  });
+  callbacksRef.current = {
+    onSelectLocation,
+    onHoverCoord,
+    onCountriesReady,
+    onTileStatusChange,
+  };
 
   const [webglError, setWebglError] = useState("");
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -82,6 +137,7 @@ const GlobalEarth = forwardRef(function GlobalEarth(
         el.requestFullscreen?.().catch(() => {});
       }
     },
+    refreshTiles: () => stateRef.current.syncTiles?.(true),
     isFullscreen,
   }));
 
@@ -154,14 +210,14 @@ const GlobalEarth = forwardRef(function GlobalEarth(
     stateRef.current.camera = camera;
     stateRef.current.controls = controls;
 
-    // Lighting (cool orbital ambient + angled sun directional light)
+    // Lighting
     const hemiLight = new THREE.HemisphereLight(0xa8d1ff, 0x1b2b3d, 1.15);
     scene.add(hemiLight);
     const sunLight = new THREE.DirectionalLight(0xeef6ff, 1.55);
     sunLight.position.set(5, 2.5, 4);
     scene.add(sunLight);
 
-    // Subtle low-cost starfield
+    // Starfield
     const starPositions = new Float32Array(550 * 3);
     for (let i = 0; i < 550; i++) {
       const r = 16 + Math.random() * 12;
@@ -177,7 +233,7 @@ const GlobalEarth = forwardRef(function GlobalEarth(
     const stars = new THREE.Points(starGeom, starMat);
     scene.add(stars);
 
-    // Earth Sphere
+    // Base procedural vector Earth sphere (R = 1.0)
     const { colorTexture, specularTexture } = buildEarthTextures(countriesGeoJson);
     const earthGeom = new THREE.SphereGeometry(1, 64, 48);
     const earthMat = new THREE.MeshPhongMaterial({
@@ -188,6 +244,21 @@ const GlobalEarth = forwardRef(function GlobalEarth(
     });
     const earthMesh = new THREE.Mesh(earthGeom, earthMat);
     scene.add(earthMesh);
+
+    // Satellite GIBS tiles container (R = 1.001 .. 1.004)
+    const satelliteRoot = new THREE.Group();
+    scene.add(satelliteRoot);
+    stateRef.current.satelliteRoot = satelliteRoot;
+    const layerGroups = new Map();
+    SATELLITE_LAYERS.forEach((layer) => {
+      const grp = new THREE.Group();
+      satelliteRoot.add(grp);
+      layerGroups.set(layer.id, grp);
+    });
+    stateRef.current.layerGroups = layerGroups;
+
+    const tileCache = new GibsTileCache(72);
+    stateRef.current.tileCache = tileCache;
 
     // Atmospheric Fresnel rim glow
     const atmosGeom = new THREE.SphereGeometry(1.045, 48, 36);
@@ -214,28 +285,28 @@ const GlobalEarth = forwardRef(function GlobalEarth(
     const atmosMesh = new THREE.Mesh(atmosGeom, atmosMat);
     scene.add(atmosMesh);
 
-    // Graticule layer
+    // Graticule layer above satellite patches
     const gratGeom = new THREE.BufferGeometry();
-    gratGeom.setAttribute("position", new THREE.BufferAttribute(buildGraticulePositions(1.002, 15), 3));
-    const gratMat = new THREE.LineBasicMaterial({ color: 0x58a6ff, transparent: true, opacity: 0.14 });
+    gratGeom.setAttribute("position", new THREE.BufferAttribute(buildGraticulePositions(1.005, 15), 3));
+    const gratMat = new THREE.LineBasicMaterial({ color: 0x58a6ff, transparent: true, opacity: 0.16 });
     const graticuleLines = new THREE.LineSegments(gratGeom, gratMat);
     scene.add(graticuleLines);
     stateRef.current.graticuleLines = graticuleLines;
 
-    // Country border vector layer
+    // Country borders above satellite patches
     const borderGeom = new THREE.BufferGeometry();
-    borderGeom.setAttribute("position", new THREE.BufferAttribute(buildCountryBorderPositions(countriesTopo, 1.003), 3));
-    const borderMat = new THREE.LineBasicMaterial({ color: 0x58a6ff, transparent: true, opacity: 0.42 });
+    borderGeom.setAttribute("position", new THREE.BufferAttribute(buildCountryBorderPositions(countriesTopo, 1.006), 3));
+    const borderMat = new THREE.LineBasicMaterial({ color: 0x58a6ff, transparent: true, opacity: 0.45 });
     const borderLines = new THREE.LineSegments(borderGeom, borderMat);
     scene.add(borderLines);
     stateRef.current.borderLines = borderLines;
 
-    // Station markers group
+    // Station markers
     const stationGroup = new THREE.Group();
     scene.add(stationGroup);
     stateRef.current.stationGroup = stationGroup;
 
-    // Selection reticle group
+    // Selection beacon
     const selectionGroup = new THREE.Group();
     selectionGroup.visible = false;
     const selDot = new THREE.Mesh(
@@ -250,7 +321,215 @@ const GlobalEarth = forwardRef(function GlobalEarth(
     scene.add(selectionGroup);
     stateRef.current.selectionGroup = selectionGroup;
 
-    // Pointer raycasting (click vs drag)
+    // Dynamic GIBS tile sync
+    let syncGen = 0;
+    const layerStateTracker = new Map();
+
+    const clearLayerMeshes = (grp) => {
+      while (grp.children.length > 0) {
+        const mesh = grp.children.pop();
+        mesh.material?.dispose();
+      }
+    };
+
+    const emitTileStatus = () => {
+      const summary = {};
+      for (const [lid, info] of layerStateTracker.entries()) {
+        summary[lid] = { ...info };
+      }
+      callbacksRef.current.onTileStatusChange?.(summary);
+    };
+
+    const syncTiles = (forceClear = false) => {
+      syncGen += 1;
+      const myGen = syncGen;
+      const { layers: curLayers, opacities: curOpacities, observationDate: dateStr, layerAvailability: avail } =
+        propsRef.current;
+
+      const wantedInFlight = new Set();
+
+      SATELLITE_LAYERS.forEach((layer, layerIdx) => {
+        const grp = layerGroups.get(layer.id);
+        if (!grp) return;
+
+        if (!curLayers[layer.id] || !dateStr) {
+          clearLayerMeshes(grp);
+          layerStateTracker.delete(layer.id);
+          return;
+        }
+
+        const layerAvail = avail?.[layer.id];
+        if (layer.minDate && dateStr < layer.minDate) {
+          clearLayerMeshes(grp);
+          layerStateTracker.set(layer.id, {
+            status: "unavailable",
+            date: dateStr,
+            latestDate: layerAvail?.latestDate || null,
+            loaded: 0,
+            total: 0,
+            failed: 0,
+            error: `No ${layer.name} observations for ${dateStr} (archive begins ${layer.minDate}).`,
+          });
+          return;
+        }
+        if (layerAvail?.latestDate && dateStr > layerAvail.latestDate) {
+          clearLayerMeshes(grp);
+          layerStateTracker.set(layer.id, {
+            status: "unavailable",
+            date: dateStr,
+            latestDate: layerAvail.latestDate,
+            loaded: 0,
+            total: 0,
+            failed: 0,
+            error: `No ${layer.name} observations for ${dateStr} (latest published: ${layerAvail.latestDate}).`,
+          });
+          return;
+        }
+
+        if (forceClear) {
+          clearLayerMeshes(grp);
+        }
+
+        const visible = getVisibleGibsTiles(camera.position, layer.maxZoom, 12);
+        const radius = layer.isBaseSatellite ? 1.0012 : 1.002 + layerIdx * 0.0005;
+        const opacity = curOpacities[layer.id] ?? layer.defaultOpacity ?? 0.85;
+        const desiredKeys = new Set();
+
+        for (const tile of visible) {
+          const key = `${layer.id}|${dateStr}|${tile.z}|${tile.row}|${tile.col}`;
+          desiredKeys.add(key);
+          wantedInFlight.add(key);
+        }
+
+        // Immediately drop meshes from older dates; keep current-date lower-zoom meshes until replaced or out of active zoom
+        for (let idx = grp.children.length - 1; idx >= 0; idx--) {
+          const m = grp.children[idx];
+          if (m.userData.date !== dateStr || (m.userData.z === visible[0]?.z && !desiredKeys.has(m.userData.key))) {
+            grp.remove(m);
+            m.material?.dispose();
+          }
+        }
+
+        const tracker = {
+          status: "loading",
+          date: dateStr,
+          zoom: visible[0]?.z ?? 1,
+          loaded: 0,
+          total: visible.length,
+          failed: 0,
+          fetchedAt: null,
+          error: "",
+        };
+        layerStateTracker.set(layer.id, tracker);
+
+        visible.forEach((tile) => {
+          const key = `${layer.id}|${dateStr}|${tile.z}|${tile.row}|${tile.col}`;
+          const alreadyRendered = grp.children.some((m) => m.userData.key === key);
+          if (alreadyRendered) {
+            tracker.loaded += 1;
+            if (tracker.loaded === tracker.total) tracker.status = "ok";
+            return;
+          }
+
+          const cached = tileCache.get(key);
+          if (cached) {
+            const geom = getOrCreateTileGeometry(stateRef.current.geomCache, tile.z, tile.row, tile.col, tile, radius);
+            const mat = new THREE.MeshBasicMaterial({
+              map: cached.texture,
+              transparent: true,
+              opacity,
+              depthWrite: false,
+            });
+            const mesh = new THREE.Mesh(geom, mat);
+            mesh.renderOrder = layerIdx + 1;
+            mesh.userData = { key, date: dateStr, z: tile.z };
+            grp.add(mesh);
+            tracker.loaded += 1;
+            tracker.fetchedAt = cached.fetchedAt;
+            if (tracker.loaded === tracker.total) tracker.status = "ok";
+            return;
+          }
+
+          const url = buildTileUrl(layer, dateStr, tile.z, tile.row, tile.col, false);
+          tileCache
+            .loadTile(key, url, tile)
+            .catch(async (err) => {
+              if (err.name === "AbortError") throw err;
+              if (layer.fallbackGibsId && (err.status === 400 || err.status === 404)) {
+                const fbUrl = buildTileUrl(layer, dateStr, tile.z, tile.row, tile.col, true);
+                return tileCache.loadTile(key, fbUrl, tile);
+              }
+              throw err;
+            })
+            .then((entry) => {
+              if (myGen !== syncGen) return;
+              const curProps = propsRef.current;
+              if (!curProps.layers[layer.id] || curProps.observationDate !== dateStr) return;
+              if (grp.children.some((m) => m.userData.key === key)) return;
+
+              const geom = getOrCreateTileGeometry(stateRef.current.geomCache, tile.z, tile.row, tile.col, tile, radius);
+              const mat = new THREE.MeshBasicMaterial({
+                map: entry.texture,
+                transparent: true,
+                opacity: curProps.opacities[layer.id] ?? layer.defaultOpacity ?? 0.85,
+                depthWrite: false,
+              });
+              const mesh = new THREE.Mesh(geom, mat);
+              mesh.renderOrder = layerIdx + 1;
+              mesh.userData = { key, date: dateStr, z: tile.z };
+              grp.add(mesh);
+
+              // Remove lower-zoom fallback tiles once replacement tiles appear
+              for (let idx = grp.children.length - 1; idx >= 0; idx--) {
+                const m = grp.children[idx];
+                if (m.userData.z !== tile.z && m.userData.date === dateStr) {
+                  // Only prune lower zoom once at least half of target zoom tiles are ready
+                  const targetCount = grp.children.filter((c) => c.userData.z === tile.z).length;
+                  if (targetCount >= Math.max(1, Math.floor(visible.length * 0.75))) {
+                    grp.remove(m);
+                    m.material?.dispose();
+                  }
+                }
+              }
+
+              tracker.loaded += 1;
+              tracker.fetchedAt = entry.fetchedAt;
+              if (tracker.loaded + tracker.failed >= tracker.total) {
+                tracker.status = tracker.loaded > 0 ? "ok" : "error";
+              }
+              emitTileStatus();
+            })
+            .catch((err) => {
+              if (err?.name === "AbortError" || myGen !== syncGen) return;
+              tracker.failed += 1;
+              tracker.error = err?.status === 400 || err?.status === 404
+                ? `Unavailable on ${dateStr} (${err.status})`
+                : `Network error loading GIBS tile (${err?.message || "failed"})`;
+              if (tracker.loaded + tracker.failed >= tracker.total) {
+                tracker.status = tracker.loaded > 0 ? "partial" : err?.status === 400 || err?.status === 404 ? "unavailable" : "error";
+              }
+              emitTileStatus();
+            });
+        });
+      });
+
+      tileCache.abortInactive(wantedInFlight);
+      emitTileStatus();
+    };
+
+    stateRef.current.syncTiles = syncTiles;
+
+    let syncTimer = 0;
+    const scheduleSync = () => {
+      if (syncTimer) clearTimeout(syncTimer);
+      syncTimer = setTimeout(() => {
+        syncTimer = 0;
+        syncTiles(false);
+      }, 140);
+    };
+    controls.addEventListener("change", scheduleSync);
+
+    // Raycasting (click vs drag)
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
     let downPos = null;
@@ -374,16 +653,28 @@ const GlobalEarth = forwardRef(function GlobalEarth(
     };
     document.addEventListener("visibilitychange", onVisibility);
     animate();
+    syncTiles(false);
 
     return () => {
+      if (syncTimer) clearTimeout(syncTimer);
       if (rafId) cancelAnimationFrame(rafId);
       document.removeEventListener("visibilitychange", onVisibility);
       resizeObserver.disconnect();
       controls.removeEventListener("start", cancelFly);
+      controls.removeEventListener("change", scheduleSync);
       controls.dispose();
       renderer.domElement.removeEventListener("pointerdown", onPointerDown);
       renderer.domElement.removeEventListener("pointermove", onPointerMove);
       renderer.domElement.removeEventListener("pointerup", onPointerUp);
+
+      tileCache.dispose();
+      for (const grp of layerGroups.values()) {
+        clearLayerMeshes(grp);
+      }
+      for (const geom of stateRef.current.geomCache.values()) {
+        geom.dispose();
+      }
+      stateRef.current.geomCache.clear();
 
       colorTexture.dispose();
       specularTexture.dispose();
@@ -414,13 +705,27 @@ const GlobalEarth = forwardRef(function GlobalEarth(
     };
   }, []);
 
-  // Sync layer visibility
+  // Sync vector & satellite layers on state/date/availability change
   useEffect(() => {
     const s = stateRef.current;
     if (s.borderLines) s.borderLines.visible = Boolean(layers.country_borders);
     if (s.graticuleLines) s.graticuleLines.visible = Boolean(layers.graticule);
     if (s.stationGroup) s.stationGroup.visible = Boolean(layers.river_stations);
-  }, [layers]);
+    s.syncTiles?.(false);
+  }, [layers, observationDate, layerAvailability]);
+
+  // Sync opacity immediately without re-fetching tiles
+  useEffect(() => {
+    for (const [layerId, grp] of stateRef.current.layerGroups.entries()) {
+      const nextOp = opacities[layerId];
+      if (nextOp === undefined) continue;
+      for (const mesh of grp.children) {
+        if (mesh.material) {
+          mesh.material.opacity = nextOp;
+        }
+      }
+    }
+  }, [opacities]);
 
   // Rebuild 6 river station markers when stations update
   useEffect(() => {
@@ -446,9 +751,9 @@ const GlobalEarth = forwardRef(function GlobalEarth(
 
       const ring = new THREE.Mesh(
         ringGeo.clone(),
-        new THREE.MeshBasicMaterial({ color: hex, side: THREE.DoubleSide, transparent: true, opacity: 0.78 })
+        new THREE.MeshBasicMaterial({ color: hex, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
       );
-      ring.position.copy(latLonToVector3(st.lat, st.lon, 1.008));
+      ring.position.copy(latLonToVector3(st.lat, st.lon, 1.009));
       ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), normal);
       ring.userData = { station: st };
 
@@ -471,7 +776,7 @@ const GlobalEarth = forwardRef(function GlobalEarth(
     const normal = pos.clone().normalize();
     const [dot, ring] = sel.children;
     dot.position.copy(pos);
-    ring.position.copy(latLonToVector3(lat, lon, 1.009));
+    ring.position.copy(latLonToVector3(lat, lon, 1.01));
     ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), normal);
     sel.visible = true;
   }, [selectedLocation]);
