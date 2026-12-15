@@ -1,5 +1,15 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  ForecastWeatherChart,
+  RecentRainfallChart,
+  RiverDischargeChart,
+} from "./components/EnvironmentalCharts";
 import GlobalEarth from "./components/GlobalEarth";
+import {
+  compassDirection,
+  fetchEnvironmentalData,
+  WEATHER_REFRESH_MS,
+} from "./globe/environmentalClient";
 import { formatCoord } from "./globe/geoUtils";
 import {
   fetchLayerAvailability,
@@ -22,6 +32,19 @@ function formatUtcTimestamp(isoStr) {
   return isoStr.replace("T", " ").slice(0, 19) + " UTC";
 }
 
+function formatCountdown(msRemaining) {
+  const sec = Math.max(0, Math.ceil(msRemaining / 1000));
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function fmtVal(val, unit = "", digits = 1) {
+  if (val === null || val === undefined || !Number.isFinite(val)) return "—";
+  const str = digits === 0 ? Math.round(val).toLocaleString() : val.toFixed(digits);
+  return unit ? `${str} ${unit}` : str;
+}
+
 export default function GlobalIntelligence({ stations, onOpenStationInDashboard }) {
   const globeRef = useRef(null);
   const [countries, setCountries] = useState([]);
@@ -37,6 +60,13 @@ export default function GlobalIntelligence({ stations, onOpenStationInDashboard 
   const [remoteHits, setRemoteHits] = useState([]);
   const [searchingRemote, setSearchingRemote] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+
+  // Phase 3 live environmental telemetry state
+  const [envData, setEnvData] = useState(null);
+  const [envLoading, setEnvLoading] = useState(false);
+  const [envError, setEnvError] = useState("");
+  const [countdownMs, setCountdownMs] = useState(WEATHER_REFRESH_MS);
+  const envAbortRef = useRef(null);
 
   const activeSatelliteLayers = useMemo(
     () => SATELLITE_LAYERS.filter((l) => layers[l.id]),
@@ -69,7 +99,6 @@ export default function GlobalIntelligence({ stations, onOpenStationInDashboard 
 
     refreshAll();
 
-    // Periodic refresh checking each layer's cadence while tab is visible
     const timer = setInterval(() => {
       if (!document.hidden) {
         refreshAll();
@@ -93,6 +122,88 @@ export default function GlobalIntelligence({ stations, onOpenStationInDashboard 
       setObservationDate(latest);
     }
   }, [activeSatelliteLayers, layerAvailability, userPickedDate, observationDate]);
+
+  // Phase 3: fetch Weather & GloFAS hydrology when selected location changes (debounced + cancellable)
+  const loadEnvironmental = useCallback(async (loc, force = false) => {
+    if (!loc) return;
+    if (envAbortRef.current) {
+      envAbortRef.current.abort();
+    }
+    const ctrl = new AbortController();
+    envAbortRef.current = ctrl;
+
+    setEnvLoading(true);
+    setEnvError("");
+
+    try {
+      const data = await fetchEnvironmentalData(loc.lat, loc.lon, {
+        force,
+        signal: ctrl.signal,
+      });
+      if (ctrl.signal.aborted) return;
+      setEnvData(data);
+      setCountdownMs(Math.max(0, (data.nextRefreshAtMs || Date.now() + WEATHER_REFRESH_MS) - Date.now()));
+      if (data.isStale && (data.weatherError || data.floodError)) {
+        setEnvError(data.weatherError || data.floodError);
+      }
+    } catch (err) {
+      if (err.name === "AbortError") return;
+      setEnvError(err.message || "Unable to fetch environmental telemetry.");
+    } finally {
+      if (envAbortRef.current === ctrl) {
+        setEnvLoading(false);
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!selected) {
+      if (envAbortRef.current) envAbortRef.current.abort();
+      setEnvData(null);
+      setEnvError("");
+      setEnvLoading(false);
+      return undefined;
+    }
+
+    setEnvLoading(true);
+    setEnvError("");
+    const timer = setTimeout(() => {
+      loadEnvironmental(selected, false);
+    }, 180);
+
+    return () => {
+      clearTimeout(timer);
+      if (envAbortRef.current) envAbortRef.current.abort();
+    };
+  }, [selected, loadEnvironmental]);
+
+  // Countdown & automatic 15-minute refresh (paused when tab is inactive)
+  useEffect(() => {
+    if (!selected) return undefined;
+
+    const tick = () => {
+      if (document.hidden) return;
+      const targetMs = envData?.nextRefreshAtMs;
+      if (!targetMs) return;
+      const rem = targetMs - Date.now();
+      setCountdownMs(Math.max(0, rem));
+      if (rem <= 0 && !envLoading) {
+        loadEnvironmental(selected, true);
+      }
+    };
+
+    tick();
+    const interval = setInterval(tick, 1000);
+    const onVis = () => {
+      if (!document.hidden) tick();
+    };
+    document.addEventListener("visibilitychange", onVis);
+
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener("visibilitychange", onVis);
+    };
+  }, [selected, envData?.nextRefreshAtMs, envLoading, loadEnvironmental]);
 
   const localResults = useMemo(
     () => searchLocalLocations(query, countries, stations, 10),
@@ -153,7 +264,6 @@ export default function GlobalIntelligence({ stations, onOpenStationInDashboard 
       .map((l) => layerAvailability[l.id]?.latestDate)
       .filter(Boolean)
       .sort();
-    // Pick the newest common available date if multiple layers are enabled, else primary layer's latest
     const chosen = candidates.length ? candidates[0] : shiftIsoDate(todayUtcIso(), -1);
     setUserPickedDate(false);
     setObservationDate(chosen);
@@ -161,7 +271,6 @@ export default function GlobalIntelligence({ stations, onOpenStationInDashboard 
 
   const matchedStation = selected?.station || stations.find((s) => s.name === selected?.name);
 
-  // Aggregate status across active satellite layers
   const statusSummary = useMemo(() => {
     let loadingCount = 0;
     let totalTiles = 0;
@@ -210,13 +319,37 @@ export default function GlobalIntelligence({ stations, onOpenStationInDashboard 
     return { loadingCount, totalTiles, loadedTiles, latestFetch, warnings };
   }, [activeSatelliteLayers, layerAvailability, tileStatus, observationDate]);
 
+  const matchedEnv =
+    selected &&
+    envData &&
+    Math.abs(envData.requestedLat - selected.lat) < 0.001 &&
+    Math.abs(envData.requestedLon - selected.lon) < 0.001
+      ? envData
+      : null;
+
+  const weather = matchedEnv?.weather;
+  const flood = matchedEnv?.flood;
+
+  let envBadge = { label: "IDLE", cls: "off" };
+  if (envLoading || (selected && !matchedEnv && !envError)) {
+    envBadge = { label: "SYNCING", cls: "planned" };
+  } else if (envError && !matchedEnv) {
+    envBadge = { label: "UNAVAILABLE", cls: "warn" };
+  } else if (matchedEnv?.isStale) {
+    envBadge = { label: "STALE CACHE", cls: "warn" };
+  } else if (matchedEnv?.fromCache) {
+    envBadge = { label: "CACHED", cls: "planned" };
+  } else if (matchedEnv) {
+    envBadge = { label: "VERIFIED", cls: "active" };
+  }
+
   return (
     <div id="global-intelligence" className="global-intel-shell">
       <div className="global-intel-grid">
         <section className="globe-stage-panel">
           <div className="globe-toolbar">
             <div>
-              <div className="eyebrow">PHASE 2 // NASA GIBS SATELLITE INTELLIGENCE</div>
+              <div className="eyebrow">PHASE 3 // SATELLITE + GLOBAL WEATHER &amp; FLOOD TELEMETRY</div>
               <h2>Interactive 3D Earth Observatory</h2>
             </div>
 
@@ -261,10 +394,9 @@ export default function GlobalIntelligence({ stations, onOpenStationInDashboard 
             </form>
           </div>
 
-          {/* Satellite Observation Date & Temporal Telemetry Bar */}
           <div className="gibs-date-bar">
             <label className="gibs-date-field">
-              <span>Observation Date (UTC)</span>
+              <span>Satellite Observation Date (UTC)</span>
               <input
                 type="date"
                 value={observationDate}
@@ -283,8 +415,8 @@ export default function GlobalIntelligence({ stations, onOpenStationInDashboard 
               Latest available imagery
             </button>
             <div className="gibs-meta-timestamps">
-              <span>Observation: <strong>{observationDate}</strong></span>
-              <span>Fetched: <strong>{formatUtcTimestamp(statusSummary.latestFetch)}</strong></span>
+              <span>Sat Obs: <strong>{observationDate}</strong></span>
+              <span>Sat Fetched: <strong>{formatUtcTimestamp(statusSummary.latestFetch)}</strong></span>
             </div>
           </div>
 
@@ -400,6 +532,54 @@ export default function GlobalIntelligence({ stations, onOpenStationInDashboard 
                 </div>
                 <p className="small">WGS84: {formatCoord(selected.lat, selected.lon)}</p>
 
+                {/* Live Weather & GloFAS Quick Snapshot inside Spatial Inspector */}
+                <div className="inspector-env-summary">
+                  <div className="inspector-env-head">
+                    <span className="eyebrow" style={{ marginBottom: 0 }}>WEATHER &amp; HYDROLOGY</span>
+                    <span className={`layer-pill ${envBadge.cls}`}>{envBadge.label}</span>
+                  </div>
+                  {envLoading && !matchedEnv && (
+                    <p className="small">Fetching Open-Meteo Weather &amp; GloFAS discharge…</p>
+                  )}
+                  {weather && (
+                    <div className="inspector-kv-grid">
+                      <div>
+                        <span>Temp / RH</span>
+                        <strong>
+                          {fmtVal(weather.current.temperature, weather.units.temperature)} · {fmtVal(weather.current.humidity, weather.units.humidity, 0)}
+                        </strong>
+                      </div>
+                      <div>
+                        <span>Precip / Wind</span>
+                        <strong>
+                          {fmtVal(weather.current.precipitation, weather.units.precipitation)} · {fmtVal(weather.current.windSpeed, weather.units.windSpeed)}
+                        </strong>
+                      </div>
+                    </div>
+                  )}
+                  {flood && (
+                    <div className="inspector-kv-grid">
+                      <div>
+                        <span>GloFAS Flow</span>
+                        <strong>
+                          {flood.coverage === "unsupported"
+                            ? "No river grid"
+                            : fmtVal(flood.currentDischarge, flood.unit, 2)}
+                        </strong>
+                      </div>
+                      <div>
+                        <span>7-Day Peak</span>
+                        <strong>
+                          {flood.coverage === "unsupported"
+                            ? "—"
+                            : fmtVal(flood.forecastPeak, flood.unit, 2)}
+                        </strong>
+                      </div>
+                    </div>
+                  )}
+                  {envError && <p className="small env-error-text">{envError}</p>}
+                </div>
+
                 {activeSatelliteLayers.length > 0 && (
                   <div className="sat-obs-meta">
                     <div className="eyebrow" style={{ marginBottom: 6 }}>SATELLITE OBSERVATION METADATA</div>
@@ -425,7 +605,7 @@ export default function GlobalIntelligence({ stations, onOpenStationInDashboard 
                               {layer.source} · {layer.latencyLabel} · Tile z{tCoord.z}/{tCoord.row}/{tCoord.col}
                             </small>
                             <small>
-                              Obs: {observationDate} · Latest published: {avail?.latestDate || "Checking…"}
+                              Sat Obs: {observationDate} · Latest published: {avail?.latestDate || "Checking…"}
                             </small>
                           </div>
                           <span className={`layer-pill ${st?.status === "ok" ? "active" : "planned"}`}>
@@ -435,13 +615,14 @@ export default function GlobalIntelligence({ stations, onOpenStationInDashboard 
                       );
                     })}
                     <p className="small" style={{ marginBottom: 0 }}>
-                      Delayed daily orbital products (not real-time second-by-second feeds). Optical layers may be cloud-obscured; microwave retrievals do not measure gauge discharge.
+                      Satellite imagery uses daily orbital observation dates (separate from 15-minute current weather timestamps).
                     </p>
                   </div>
                 )}
 
                 {matchedStation && (
                   <div className="station-telemetry-box">
+                    <div className="eyebrow" style={{ marginBottom: 4 }}>HISTORICAL V2 PROTOTYPE (2024 CSV)</div>
                     <div className="telemetry-row">
                       <span>River Basin</span>
                       <strong>{matchedStation.river}</strong>
@@ -456,7 +637,7 @@ export default function GlobalIntelligence({ stations, onOpenStationInDashboard 
                       </span>
                     </div>
                     <div className="telemetry-row">
-                      <span>3-Day Forecast</span>
+                      <span>Historical V2 Forecast</span>
                       <strong>
                         {matchedStation.latest
                           ? `${Math.round(matchedStation.latest.predicted_discharge).toLocaleString()} m³/s`
@@ -478,7 +659,7 @@ export default function GlobalIntelligence({ stations, onOpenStationInDashboard 
               </div>
             ) : (
               <p className="small">
-                Click any point on the 3D globe, pick one of the six monitored river stations, or search a country/city to inspect coordinates and active NASA GIBS observations.
+                Click any point on the 3D globe, pick one of the six monitored river stations, or search a country/city to inspect satellite observations, live weather, and GloFAS river discharge.
               </p>
             )}
           </section>
@@ -593,6 +774,189 @@ export default function GlobalIntelligence({ stations, onOpenStationInDashboard 
           </section>
         </aside>
       </div>
+
+      {/* Phase 3: Full Environmental & Hydrological Telemetry Deck */}
+      <section className="env-telemetry-deck" aria-live="polite">
+        <div className="env-deck-header">
+          <div>
+            <div className="eyebrow">PHASE 3 // NEAR-REAL-TIME ENVIRONMENTAL &amp; HYDROLOGICAL MONITORING</div>
+            <h2>
+              {selected
+                ? `${selected.name} — Atmospheric & GloFAS River Telemetry`
+                : "Global Weather & River Monitoring"}
+            </h2>
+          </div>
+
+          {selected && (
+            <div className="env-refresh-controls">
+              <span className={`layer-pill ${envBadge.cls}`}>{envBadge.label}</span>
+              <div className="env-timestamps">
+                <span>Weather valid: <strong>{weather?.observationTime || "—"}</strong></span>
+                <span>Fetched: <strong>{formatUtcTimestamp(matchedEnv?.fetchedAt)}</strong></span>
+                <span>Next refresh: <strong>{formatCountdown(countdownMs)}</strong></span>
+              </div>
+              <button
+                type="button"
+                className="env-refresh-btn"
+                disabled={envLoading}
+                onClick={() => loadEnvironmental(selected, true)}
+              >
+                {envLoading ? "Refreshing…" : "Refresh now"}
+              </button>
+            </div>
+          )}
+        </div>
+
+        {!selected && (
+          <p className="small">
+            Select any location on the 3D Earth, search a global city or country, or choose a river station above to load Open-Meteo current weather (15-min model interval), 14-day precipitation history, 7-day forecast, and GloFAS v4 daily river discharge estimates.
+          </p>
+        )}
+
+        {selected && envError && (
+          <div className="gibs-alert gibs-alert-error" style={{ marginBottom: 14 }}>
+            <span>
+              {matchedEnv?.isStale
+                ? `Refresh failed (${envError}). Showing cached observations from ${formatUtcTimestamp(matchedEnv.fetchedAt)}.`
+                : `Environmental data unavailable: ${envError}`}
+            </span>
+          </div>
+        )}
+
+        {selected && matchedEnv && (
+          <>
+            <div className="env-top-grid">
+              <article className="env-panel">
+                <div className="env-panel-head">
+                  <h3>Current Weather Conditions</h3>
+                  <small>{weather?.source || "Open-Meteo Weather"} · 15-min update cadence</small>
+                </div>
+                {weather ? (
+                  <>
+                    <div className="env-metrics-grid">
+                      <div className="env-metric">
+                        <span>TEMPERATURE</span>
+                        <strong>{fmtVal(weather.current.temperature, weather.units.temperature)}</strong>
+                      </div>
+                      <div className="env-metric">
+                        <span>RELATIVE HUMIDITY</span>
+                        <strong>{fmtVal(weather.current.humidity, weather.units.humidity, 0)}</strong>
+                      </div>
+                      <div className="env-metric">
+                        <span>PRECIPITATION</span>
+                        <strong>{fmtVal(weather.current.precipitation, weather.units.precipitation)}</strong>
+                      </div>
+                      <div className="env-metric">
+                        <span>RAINFALL</span>
+                        <strong>{fmtVal(weather.current.rain, weather.units.rain)}</strong>
+                      </div>
+                      <div className="env-metric">
+                        <span>SURFACE PRESSURE</span>
+                        <strong>{fmtVal(weather.current.pressure, weather.units.pressure)}</strong>
+                      </div>
+                      <div className="env-metric">
+                        <span>WIND</span>
+                        <strong>
+                          {fmtVal(weather.current.windSpeed, weather.units.windSpeed)}{" "}
+                          {compassDirection(weather.current.windDirection)} ({fmtVal(weather.current.windDirection, weather.units.windDirection, 0)})
+                        </strong>
+                      </div>
+                      <div className="env-metric">
+                        <span>CLOUD COVER</span>
+                        <strong>{fmtVal(weather.current.cloudCover, weather.units.cloudCover, 0)}</strong>
+                      </div>
+                      <div className="env-metric">
+                        <span>WEATHER GRID CELL</span>
+                        <strong>
+                          {weather.gridLat.toFixed(2)}°, {weather.gridLon.toFixed(2)}° ({weather.gridDistanceKm.toFixed(1)} km)
+                        </strong>
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <p className="small">Current weather data unavailable for this request.</p>
+                )}
+              </article>
+
+              <article className="env-panel">
+                <div className="env-panel-head">
+                  <h3>Global River Hydrology (GloFAS v4)</h3>
+                  <small>{flood?.source || "Open-Meteo Global Flood"} · Daily model update</small>
+                </div>
+                {flood ? (
+                  <>
+                    <div className="env-metrics-grid env-hydro-grid">
+                      <div className="env-metric">
+                        <span>CURRENT DAY ESTIMATE</span>
+                        <strong>
+                          {flood.coverage === "unsupported"
+                            ? "No coverage"
+                            : fmtVal(flood.currentDischarge, flood.unit, 2)}
+                        </strong>
+                      </div>
+                      <div className="env-metric">
+                        <span>7-DAY FORECAST PEAK</span>
+                        <strong>
+                          {flood.coverage === "unsupported"
+                            ? "—"
+                            : fmtVal(flood.forecastPeak, flood.unit, 2)}
+                        </strong>
+                      </div>
+                      <div className="env-metric">
+                        <span>RIVER COVERAGE</span>
+                        <strong>
+                          {flood.coverage === "active"
+                            ? "Active GloFAS Basin"
+                            : flood.coverage === "dry"
+                              ? "Dry / Arid Grid (0 m³/s)"
+                              : "Unsupported (Ocean / Non-River)"}
+                        </strong>
+                      </div>
+                      <div className="env-metric">
+                        <span>MATCHED RIVER GRID</span>
+                        <strong>
+                          {flood.gridLat.toFixed(3)}°, {flood.gridLon.toFixed(3)}° ({flood.gridDistanceKm.toFixed(1)} km offset)
+                        </strong>
+                      </div>
+                    </div>
+                    <p className="small" style={{ marginTop: 10, marginBottom: 0 }}>
+                      {flood.coverageNote} GloFAS estimates represent modeled hydrological grids rather than physical river gauges, and DelugeCorp V2 LSTM/RF models are not applied to unvalidated global locations.
+                    </p>
+                  </>
+                ) : (
+                  <p className="small">GloFAS hydrological data unavailable for this request.</p>
+                )}
+              </article>
+            </div>
+
+            <div className="env-charts-grid">
+              <article className="env-panel">
+                <div className="env-panel-head">
+                  <h3>Recent 14-Day Rainfall</h3>
+                  <small>Historical / recent analysis (mm/day)</small>
+                </div>
+                <RecentRainfallChart history={weather?.history} />
+              </article>
+
+              <article className="env-panel">
+                <div className="env-panel-head">
+                  <h3>Upcoming 7-Day Weather Forecast</h3>
+                  <small>Open-Meteo daily precipitation (mm) &amp; temperature (°C)</small>
+                </div>
+                <ForecastWeatherChart forecast={weather?.forecast} />
+              </article>
+
+              <article className="env-panel env-chart-wide">
+                <div className="env-panel-head">
+                  <h3>River Discharge — 14-Day History &amp; 7-Day Forecast</h3>
+                  <small>GloFAS v4 modeled discharge ({flood?.unit || "m³/s"}) · Historical solid blue vs Forecast dashed gold</small>
+                </div>
+                <RiverDischargeChart flood={flood} />
+              </article>
+            </div>
+          </>
+        )}
+      </section>
     </div>
   );
 }

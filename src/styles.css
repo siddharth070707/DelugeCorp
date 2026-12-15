@@ -1114,3 +1114,200 @@ button {
     margin-left: 0;
   }
 }
+
+
+/* DELUGECORP V4 PHASE 3 // GLOBAL WEATHER & HYDROLOGY */
+.inspector-env-summary {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #30363d;
+  display: grid;
+  gap: 8px;
+}
+
+.inspector-env-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.inspector-kv-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.inspector-kv-grid div {
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.inspector-kv-grid span {
+  display: block;
+  font-size: 10px;
+  color: #8b949e;
+  text-transform: uppercase;
+}
+
+.inspector-kv-grid strong {
+  font-size: 13px;
+  color: #e6edf3;
+}
+
+.env-error-text {
+  color: #ff9497;
+  margin: 0;
+}
+
+.env-telemetry-deck {
+  margin-top: 22px;
+}
+
+.env-deck-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.env-deck-header h2 {
+  margin-bottom: 0;
+}
+
+.env-refresh-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.env-timestamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+  color: #8b949e;
+}
+
+.env-timestamps strong {
+  color: #e6edf3;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.env-refresh-btn {
+  width: auto !important;
+  margin-top: 0 !important;
+  padding: 7px 14px !important;
+  font-size: 12px;
+}
+
+.env-top-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.env-charts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.env-chart-wide {
+  grid-column: 1 / -1;
+}
+
+.env-panel {
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  padding: 16px;
+  min-width: 0;
+}
+
+.env-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.env-panel-head h3 {
+  margin: 0;
+  font-size: 15px;
+  color: #e6edf3;
+}
+
+.env-panel-head small {
+  color: #8b949e;
+  font-size: 11px;
+}
+
+.env-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.env-hydro-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.env-metric {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.env-metric span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.7px;
+  color: #8b949e;
+  margin-bottom: 3px;
+}
+
+.env-metric strong {
+  font-size: 14px;
+  color: #58a6ff;
+}
+
+.env-empty-box {
+  background: #161b22;
+  border: 1px dashed #30363d;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+}
+
+.env-empty-box strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #e8b73a;
+}
+
+@media (max-width: 1100px) {
+  .env-top-grid,
+  .env-charts-grid {
+    grid-template-columns: 1fr;
+  }
+  .env-metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .env-metrics-grid,
+  .env-hydro-grid,
+  .inspector-kv-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -47,23 +47,26 @@ function ringBounds(ring) {
   return { minLon, maxLon, minLat, maxLat, span: (maxLon - minLon) * (maxLat - minLat) };
 }
 
-function pointInRing(lon, lat, ring) {
+function pointInRing(lon, lat, ring, normalizeAntimeridian = false) {
   let inside = false;
+  const testX = normalizeAntimeridian ? 0 : lon;
+  const normX = (x) => (normalizeAntimeridian ? ((x - lon + 540) % 360) - 180 : x);
   for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const [xi, yi] = ring[i];
-    const [xj, yj] = ring[j];
-    const crossesAntimeridian = Math.abs(xi - xj) > 180;
-    if (crossesAntimeridian) continue;
-    const intersect = yi > lat !== yj > lat && lon < ((xj - xi) * (lat - yi)) / (yj - yi + 1e-12) + xi;
+    const xi = normX(ring[i][0]);
+    const yi = ring[i][1];
+    const xj = normX(ring[j][0]);
+    const yj = ring[j][1];
+    if (Math.abs(xi - xj) > 180) continue;
+    const intersect = yi > lat !== yj > lat && testX < ((xj - xi) * (lat - yi)) / (yj - yi + 1e-12) + xi;
     if (intersect) inside = !inside;
   }
   return inside;
 }
 
-function pointInPolygon(lon, lat, rings) {
-  if (!rings.length || !pointInRing(lon, lat, rings[0])) return false;
+function pointInPolygon(lon, lat, rings, normalizeAntimeridian = false) {
+  if (!rings.length || !pointInRing(lon, lat, rings[0], normalizeAntimeridian)) return false;
   for (let i = 1; i < rings.length; i++) {
-    if (pointInRing(lon, lat, rings[i])) return false;
+    if (pointInRing(lon, lat, rings[i], normalizeAntimeridian)) return false;
   }
   return true;
 }
@@ -117,8 +120,9 @@ export function findCountryAt(lat, lon, countryEntries) {
   for (const entry of countryEntries) {
     for (const { poly, b } of entry.bboxes) {
       if (lat < b.minLat || lat > b.maxLat) continue;
-      if (b.maxLon - b.minLon <= 180 && (lon < b.minLon || lon > b.maxLon)) continue;
-      if (pointInPolygon(lon, lat, poly)) return entry.name;
+      const wraps = b.maxLon - b.minLon > 180;
+      if (!wraps && (lon < b.minLon || lon > b.maxLon)) continue;
+      if (pointInPolygon(lon, lat, poly, wraps && b.minLat > -60)) return entry.name;
     }
   }
   return "Ocean / International Waters";
