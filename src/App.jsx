@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { MapContainer, TileLayer, CircleMarker, Popup } from "react-leaflet";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ReferenceLine, ResponsiveContainer, Legend } from "recharts";
 
-const API = import.meta.env.VITE_API || "http://127.0.0.1:8000/api";
+const API = (import.meta.env.VITE_API || "http://127.0.0.1:8000/api").replace(/\/+$/, "");
 const COLOR = { LOW: "#3fb27f", MEDIUM: "#e8b73a", HIGH: "#e5484d" };
 const get = (p) => fetch(API + p).then((r) => r.json());
 const post = (p, b) => fetch(API + p, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) });
@@ -78,27 +78,6 @@ function WhatIf() {
       <label>Flood threshold (m³/s)<input type="number" value={f.danger} onChange={set("danger")} /></label>
       <button onClick={run}>Predict risk</button>
       {out && <p>Risk <Badge risk={out.risk_level} /> · forecast {out.predicted_discharge} m³/s · high-risk probability {Math.round(out.probability * 100)}%</p>}
-    </section>
-  );
-}
-
-function Subscribe({ stations }) {
-  const [f, setF] = useState({ name: "", email: "", phone: "", station: "", min_risk: "HIGH" }); const [msg, setMsg] = useState("");
-  const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
-  const submit = async () => {
-    try {
-      const r = await post("/subscribe/", { ...f, station: Number(f.station || stations[0]?.id) });
-      setMsg(r.ok ? "Subscribed. You will be alerted for this station." : "Error: " + JSON.stringify(await r.json()));
-    } catch (e) { setMsg("Cannot reach the API at " + API); }
-  };
-  return (
-    <section><h2>Get alerts</h2>
-      <label>Name<input value={f.name} onChange={set("name")} /></label>
-      <div className="row"><label>Email<input type="email" value={f.email} onChange={set("email")} /></label>
-        <label>Phone<input value={f.phone} onChange={set("phone")} /></label></div>
-      <div className="row"><label>Station<select value={f.station} onChange={set("station")}>{stations.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
-        <label>Alert from<select value={f.min_risk} onChange={set("min_risk")}><option value="MEDIUM">Medium risk</option><option value="HIGH">High risk</option></select></label></div>
-      <button onClick={submit}>Subscribe</button><p className="small">{msg}</p>
     </section>
   );
 }

@@ -1,0 +1,16 @@
+# Lightweight production API requirements (Render 512 MB free tier compatible).
+# For model training and evaluation scripts, install requirements-train.txt instead.
+asgiref==3.13.0
+django==5.2.20
+django-cors-headers==4.9.0
+djangorestframework==3.18.3
+gunicorn>=22.0,<24.0
+h5py==3.16.0
+joblib==1.6.0
+numpy==2.0.2
+packaging==26.4
+scikit-learn==1.9.1
+scipy==1.17.1
+sqlparse==0.6.1
+threadpoolctl==3.8.0
+tzdata==2026.6

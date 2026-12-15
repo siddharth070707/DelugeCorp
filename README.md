@@ -96,6 +96,7 @@ Backend: http://127.0.0.1:8000/api/stations/
 
 ```bash
 source .venv/bin/activate
+uv pip install -r backend/requirements-train.txt
 python backend/evaluate.py
 ```
 

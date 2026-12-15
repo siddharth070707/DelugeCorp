@@ -4,15 +4,13 @@ WORKDIR /app
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
-    TF_ENABLE_ONEDNN_OPTS=0 \
-    TF_NUM_INTRAOP_THREADS=2 \
-    TF_NUM_INTEROP_THREADS=2 \
+    OMP_NUM_THREADS=1 \
+    OPENBLAS_NUM_THREADS=1 \
     DJANGO_SETTINGS_MODULE=config.production
 
-COPY requirements.txt .
+COPY requirements.prod.txt .
 
-RUN pip install --no-cache-dir \
-    -r requirements.txt gunicorn
+RUN pip install --no-cache-dir -r requirements.prod.txt
 
 COPY . .
 
