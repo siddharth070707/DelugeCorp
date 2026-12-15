@@ -10,7 +10,7 @@ export default function Evaluation(){
   const [error,setError]=useState(false);
 
   useEffect(()=>{
-    fetch("/evaluation.json")
+    fetch(`${import.meta.env.BASE_URL}evaluation.json`)
       .then(r=>{
         if(!r.ok) throw Error("Evaluation unavailable");
         return r.json();
@@ -39,7 +39,7 @@ export default function Evaluation(){
       <section>
         <h2>Confusion Matrix</h2>
         <img className="matrix-image"
-          src="/confusion-matrix.png"
+          src={`${import.meta.env.BASE_URL}confusion-matrix.png`}
           alt="Random Forest confusion matrix"/>
       </section>
 

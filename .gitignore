@@ -19,3 +19,6 @@ celerybeat-schedule*
 .venv_old/
 
 backend/ml_candidates/
+
+# Local report screenshots
+screenshots/
