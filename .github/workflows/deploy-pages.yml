@@ -46,6 +46,10 @@ jobs:
           test -f dist/model-data/lstm-weights.json
           test -f dist/model-data/rf-trees.bin
           test -f dist/model-data/data/ganga_varanasi.csv
+          test -f dist/v4-evaluation.json
+          test -f dist/model-data/v4-lstm-weights.json
+          test -f dist/model-data/v4-rf-trees.bin
+          test -f dist/model-data/v4-stations.json
           grep -q '/DelugeCorp/' dist/index.html
 
       - name: Configure GitHub Pages

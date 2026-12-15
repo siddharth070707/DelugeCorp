@@ -1,9 +1,13 @@
 import ModelComparison from "./ModelComparison";
 import Evaluation from "./Evaluation";
 import { localRequest } from "./localApi";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { MapContainer, TileLayer, CircleMarker, Popup, useMap } from "react-leaflet";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ReferenceLine, ResponsiveContainer, Legend } from "recharts";
+
+const GlobalIntelligence = lazy(() => import("./GlobalIntelligence"));
+const FloodIntelligence = lazy(() => import("./FloodIntelligence"));
+const AiIntelligence = lazy(() => import("./AiIntelligence"));
 
 const EXTERNAL_API = import.meta.env.VITE_API ? import.meta.env.VITE_API.replace(/\/+$/, "") : "";
 const COLOR = { LOW: "#3fb27f", MEDIUM: "#e8b73a", HIGH: "#e5484d" };
@@ -96,11 +100,24 @@ function WhatIf() {
 
 export default function App() {
   const [stations, setStations] = useState([]); const [alerts, setAlerts] = useState([]); const [sel, setSel] = useState(null);
+  const [page, setPage] = useState(() => {
+    if (window.location.hash === "#global-intelligence") return "global";
+    if (window.location.hash === "#flood-intelligence") return "flood";
+    if (window.location.hash === "#ai-intelligence") return "ai";
+    return "regional";
+  });
   const [tileUrl, setTileUrl] = useState("https://tile.openstreetmap.org/{z}/{x}/{y}.png");
   useEffect(() => {
     const load = () => { get("/stations/").then((s) => { setStations(s); setSel((c) => c ?? s[0]?.id); }); get("/alerts/").then(setAlerts); };
     load(); const t = setInterval(load, 60000); return () => clearInterval(t);
   }, []);
+  const openRegionalAnchor = (hash) => {
+    setPage("regional");
+    setTimeout(() => {
+      const target = document.getElementById(hash);
+      if (target) target.scrollIntoView({ behavior: "smooth" });
+    }, 40);
+  };
   const cur = stations.find((s) => s.id === sel);
   return (<>
     
@@ -152,14 +169,63 @@ export default function App() {
     </div>
 
     <nav className="navigation">
-      <a href="#overview">Overview</a>
-      <a href="#analytics">River analytics</a>
-      <a href="#simulation">Simulation</a>
-      <a href="#models">AI intelligence</a>
-<a href="#evaluation">Validation lab</a>
-
+      <a href="#overview" className={page === "regional" ? "active" : ""} onClick={(e) => { if (page !== "regional") { e.preventDefault(); openRegionalAnchor("overview"); } }}>Overview</a>
+      <a href="#analytics" onClick={(e) => { if (page !== "regional") { e.preventDefault(); openRegionalAnchor("analytics"); } }}>River analytics</a>
+      <a href="#simulation" onClick={(e) => { if (page !== "regional") { e.preventDefault(); openRegionalAnchor("simulation"); } }}>Simulation</a>
+      <a href="#models" onClick={(e) => { if (page !== "regional") { e.preventDefault(); openRegionalAnchor("models"); } }}>AI intelligence</a>
+      <a href="#evaluation" onClick={(e) => { if (page !== "regional") { e.preventDefault(); openRegionalAnchor("evaluation"); } }}>Validation lab</a>
+      <button
+        type="button"
+        className={`nav-tab ${page === "global" ? "active" : ""}`}
+        onClick={() => {
+          setPage("global");
+          window.history.replaceState(null, "", "#global-intelligence");
+        }}
+      >
+        Global Intelligence
+      </button>
+      <button
+        type="button"
+        className={`nav-tab ${page === "flood" ? "active" : ""}`}
+        onClick={() => {
+          setPage("flood");
+          window.history.replaceState(null, "", "#flood-intelligence");
+        }}
+      >
+        Flood Intelligence
+      </button>
+      <button
+        type="button"
+        className={`nav-tab ${page === "ai" ? "active" : ""}`}
+        onClick={() => {
+          setPage("ai");
+          window.history.replaceState(null, "", "#ai-intelligence");
+        }}
+      >
+        AI Intelligence
+      </button>
     </nav>
     
+    {page === "global" ? (
+      <Suspense fallback={<div className="global-intel-shell"><section><p className="small">Loading 3D Global Intelligence…</p></section></div>}>
+        <GlobalIntelligence
+          stations={stations}
+          onOpenStationInDashboard={(stationId) => {
+            setSel(stationId);
+            openRegionalAnchor("analytics");
+          }}
+        />
+      </Suspense>
+    ) : page === "flood" ? (
+      <Suspense fallback={<div className="global-intel-shell"><section><p className="small">Loading Satellite Flood Intelligence…</p></section></div>}>
+        <FloodIntelligence stations={stations} />
+      </Suspense>
+    ) : page === "ai" ? (
+      <Suspense fallback={<div className="global-intel-shell"><section><p className="small">Loading Global AI Intelligence…</p></section></div>}>
+        <AiIntelligence />
+      </Suspense>
+    ) : (
+    <>
     <main id="overview">
       <div style={{ display: "grid", gap: 16 }}>
         
@@ -212,6 +278,8 @@ export default function App() {
     <ModelIntelligence />
 <Evaluation />
 <ModelComparison />
+    </>
+    )}
 
     <footer>
       <strong>DelugeCorp</strong> — Intelligent Flood Prediction System

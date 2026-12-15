@@ -1,0 +1,1963 @@
+{
+  "model_version": "v4-global-normalized-experimental",
+  "generated_at_utc": "2026-12-15T15:44:38.268581Z",
+  "training_duration_sec": 330.6,
+  "lstm_training_sec": 77.7,
+  "rf_training_sec": 0.9,
+  "exported_asset_sizes_bytes": {
+    "v4_lstm_weights_json": 131309,
+    "v4_rf_trees_bin": 739556,
+    "v4_stations_json": 16245,
+    "total_browser_bytes": 887110
+  },
+  "samples": {
+    "train": 162756,
+    "val": 34914,
+    "test": 34914
+  },
+  "lstm_training_history": [
+    {
+      "epoch": 1,
+      "train_huber": 0.03050225335846907,
+      "val_mse": 0.057102371007204056,
+      "sec": 4.16
+    },
+    {
+      "epoch": 2,
+      "train_huber": 0.02849991366841227,
+      "val_mse": 0.053979285061359406,
+      "sec": 4.33
+    },
+    {
+      "epoch": 3,
+      "train_huber": 0.024139295030478975,
+      "val_mse": 0.043134622275829315,
+      "sec": 8.89
+    },
+    {
+      "epoch": 4,
+      "train_huber": 0.02153771835432019,
+      "val_mse": 0.04099012166261673,
+      "sec": 3.98
+    },
+    {
+      "epoch": 5,
+      "train_huber": 0.020928938381092728,
+      "val_mse": 0.04027063027024269,
+      "sec": 4.11
+    },
+    {
+      "epoch": 6,
+      "train_huber": 0.020649862540124346,
+      "val_mse": 0.040450215339660645,
+      "sec": 6.96
+    },
+    {
+      "epoch": 7,
+      "train_huber": 0.020507377610430592,
+      "val_mse": 0.04038723185658455,
+      "sec": 9.29
+    },
+    {
+      "epoch": 8,
+      "train_huber": 0.020340435438256407,
+      "val_mse": 0.039148230105638504,
+      "sec": 10.67
+    },
+    {
+      "epoch": 9,
+      "train_huber": 0.020234174048235208,
+      "val_mse": 0.03967657312750816,
+      "sec": 9.06
+    },
+    {
+      "epoch": 10,
+      "train_huber": 0.020233808032606007,
+      "val_mse": 0.03976363316178322,
+      "sec": 10.25
+    },
+    {
+      "epoch": 11,
+      "train_huber": 0.020153797905212677,
+      "val_mse": 0.03944575414061546,
+      "sec": 6.03
+    }
+  ],
+  "global_test": {
+    "samples": 34914,
+    "lstm": {
+      "mae": 868.3009989409867,
+      "rmse": 2273.8588006157906,
+      "r2": 0.9963675413164828,
+      "nmae": 0.041117742386503967,
+      "nrmse": 0.1243946957144993,
+      "log_rmse": 0.22629424520528374
+    },
+    "persistence": {
+      "mae": 961.1051906430662,
+      "rmse": 2349.359490781515,
+      "r2": 0.9961223139022618,
+      "nmae": 0.05148128740681249,
+      "nrmse": 0.1272872275165923,
+      "log_rmse": 0.27218260302585273,
+      "accuracy": 0.9391075213381451,
+      "macro_f1": 0.7975095506362111,
+      "high_recall": 0.7691897654584222
+    },
+    "random_forest": {
+      "accuracy": 0.9361574153634645,
+      "precision": 0.7950645005172294,
+      "recall": 0.8567951055374268,
+      "f1": 0.8191605712265507,
+      "high_recall": 0.8017057569296375
+    },
+    "confusion_matrix": [
+      [
+        28954,
+        1306,
+        39
+      ],
+      [
+        213,
+        2227,
+        299
+      ],
+      [
+        50,
+        322,
+        1504
+      ]
+    ],
+    "skill_vs_persistence_nmae_pct": 20.13,
+    "beats_persistence_nmae": true,
+    "beats_persistence_macro_f1": true
+  },
+  "per_continent_test": [
+    {
+      "continent": "Africa",
+      "samples": 4761,
+      "lstm": {
+        "mae": 342.61794599136084,
+        "rmse": 581.0377611374504,
+        "r2": 0.9972194740193567,
+        "nmae": 0.011783895485932472,
+        "nrmse": 0.02282080072777379,
+        "log_rmse": 0.11606753619982273
+      },
+      "persistence": {
+        "mae": 331.8503922470676,
+        "rmse": 530.8462522548317,
+        "r2": 0.9976791036092624,
+        "nmae": 0.015345746692555973,
+        "nrmse": 0.02836361805389141,
+        "log_rmse": 0.14032184528283095,
+        "accuracy": 0.9840369670237346,
+        "macro_f1": 0.9349349046863589,
+        "high_recall": 0.9354838709677419
+      },
+      "random_forest": {
+        "accuracy": 0.9899180844360429,
+        "precision": 0.9578189597385395,
+        "recall": 0.9740382597601002,
+        "f1": 0.9646124436064584,
+        "high_recall": 0.946236559139785
+      },
+      "confusion_matrix": [
+        [
+          4237,
+          33,
+          0
+        ],
+        [
+          5,
+          300,
+          0
+        ],
+        [
+          0,
+          10,
+          176
+        ]
+      ],
+      "skill_vs_persistence_nmae_pct": 23.21,
+      "beats_persistence_nmae": true,
+      "beats_persistence_macro_f1": true
+    },
+    {
+      "continent": "Asia",
+      "samples": 14283,
+      "lstm": {
+        "mae": 965.1315311725012,
+        "rmse": 2611.8806308172684,
+        "r2": 0.9438947619046649,
+        "nmae": 0.05052720834678503,
+        "nrmse": 0.16402923809403797,
+        "log_rmse": 0.3097074270539
+      },
+      "persistence": {
+        "mae": 1197.3391614881377,
+        "rmse": 2904.0346734745285,
+        "r2": 0.9306413941340291,
+        "nmae": 0.061383992373930024,
+        "nrmse": 0.15669850391722862,
+        "log_rmse": 0.368326279266164,
+        "accuracy": 0.9252257929006511,
+        "macro_f1": 0.7470558986581864,
+        "high_recall": 0.7583892617449665
+      },
+      "random_forest": {
+        "accuracy": 0.921865154379332,
+        "precision": 0.7491550654949801,
+        "recall": 0.818141653818834,
+        "f1": 0.7752716471798619,
+        "high_recall": 0.7948226270373921
+      },
+      "confusion_matrix": [
+        [
+          11656,
+          589,
+          35
+        ],
+        [
+          91,
+          682,
+          187
+        ],
+        [
+          31,
+          183,
+          829
+        ]
+      ],
+      "skill_vs_persistence_nmae_pct": 17.69,
+      "beats_persistence_nmae": true,
+      "beats_persistence_macro_f1": true
+    },
+    {
+      "continent": "Europe",
+      "samples": 4761,
+      "lstm": {
+        "mae": 208.1924285852283,
+        "rmse": 415.49034405926074,
+        "r2": 0.8963231749688549,
+        "nmae": 0.06525824091626277,
+        "nrmse": 0.11518604509294635,
+        "log_rmse": 0.20771307851431134
+      },
+      "persistence": {
+        "mae": 295.87129555397536,
+        "rmse": 519.6184560807986,
+        "r2": 0.837845518903496,
+        "nmae": 0.09385431520266464,
+        "nrmse": 0.14566325900743257,
+        "log_rmse": 0.280437985157966,
+        "accuracy": 0.8905692081495484,
+        "macro_f1": 0.6450870320268006,
+        "high_recall": 0.510752688172043
+      },
+      "random_forest": {
+        "accuracy": 0.8855282503675699,
+        "precision": 0.681408327523149,
+        "recall": 0.7245185102140721,
+        "f1": 0.6933724575404984,
+        "high_recall": 0.5645161290322581
+      },
+      "confusion_matrix": [
+        [
+          3801,
+          321,
+          2
+        ],
+        [
+          80,
+          310,
+          61
+        ],
+        [
+          12,
+          69,
+          105
+        ]
+      ],
+      "skill_vs_persistence_nmae_pct": 30.47,
+      "beats_persistence_nmae": true,
+      "beats_persistence_macro_f1": true
+    },
+    {
+      "continent": "North America",
+      "samples": 4761,
+      "lstm": {
+        "mae": 604.6198991584027,
+        "rmse": 1305.9952070604393,
+        "r2": 0.9792913054860446,
+        "nmae": 0.032073789788251796,
+        "nrmse": 0.06471142906221797,
+        "log_rmse": 0.13558071217114395
+      },
+      "persistence": {
+        "mae": 831.8597751578171,
+        "rmse": 1717.8109545967484,
+        "r2": 0.9641721876178738,
+        "nmae": 0.041147773820255744,
+        "nrmse": 0.07653965579883765,
+        "log_rmse": 0.16314270608375972,
+        "accuracy": 0.9397185465238396,
+        "macro_f1": 0.7477097170708827,
+        "high_recall": 0.5769230769230769
+      },
+      "random_forest": {
+        "accuracy": 0.9321571098508716,
+        "precision": 0.7581988008979396,
+        "recall": 0.8132882537305451,
+        "f1": 0.7756971773964937,
+        "high_recall": 0.6153846153846154
+      },
+      "confusion_matrix": [
+        [
+          3989,
+          228,
+          2
+        ],
+        [
+          26,
+          385,
+          27
+        ],
+        [
+          5,
+          35,
+          64
+        ]
+      ],
+      "skill_vs_persistence_nmae_pct": 22.05,
+      "beats_persistence_nmae": true,
+      "beats_persistence_macro_f1": true
+    },
+    {
+      "continent": "Oceania",
+      "samples": 1587,
+      "lstm": {
+        "mae": 49.8973124257409,
+        "rmse": 147.42475672722182,
+        "r2": 0.9254620801612496,
+        "nmae": 0.06987695140834196,
+        "nrmse": 0.2064558602739564,
+        "log_rmse": 0.13386148271786732
+      },
+      "persistence": {
+        "mae": 64.44882743465277,
+        "rmse": 160.87971506558395,
+        "r2": 0.911235562403666,
+        "nmae": 0.09025511323236317,
+        "nrmse": 0.22529838754253878,
+        "log_rmse": 0.1616050142155049,
+        "accuracy": 0.9388783868935098,
+        "macro_f1": 0.8006297301750754,
+        "high_recall": 0.924187725631769
+      },
+      "random_forest": {
+        "accuracy": 0.945179584120983,
+        "precision": 0.8239630347490464,
+        "recall": 0.8952379230150432,
+        "f1": 0.8501190604024442,
+        "high_recall": 0.9386281588447654
+      },
+      "confusion_matrix": [
+        [
+          1169,
+          51,
+          0
+        ],
+        [
+          9,
+          71,
+          10
+        ],
+        [
+          2,
+          15,
+          260
+        ]
+      ],
+      "skill_vs_persistence_nmae_pct": 22.58,
+      "beats_persistence_nmae": true,
+      "beats_persistence_macro_f1": true
+    },
+    {
+      "continent": "South America",
+      "samples": 4761,
+      "lstm": {
+        "mae": 2300.0833541728275,
+        "rmse": 3902.261946921501,
+        "r2": 0.9977714668479929,
+        "nmae": 0.017540242467446326,
+        "nrmse": 0.02398608867067152,
+        "log_rmse": 0.08249685409238401
+      },
+      "persistence": {
+        "mae": 1975.0228414809947,
+        "rmse": 3415.3630821850356,
+        "r2": 0.9982928958400454,
+        "nmae": 0.012944590401904115,
+        "nrmse": 0.01874293169753033,
+        "log_rmse": 0.051270638063212116,
+        "accuracy": 0.983826927116152,
+        "macro_f1": 0.9179544274573305,
+        "high_recall": 0.8375
+      },
+      "random_forest": {
+        "accuracy": 0.9768956101659315,
+        "precision": 0.8895990460930298,
+        "recall": 0.9408699593482203,
+        "f1": 0.9134294457974194,
+        "high_recall": 0.875
+      },
+      "confusion_matrix": [
+        [
+          4102,
+          84,
+          0
+        ],
+        [
+          2,
+          479,
+          14
+        ],
+        [
+          0,
+          10,
+          70
+        ]
+      ],
+      "skill_vs_persistence_nmae_pct": -35.5,
+      "beats_persistence_nmae": false,
+      "beats_persistence_macro_f1": false
+    }
+  ],
+  "per_river_test": [
+    {
+      "id": "varanasi_ganga",
+      "name": "Ganga at Varanasi",
+      "river": "Ganga",
+      "country": "India",
+      "continent": "Asia",
+      "samples": 1587,
+      "lstm": {
+        "mae": 323.88052954596975,
+        "rmse": 839.0540572139212,
+        "r2": 0.9804500846733832,
+        "nmae": 0.024158348688210186,
+        "nrmse": 0.06258530116289171,
+        "log_rmse": 0.07870782149242232
+      },
+      "persistence": {
+        "mae": 489.6268767829804,
+        "rmse": 1029.5511639839294,
+        "r2": 0.9705652151914695,
+        "nmae": 0.036521419898332234,
+        "nrmse": 0.07679453916770937,
+        "log_rmse": 0.1318425261026317,
+        "accuracy": 0.9558916194076874,
+        "macro_f1": 0.7787724555657052,
+        "high_recall": 0.9375
+      },
+      "random_forest": {
+        "accuracy": 0.9596723377441714,
+        "precision": 0.8113611234397751,
+        "recall": 0.9240361153067851,
+        "f1": 0.852526372930122,
+        "high_recall": 0.9722222222222222
+      },
+      "confusion_matrix": [
+        [
+          1332,
+          49,
+          1
+        ],
+        [
+          3,
+          51,
+          7
+        ],
+        [
+          0,
+          4,
+          140
+        ]
+      ],
+      "skill_vs_persistence_nmae_pct": 33.85,
+      "beats_persistence_nmae": true,
+      "beats_persistence_macro_f1": true,
+      "promoted_experimental": true
+    },
+    {
+      "id": "cuttack_mahanadi",
+      "name": "Mahanadi at Cuttack",
+      "river": "Mahanadi",
+      "country": "India",
+      "continent": "Asia",
+      "samples": 1587,
+      "lstm": {
+        "mae": 504.74295334811114,
+        "rmse": 1378.6618128531934,
+        "r2": 0.8688618332642034,
+        "nmae": 0.0540463698097674,
+        "nrmse": 0.1476229944089558,
+        "log_rmse": 0.29536439935572467
+      },
+      "persistence": {
+        "mae": 588.3954726661958,
+        "rmse": 1452.5792148207377,
+        "r2": 0.8544228320663653,
+        "nmae": 0.06300363204511714,
+        "nrmse": 0.15553784931800466,
+        "log_rmse": 0.3680279123365505,
+        "accuracy": 0.9243856332703214,
+        "macro_f1": 0.702006277246455,
+        "high_recall": 0.7304347826086957
+      },
+      "random_forest": {
+        "accuracy": 0.9212350346565847,
+        "precision": 0.7113290622781454,
+        "recall": 0.7751349355406533,
+        "f1": 0.735880775664811,
+        "high_recall": 0.7739130434782608
+      },
+      "confusion_matrix": [
+        [
+          1321,
+          59,
+          5
+        ],
+        [
+          11,
+          52,
+          24
+        ],
+        [
+          4,
+          22,
+          89
+        ]
+      ],
+      "skill_vs_persistence_nmae_pct": 14.22,
+      "beats_persistence_nmae": true,
+      "beats_persistence_macro_f1": true,
+      "promoted_experimental": true
+    },
+    {
+      "id": "delhi_yamuna_mainstem",
+      "name": "Yamuna at Delhi (Mainstem)",
+      "river": "Yamuna",
+      "country": "India",
+      "continent": "Asia",
+      "samples": 1587,
+      "lstm": {
+        "mae": 36.22383938358841,
+        "rmse": 82.9340223532442,
+        "r2": 0.9409818156157498,
+        "nmae": 0.03668051220834243,
+        "nrmse": 0.08397956901259218,
+        "log_rmse": 0.15880766842057117
+      },
+      "persistence": {
+        "mae": 39.89073105194919,
+        "rmse": 82.95655398322148,
+        "r2": 0.9409497429755374,
+        "nmae": 0.04039363226675664,
+        "nrmse": 0.08400238469813297,
+        "log_rmse": 0.14760662544329206,
+        "accuracy": 0.941398865784499,
+        "macro_f1": 0.7919722602111979,
+        "high_recall": 0.8548387096774194
+      },
+      "random_forest": {
+        "accuracy": 0.9369880277252678,
+        "precision": 0.7769308325739934,
+        "recall": 0.8292373525092419,
+        "f1": 0.796514939405367,
+        "high_recall": 0.7983870967741935
+      },
+      "confusion_matrix": [
+        [
+          1317,
+          44,
+          4
+        ],
+        [
+          11,
+          71,
+          16
+        ],
+        [
+          0,
+          25,
+          99
+        ]
+      ],
+      "skill_vs_persistence_nmae_pct": 9.19,
+      "beats_persistence_nmae": true,
+      "beats_persistence_macro_f1": true,
+      "promoted_experimental": true
+    },
+    {
+      "id": "guwahati_brahmaputra_mainstem",
+      "name": "Brahmaputra at Guwahati (Mainstem)",
+      "river": "Brahmaputra",
+      "country": "India",
+      "continent": "Asia",
+      "samples": 1587,
+      "lstm": {
+        "mae": 1788.9560862584708,
+        "rmse": 3429.626450112654,
+        "r2": 0.9039121838096889,
+        "nmae": 0.04556285038669228,
+        "nrmse": 0.08734901769195705,
+        "log_rmse": 0.16888256823503875
+      },
+      "persistence": {
+        "mae": 2119.122875499665,
+        "rmse": 3921.4118560931024,
+        "r2": 0.8743797658690587,
+        "nmae": 0.05397185502152021,
+        "nrmse": 0.09987428035612313,
+        "log_rmse": 0.19369584486752203,
+        "accuracy": 0.9199747952110902,
+        "macro_f1": 0.632621456244951,
+        "high_recall": 0.4883720930232558
+      },
+      "random_forest": {
+        "accuracy": 0.8935097668557026,
+        "precision": 0.631003459620692,
+        "recall": 0.742639537682832,
+        "f1": 0.666302486236122,
+        "high_recall": 0.5813953488372093
+      },
+      "confusion_matrix": [
+        [
+          1314,
+          119,
+          3
+        ],
+        [
+          10,
+          79,
+          19
+        ],
+        [
+          3,
+          15,
+          25
+        ]
+      ],
+      "skill_vs_persistence_nmae_pct": 15.58,
+      "beats_persistence_nmae": true,
+      "beats_persistence_macro_f1": true,
+      "promoted_experimental": true
+    },
+    {
+      "id": "rajahmundry_godavari_mainstem",
+      "name": "Godavari at Rajahmundry (Mainstem)",
+      "river": "Godavari",
+      "country": "India",
+      "continent": "Asia",
+      "samples": 1587,
+      "lstm": {
+        "mae": 1092.753872484959,
+        "rmse": 3039.20596748096,
+        "r2": 0.8879625599562891,
+        "nmae": 0.062401765116253276,
+        "nrmse": 0.17355401037507887,
+        "log_rmse": 0.3545070352315823
+      },
+      "persistence": {
+        "mae": 1462.0653586762064,
+        "rmse": 3699.1738196193787,
+        "r2": 0.8340212888254046,
+        "nmae": 0.08349131620028098,
+        "nrmse": 0.21124150792635077,
+        "log_rmse": 0.4787846693142728,
+        "accuracy": 0.9174543163201008,
+        "macro_f1": 0.6843104606370368,
+        "high_recall": 0.7278911564625851
+      },
+      "random_forest": {
+        "accuracy": 0.9332073093887838,
+        "precision": 0.7465873007487284,
+        "recall": 0.790149793490067,
+        "f1": 0.7630974256475161,
+        "high_recall": 0.7959183673469388
+      },
+      "confusion_matrix": [
+        [
+          1316,
+          41,
+          4
+        ],
+        [
+          10,
+          48,
+          21
+        ],
+        [
+          7,
+          23,
+          117
+        ]
+      ],
+      "skill_vs_persistence_nmae_pct": 25.26,
+      "beats_persistence_nmae": true,
+      "beats_persistence_macro_f1": true,
+      "promoted_experimental": true
+    },
+    {
+      "id": "vijayawada_krishna_mainstem",
+      "name": "Krishna at Vijayawada (Mainstem)",
+      "river": "Krishna",
+      "country": "India",
+      "continent": "Asia",
+      "samples": 1587,
+      "lstm": {
+        "mae": 553.0582344315288,
+        "rmse": 1859.327970998117,
+        "r2": 0.6988961597204886,
+        "nmae": 0.11415902717225872,
+        "nrmse": 0.3837915415570824,
+        "log_rmse": 0.7033302508407201
+      },
+      "persistence": {
+        "mae": 616.1676133923448,
+        "rmse": 1538.1581150274728,
+        "r2": 0.7939340425489219,
+        "nmae": 0.12718569391200532,
+        "nrmse": 0.3174975492935925,
+        "log_rmse": 0.7935048762405736,
+        "accuracy": 0.909892879647133,
+        "macro_f1": 0.6443399566824691,
+        "high_recall": 0.8130434782608695
+      },
+      "random_forest": {
+        "accuracy": 0.9174543163201008,
+        "precision": 0.7052398630585882,
+        "recall": 0.7673031813400426,
+        "f1": 0.7216417020642373,
+        "high_recall": 0.8347826086956521
+      },
+      "confusion_matrix": [
+        [
+          1235,
+          56,
+          10
+        ],
+        [
+          9,
+          29,
+          18
+        ],
+        [
+          11,
+          27,
+          192
+        ]
+      ],
+      "skill_vs_persistence_nmae_pct": 10.24,
+      "beats_persistence_nmae": true,
+      "beats_persistence_macro_f1": true,
+      "promoted_experimental": true
+    },
+    {
+      "id": "mekong_kratie",
+      "name": "Mekong at Kratie",
+      "river": "Mekong",
+      "country": "Cambodia",
+      "continent": "Asia",
+      "samples": 1587,
+      "lstm": {
+        "mae": 2235.1309313114025,
+        "rmse": 4783.987794981931,
+        "r2": 0.8673791468120948,
+        "nmae": 0.06113847480917988,
+        "nrmse": 0.13085842676756246,
+        "log_rmse": 0.27026629449937023
+      },
+      "persistence": {
+        "mae": 2366.705944974691,
+        "rmse": 4644.5757607592595,
+        "r2": 0.8749960333905116,
+        "nmae": 0.06473750140117049,
+        "nrmse": 0.12704503086174923,
+        "log_rmse": 0.30794529024893375,
+        "accuracy": 0.8758664146187776,
+        "macro_f1": 0.6678095373747549,
+        "high_recall": 0.4675324675324675
+      },
+      "random_forest": {
+        "accuracy": 0.855072463768116,
+        "precision": 0.6435066321124217,
+        "recall": 0.7326235750148794,
+        "f1": 0.6782933548088508,
+        "high_recall": 0.6103896103896104
+      },
+      "confusion_matrix": [
+        [
+          1157,
+          123,
+          8
+        ],
+        [
+          18,
+          153,
+          51
+        ],
+        [
+          3,
+          27,
+          47
+        ]
+      ],
+      "skill_vs_persistence_nmae_pct": 5.56,
+      "beats_persistence_nmae": true,
+      "beats_persistence_macro_f1": true,
+      "promoted_experimental": true
+    },
+    {
+      "id": "yangtze_wuhan",
+      "name": "Yangtze at Wuhan",
+      "river": "Yangtze",
+      "country": "China",
+      "continent": "Asia",
+      "samples": 1587,
+      "lstm": {
+        "mae": 1885.6657618983545,
+        "rmse": 3307.6107433849447,
+        "r2": 0.9525067671011299,
+        "nmae": 0.03376542719707328,
+        "nrmse": 0.05922729892469776,
+        "log_rmse": 0.09818759418009224
+      },
+      "persistence": {
+        "mae": 2686.0449378741337,
+        "rmse": 4344.8779909876075,
+        "r2": 0.9180482717785425,
+        "nmae": 0.048097312169761486,
+        "nrmse": 0.07780098915152611,
+        "log_rmse": 0.14051282444659027,
+        "accuracy": 0.9344675488342785,
+        "macro_f1": 0.7260481016060272,
+        "high_recall": 0.7222222222222222
+      },
+      "random_forest": {
+        "accuracy": 0.9300567107750473,
+        "precision": 0.7583054898574665,
+        "recall": 0.813887420718816,
+        "f1": 0.7740035726367614,
+        "high_recall": 0.75
+      },
+      "confusion_matrix": [
+        [
+          1351,
+          68,
+          0
+        ],
+        [
+          14,
+          71,
+          11
+        ],
+        [
+          1,
+          17,
+          54
+        ]
+      ],
+      "skill_vs_persistence_nmae_pct": 29.8,
+      "beats_persistence_nmae": true,
+      "beats_persistence_macro_f1": true,
+      "promoted_experimental": true
+    },
+    {
+      "id": "indus_sukkur",
+      "name": "Indus at Sukkur",
+      "river": "Indus",
+      "country": "Pakistan",
+      "continent": "Asia",
+      "samples": 1587,
+      "lstm": {
+        "mae": 265.77157189012655,
+        "rmse": 708.9757777409956,
+        "r2": 0.9623408989325195,
+        "nmae": 0.022832099733287738,
+        "nrmse": 0.060907212726874105,
+        "log_rmse": 0.11427428848073429
+      },
+      "persistence": {
+        "mae": 408.03264247507286,
+        "rmse": 920.0954649118435,
+        "r2": 0.9365731805922314,
+        "nmae": 0.035053568450425766,
+        "nrmse": 0.0790442381388248,
+        "log_rmse": 0.1881130937294888,
+        "accuracy": 0.9477000630119723,
+        "macro_f1": 0.8123582658206635,
+        "high_recall": 0.6923076923076923
+      },
+      "random_forest": {
+        "accuracy": 0.9495904221802143,
+        "precision": 0.8231070502013583,
+        "recall": 0.8465126611068533,
+        "f1": 0.8327785577797098,
+        "high_recall": 0.7252747252747253
+      },
+      "confusion_matrix": [
+        [
+          1313,
+          30,
+          0
+        ],
+        [
+          5,
+          128,
+          20
+        ],
+        [
+          2,
+          23,
+          66
+        ]
+      ],
+      "skill_vs_persistence_nmae_pct": 34.87,
+      "beats_persistence_nmae": true,
+      "beats_persistence_macro_f1": true,
+      "promoted_experimental": true
+    },
+    {
+      "id": "amazon_obidos",
+      "name": "Amazon at \u00d3bidos",
+      "river": "Amazon",
+      "country": "Brazil",
+      "continent": "South America",
+      "samples": 1587,
+      "lstm": {
+        "mae": 4989.411082416148,
+        "rmse": 6477.214590326465,
+        "r2": 0.9935197337184225,
+        "nmae": 0.01603432387405954,
+        "nrmse": 0.020815634315860927,
+        "log_rmse": 0.0839635422440531
+      },
+      "persistence": {
+        "mae": 4552.032101646188,
+        "rmse": 5697.5449458100575,
+        "r2": 0.9949859137451738,
+        "nmae": 0.01462873188784551,
+        "nrmse": 0.01831003287544102,
+        "log_rmse": 0.038460020862141744,
+        "accuracy": 0.9760554505356017,
+        "macro_f1": 0.9195297564309538,
+        "high_recall": 0.8305084745762712
+      },
+      "random_forest": {
+        "accuracy": 0.9792060491493384,
+        "precision": 0.9234416363129235,
+        "recall": 0.9484443888810091,
+        "f1": 0.9355504778407747,
+        "high_recall": 0.8983050847457628
+      },
+      "confusion_matrix": [
+        [
+          1219,
+          15,
+          0
+        ],
+        [
+          2,
+          282,
+          10
+        ],
+        [
+          0,
+          6,
+          53
+        ]
+      ],
+      "skill_vs_persistence_nmae_pct": -9.61,
+      "beats_persistence_nmae": false,
+      "beats_persistence_macro_f1": true,
+      "promoted_experimental": false
+    },
+    {
+      "id": "parana_corrientes",
+      "name": "Paran\u00e1 at Corrientes",
+      "river": "Paran\u00e1",
+      "country": "Argentina",
+      "continent": "South America",
+      "samples": 1587,
+      "lstm": {
+        "mae": 821.2827062922379,
+        "rmse": 1087.1359436452747,
+        "r2": 0.806270499903517,
+        "nmae": 0.01947614487833294,
+        "nrmse": 0.025780668433245293,
+        "log_rmse": 0.09754694885543248
+      },
+      "persistence": {
+        "mae": 329.95051037236135,
+        "rmse": 546.1691465991111,
+        "r2": 0.9511029820537382,
+        "nmae": 0.007824545547420033,
+        "nrmse": 0.012952019256880198,
+        "log_rmse": 0.04029783793243876,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "high_recall": 0.0
+      },
+      "random_forest": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "high_recall": 0.0
+      },
+      "confusion_matrix": [
+        [
+          1587,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "skill_vs_persistence_nmae_pct": -148.91,
+      "beats_persistence_nmae": false,
+      "beats_persistence_macro_f1": false,
+      "promoted_experimental": false
+    },
+    {
+      "id": "orinoco_ciudad_bolivar",
+      "name": "Orinoco at Ciudad Bol\u00edvar",
+      "river": "Orinoco",
+      "country": "Venezuela",
+      "continent": "South America",
+      "samples": 1587,
+      "lstm": {
+        "mae": 1089.5562738100966,
+        "rmse": 1595.8607389340789,
+        "r2": 0.9915487691883723,
+        "nmae": 0.017110258649946503,
+        "nrmse": 0.02506120213228752,
+        "log_rmse": 0.06206375067821019
+      },
+      "persistence": {
+        "mae": 1043.0859124244348,
+        "rmse": 1494.5888408638925,
+        "r2": 0.992587350716984,
+        "nmae": 0.016380493770446806,
+        "nrmse": 0.023470840613930625,
+        "log_rmse": 0.06915884640074042,
+        "accuracy": 0.9754253308128544,
+        "macro_f1": 0.9162484502418495,
+        "high_recall": 0.8571428571428571
+      },
+      "random_forest": {
+        "accuracy": 0.9514807813484563,
+        "precision": 0.846384479717813,
+        "recall": 0.9130246204873069,
+        "f1": 0.8733705849224416,
+        "high_recall": 0.8095238095238095
+      },
+      "confusion_matrix": [
+        [
+          1296,
+          69,
+          0
+        ],
+        [
+          0,
+          197,
+          4
+        ],
+        [
+          0,
+          4,
+          17
+        ]
+      ],
+      "skill_vs_persistence_nmae_pct": -4.46,
+      "beats_persistence_nmae": false,
+      "beats_persistence_macro_f1": false,
+      "promoted_experimental": false
+    },
+    {
+      "id": "mississippi_vicksburg",
+      "name": "Mississippi at Vicksburg",
+      "river": "Mississippi",
+      "country": "United States",
+      "continent": "North America",
+      "samples": 1587,
+      "lstm": {
+        "mae": 1211.712812381056,
+        "rmse": 2116.0431511808997,
+        "r2": 0.9531823349502373,
+        "nmae": 0.03231553955543,
+        "nrmse": 0.056433401920222344,
+        "log_rmse": 0.09021563500445538
+      },
+      "persistence": {
+        "mae": 1761.912955483026,
+        "rmse": 2816.3048747817343,
+        "r2": 0.9170683999635256,
+        "nmae": 0.04698899543222035,
+        "nrmse": 0.07510889597867748,
+        "log_rmse": 0.1264199395025466,
+        "accuracy": 0.9180844360428482,
+        "macro_f1": 0.7347232222718366,
+        "high_recall": 0.4878048780487805
+      },
+      "random_forest": {
+        "accuracy": 0.9168241965973535,
+        "precision": 0.7618933861935688,
+        "recall": 0.8115238120153806,
+        "f1": 0.7818457592592454,
+        "high_recall": 0.6097560975609756
+      },
+      "confusion_matrix": [
+        [
+          1203,
+          89,
+          0
+        ],
+        [
+          11,
+          227,
+          16
+        ],
+        [
+          1,
+          15,
+          25
+        ]
+      ],
+      "skill_vs_persistence_nmae_pct": 31.23,
+      "beats_persistence_nmae": true,
+      "beats_persistence_macro_f1": true,
+      "promoted_experimental": true
+    },
+    {
+      "id": "missouri_hermann",
+      "name": "Missouri at Hermann",
+      "river": "Missouri",
+      "country": "United States",
+      "continent": "North America",
+      "samples": 1587,
+      "lstm": {
+        "mae": 292.92403584467723,
+        "rmse": 575.2106367906175,
+        "r2": 0.7728974289260789,
+        "nmae": 0.046754586402290875,
+        "nrmse": 0.0918112961942258,
+        "log_rmse": 0.20974260602177783
+      },
+      "persistence": {
+        "mae": 343.3685805784056,
+        "rmse": 637.3796658414536,
+        "r2": 0.7211538564958707,
+        "nmae": 0.054806209132656124,
+        "nrmse": 0.10173430313328462,
+        "log_rmse": 0.24205938874724436,
+        "accuracy": 0.9483301827347196,
+        "macro_f1": 0.5509891356451068,
+        "high_recall": 0.23809523809523808
+      },
+      "random_forest": {
+        "accuracy": 0.9407687460617518,
+        "precision": 0.5487853143025557,
+        "recall": 0.625463008355939,
+        "f1": 0.567838625141996,
+        "high_recall": 0.19047619047619047
+      },
+      "confusion_matrix": [
+        [
+          1444,
+          58,
+          2
+        ],
+        [
+          8,
+          45,
+          9
+        ],
+        [
+          4,
+          13,
+          4
+        ]
+      ],
+      "skill_vs_persistence_nmae_pct": 14.69,
+      "beats_persistence_nmae": true,
+      "beats_persistence_macro_f1": true,
+      "promoted_experimental": true
+    },
+    {
+      "id": "mackenzie_norman_wells",
+      "name": "Mackenzie at Norman Wells",
+      "river": "Mackenzie",
+      "country": "Canada",
+      "continent": "North America",
+      "samples": 1587,
+      "lstm": {
+        "mae": 309.22284924947496,
+        "rmse": 555.3058150765747,
+        "r2": 0.9838855966031621,
+        "nmae": 0.017151243407034514,
+        "nrmse": 0.0308003927356484,
+        "log_rmse": 0.05491417811858723
+      },
+      "persistence": {
+        "mae": 390.29778941201954,
+        "rmse": 717.4938613328,
+        "r2": 0.973097900911078,
+        "nmae": 0.02164811689589078,
+        "nrmse": 0.03979625661117867,
+        "log_rmse": 0.07260770524179176,
+        "accuracy": 0.9527410207939508,
+        "macro_f1": 0.8360778001354117,
+        "high_recall": 0.8333333333333334
+      },
+      "random_forest": {
+        "accuracy": 0.9388783868935098,
+        "precision": 0.8343153239206701,
+        "recall": 0.9008802819154996,
+        "f1": 0.8513401066992791,
+        "high_recall": 0.8333333333333334
+      },
+      "confusion_matrix": [
+        [
+          1342,
+          81,
+          0
+        ],
+        [
+          7,
+          113,
+          2
+        ],
+        [
+          0,
+          7,
+          35
+        ]
+      ],
+      "skill_vs_persistence_nmae_pct": 20.77,
+      "beats_persistence_nmae": true,
+      "beats_persistence_macro_f1": true,
+      "promoted_experimental": true
+    },
+    {
+      "id": "danube_budapest",
+      "name": "Danube at Budapest",
+      "river": "Danube",
+      "country": "Hungary",
+      "continent": "Europe",
+      "samples": 1587,
+      "lstm": {
+        "mae": 299.1714301443006,
+        "rmse": 545.0094942413235,
+        "r2": 0.7305221316989448,
+        "nmae": 0.06607186353910773,
+        "nrmse": 0.12036507935821979,
+        "log_rmse": 0.15675372260963089
+      },
+      "persistence": {
+        "mae": 412.71168892084614,
+        "rmse": 675.6606155674135,
+        "r2": 0.5858361620564385,
+        "nmae": 0.09114717397386589,
+        "nrmse": 0.14921931539046773,
+        "log_rmse": 0.2048577430820721,
+        "accuracy": 0.8947700063011972,
+        "macro_f1": 0.6875670493288345,
+        "high_recall": 0.543859649122807
+      },
+      "random_forest": {
+        "accuracy": 0.856962822936358,
+        "precision": 0.6637573996475644,
+        "recall": 0.7123703253900594,
+        "f1": 0.6765178481322707,
+        "high_recall": 0.5614035087719298
+      },
+      "confusion_matrix": [
+        [
+          1207,
+          146,
+          0
+        ],
+        [
+          35,
+          121,
+          21
+        ],
+        [
+          2,
+          23,
+          32
+        ]
+      ],
+      "skill_vs_persistence_nmae_pct": 27.51,
+      "beats_persistence_nmae": true,
+      "beats_persistence_macro_f1": false,
+      "promoted_experimental": true
+    },
+    {
+      "id": "rhine_cologne",
+      "name": "Rhine at Cologne",
+      "river": "Rhine",
+      "country": "Germany",
+      "continent": "Europe",
+      "samples": 1587,
+      "lstm": {
+        "mae": 272.2800117784698,
+        "rmse": 460.33383228611376,
+        "r2": 0.8006821785239607,
+        "nmae": 0.06639291720758551,
+        "nrmse": 0.11224807070924045,
+        "log_rmse": 0.17291561899816546
+      },
+      "persistence": {
+        "mae": 396.1821599430308,
+        "rmse": 581.8274329104986,
+        "r2": 0.681588510071502,
+        "nmae": 0.09660528943131172,
+        "nrmse": 0.1418731412930815,
+        "log_rmse": 0.23383894012380607,
+        "accuracy": 0.8563327032136105,
+        "macro_f1": 0.6011075673736035,
+        "high_recall": 0.4268292682926829
+      },
+      "random_forest": {
+        "accuracy": 0.8846880907372401,
+        "precision": 0.6990093133335501,
+        "recall": 0.7278584863326171,
+        "f1": 0.7073502735839575,
+        "high_recall": 0.5365853658536586
+      },
+      "confusion_matrix": [
+        [
+          1228,
+          91,
+          2
+        ],
+        [
+          25,
+          132,
+          27
+        ],
+        [
+          7,
+          31,
+          44
+        ]
+      ],
+      "skill_vs_persistence_nmae_pct": 31.27,
+      "beats_persistence_nmae": true,
+      "beats_persistence_macro_f1": true,
+      "promoted_experimental": true
+    },
+    {
+      "id": "elbe_dresden",
+      "name": "Elbe at Dresden",
+      "river": "Elbe",
+      "country": "Germany",
+      "continent": "Europe",
+      "samples": 1587,
+      "lstm": {
+        "mae": 53.12584383291455,
+        "rmse": 94.62606437470444,
+        "r2": 0.8305611012904105,
+        "nmae": 0.06330994200209507,
+        "nrmse": 0.11276565632144221,
+        "log_rmse": 0.2737930388307591
+      },
+      "persistence": {
+        "mae": 78.72003779804925,
+        "rmse": 122.35027823107664,
+        "r2": 0.7167294097683337,
+        "nmae": 0.09381048220281632,
+        "nrmse": 0.1458045361709731,
+        "log_rmse": 0.37321447686212994,
+        "accuracy": 0.9206049149338374,
+        "macro_f1": 0.6460313578435368,
+        "high_recall": 0.6170212765957447
+      },
+      "random_forest": {
+        "accuracy": 0.9149338374291115,
+        "precision": 0.67976737685161,
+        "recall": 0.7308078584821064,
+        "f1": 0.6924702333922905,
+        "high_recall": 0.6170212765957447
+      },
+      "confusion_matrix": [
+        [
+          1366,
+          84,
+          0
+        ],
+        [
+          20,
+          57,
+          13
+        ],
+        [
+          3,
+          15,
+          29
+        ]
+      ],
+      "skill_vs_persistence_nmae_pct": 32.51,
+      "beats_persistence_nmae": true,
+      "beats_persistence_macro_f1": true,
+      "promoted_experimental": true
+    },
+    {
+      "id": "nile_cairo",
+      "name": "Nile at Cairo",
+      "river": "Nile",
+      "country": "Egypt",
+      "continent": "Africa",
+      "samples": 1587,
+      "lstm": {
+        "mae": 226.56422654562255,
+        "rmse": 428.5590277403249,
+        "r2": 0.9951750786530186,
+        "nmae": 0.00910350924982937,
+        "nrmse": 0.017219801786961798,
+        "log_rmse": 0.04368106251763247
+      },
+      "persistence": {
+        "mae": 344.0575359611295,
+        "rmse": 576.2620941800101,
+        "r2": 0.9912761327520037,
+        "nmae": 0.01382447268419463,
+        "nrmse": 0.023154614409690986,
+        "log_rmse": 0.051993129797064434,
+        "accuracy": 0.9798361688720857,
+        "macro_f1": 0.9138314845810595,
+        "high_recall": 0.8235294117647058
+      },
+      "random_forest": {
+        "accuracy": 0.9867674858223062,
+        "precision": 0.9738277681924288,
+        "recall": 0.95230588101124,
+        "f1": 0.961490596650218,
+        "high_recall": 0.8823529411764706
+      },
+      "confusion_matrix": [
+        [
+          1333,
+          16,
+          0
+        ],
+        [
+          3,
+          218,
+          0
+        ],
+        [
+          0,
+          2,
+          15
+        ]
+      ],
+      "skill_vs_persistence_nmae_pct": 34.15,
+      "beats_persistence_nmae": true,
+      "beats_persistence_macro_f1": true,
+      "promoted_experimental": true
+    },
+    {
+      "id": "congo_kinshasa",
+      "name": "Congo at Kinshasa",
+      "river": "Congo",
+      "country": "DR Congo",
+      "continent": "Africa",
+      "samples": 1587,
+      "lstm": {
+        "mae": 709.1023430060487,
+        "rmse": 889.527798505015,
+        "r2": 0.9778346611442856,
+        "nmae": 0.010625890161532814,
+        "nrmse": 0.013329563462553325,
+        "log_rmse": 0.037674752401858226
+      },
+      "persistence": {
+        "mae": 506.16414003426274,
+        "rmse": 671.917065699046,
+        "r2": 0.9873530247413911,
+        "nmae": 0.007584863607854291,
+        "nrmse": 0.010068669224121557,
+        "log_rmse": 0.024451004456760825,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "high_recall": 0.0
+      },
+      "random_forest": {
+        "accuracy": 0.996219281663516,
+        "precision": 0.5,
+        "recall": 0.498109640831758,
+        "f1": 0.4990530303030303,
+        "high_recall": 0.0
+      },
+      "confusion_matrix": [
+        [
+          1581,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "skill_vs_persistence_nmae_pct": -40.09,
+      "beats_persistence_nmae": false,
+      "beats_persistence_macro_f1": false,
+      "promoted_experimental": false
+    },
+    {
+      "id": "niger_niamey",
+      "name": "Niger at Niamey",
+      "river": "Niger",
+      "country": "Niger",
+      "continent": "Africa",
+      "samples": 1587,
+      "lstm": {
+        "mae": 92.18726842241124,
+        "rmse": 194.65891973385487,
+        "r2": 0.9936874557933548,
+        "nmae": 0.015622287046435233,
+        "nrmse": 0.03298739155928812,
+        "log_rmse": 0.1925814027555123
+      },
+      "persistence": {
+        "mae": 145.32950074581058,
+        "rmse": 248.68189767784511,
+        "r2": 0.9896974635376551,
+        "nmae": 0.024627903785618993,
+        "nrmse": 0.042142261672991184,
+        "log_rmse": 0.23615571901966995,
+        "accuracy": 0.9722747321991179,
+        "macro_f1": 0.8916985575963778,
+        "high_recall": 0.9467455621301775
+      },
+      "random_forest": {
+        "accuracy": 0.9867674858223062,
+        "precision": 0.9367905847188492,
+        "recall": 0.973535773674166,
+        "f1": 0.9524516687359861,
+        "high_recall": 0.9526627218934911
+      },
+      "confusion_matrix": [
+        [
+          1323,
+          11,
+          0
+        ],
+        [
+          2,
+          82,
+          0
+        ],
+        [
+          0,
+          8,
+          161
+        ]
+      ],
+      "skill_vs_persistence_nmae_pct": 36.57,
+      "beats_persistence_nmae": true,
+      "beats_persistence_macro_f1": true,
+      "promoted_experimental": true
+    },
+    {
+      "id": "murray_mildura",
+      "name": "Murray at Mildura",
+      "river": "Murray",
+      "country": "Australia",
+      "continent": "Oceania",
+      "samples": 1587,
+      "lstm": {
+        "mae": 49.8973124257409,
+        "rmse": 147.42475672722182,
+        "r2": 0.9254620801612496,
+        "nmae": 0.06987695140834196,
+        "nrmse": 0.2064558602739564,
+        "log_rmse": 0.13386148271786732
+      },
+      "persistence": {
+        "mae": 64.44882743465277,
+        "rmse": 160.87971506558395,
+        "r2": 0.911235562403666,
+        "nmae": 0.09025511323236317,
+        "nrmse": 0.22529838754253878,
+        "log_rmse": 0.1616050142155049,
+        "accuracy": 0.9388783868935098,
+        "macro_f1": 0.8006297301750754,
+        "high_recall": 0.924187725631769
+      },
+      "random_forest": {
+        "accuracy": 0.945179584120983,
+        "precision": 0.8239630347490464,
+        "recall": 0.8952379230150432,
+        "f1": 0.8501190604024442,
+        "high_recall": 0.9386281588447654
+      },
+      "confusion_matrix": [
+        [
+          1169,
+          51,
+          0
+        ],
+        [
+          9,
+          71,
+          10
+        ],
+        [
+          2,
+          15,
+          260
+        ]
+      ],
+      "skill_vs_persistence_nmae_pct": 22.58,
+      "beats_persistence_nmae": true,
+      "beats_persistence_macro_f1": true,
+      "promoted_experimental": true
+    }
+  ],
+  "loco_zero_shot_continent_holdout": [
+    {
+      "held_out_continent": "Africa",
+      "basins": 3,
+      "samples": 4761,
+      "lstm": {
+        "mae": 462.6067670769079,
+        "rmse": 721.5415078905394,
+        "r2": 0.9957121371939511,
+        "nmae": 0.018482917675657153,
+        "nrmse": 0.03568891653054797,
+        "log_rmse": 0.12027664527395517
+      },
+      "persistence": {
+        "mae": 331.8503922470676,
+        "rmse": 530.8462522548317,
+        "r2": 0.9976791036092624,
+        "nmae": 0.015345746692555973,
+        "nrmse": 0.02836361805389141,
+        "log_rmse": 0.14032184528283095,
+        "accuracy": 0.9840369670237346,
+        "macro_f1": 0.9349349046863589,
+        "high_recall": 0.9354838709677419
+      },
+      "random_forest": {
+        "accuracy": 0.9821466078554926,
+        "precision": 0.9311932606022552,
+        "recall": 0.9088128394315597,
+        "f1": 0.9118286142000401,
+        "high_recall": 0.7634408602150538
+      },
+      "confusion_matrix": [
+        [
+          4238,
+          32,
+          0
+        ],
+        [
+          9,
+          296,
+          0
+        ],
+        [
+          0,
+          44,
+          142
+        ]
+      ],
+      "skill_vs_persistence_nmae_pct": -20.44,
+      "beats_persistence_nmae": false,
+      "beats_persistence_macro_f1": false
+    },
+    {
+      "held_out_continent": "Asia",
+      "basins": 9,
+      "samples": 14283,
+      "lstm": {
+        "mae": 1077.8936841424154,
+        "rmse": 3563.330342807326,
+        "r2": 0.8955739304144275,
+        "nmae": 0.06263737504647955,
+        "nrmse": 0.4697540732971332,
+        "log_rmse": 0.344182083424543
+      },
+      "persistence": {
+        "mae": 1197.3391614881377,
+        "rmse": 2904.0346734745285,
+        "r2": 0.9306413941340291,
+        "nmae": 0.061383992373930024,
+        "nrmse": 0.15669850391722862,
+        "log_rmse": 0.368326279266164,
+        "accuracy": 0.9252257929006511,
+        "macro_f1": 0.7470558986581864,
+        "high_recall": 0.7583892617449665
+      },
+      "random_forest": {
+        "accuracy": 0.929286564447245,
+        "precision": 0.7788443189955147,
+        "recall": 0.7955876120259878,
+        "f1": 0.7788721371753312,
+        "high_recall": 0.6999041227229147
+      },
+      "confusion_matrix": [
+        [
+          11850,
+          404,
+          26
+        ],
+        [
+          158,
+          693,
+          109
+        ],
+        [
+          51,
+          262,
+          730
+        ]
+      ],
+      "skill_vs_persistence_nmae_pct": -2.04,
+      "beats_persistence_nmae": false,
+      "beats_persistence_macro_f1": true
+    },
+    {
+      "held_out_continent": "Europe",
+      "basins": 3,
+      "samples": 4761,
+      "lstm": {
+        "mae": 221.3448892226849,
+        "rmse": 434.41308794355587,
+        "r2": 0.8866645898226928,
+        "nmae": 0.06862360082605524,
+        "nrmse": 0.11968802894883064,
+        "log_rmse": 0.21703571654941534
+      },
+      "persistence": {
+        "mae": 295.87129555397536,
+        "rmse": 519.6184560807986,
+        "r2": 0.837845518903496,
+        "nmae": 0.09385431520266464,
+        "nrmse": 0.14566325900743257,
+        "log_rmse": 0.280437985157966,
+        "accuracy": 0.8905692081495484,
+        "macro_f1": 0.6450870320268006,
+        "high_recall": 0.510752688172043
+      },
+      "random_forest": {
+        "accuracy": 0.8905692081495484,
+        "precision": 0.6808262065564096,
+        "recall": 0.7180320772192649,
+        "f1": 0.6937098137942742,
+        "high_recall": 0.5752688172043011
+      },
+      "confusion_matrix": [
+        [
+          3841,
+          282,
+          1
+        ],
+        [
+          92,
+          292,
+          67
+        ],
+        [
+          16,
+          63,
+          107
+        ]
+      ],
+      "skill_vs_persistence_nmae_pct": 26.88,
+      "beats_persistence_nmae": true,
+      "beats_persistence_macro_f1": true
+    },
+    {
+      "held_out_continent": "North America",
+      "basins": 3,
+      "samples": 4761,
+      "lstm": {
+        "mae": 648.2563883913781,
+        "rmse": 1373.0536814666577,
+        "r2": 0.9771100634270146,
+        "nmae": 0.03387071128501535,
+        "nrmse": 0.067136128772124,
+        "log_rmse": 0.13808855281785865
+      },
+      "persistence": {
+        "mae": 831.8597751578171,
+        "rmse": 1717.8109545967484,
+        "r2": 0.9641721876178738,
+        "nmae": 0.041147773820255744,
+        "nrmse": 0.07653965579883765,
+        "log_rmse": 0.16314270608375972,
+        "accuracy": 0.9397185465238396,
+        "macro_f1": 0.7477097170708827,
+        "high_recall": 0.5769230769230769
+      },
+      "random_forest": {
+        "accuracy": 0.921865154379332,
+        "precision": 0.74755934535388,
+        "recall": 0.7975944233854472,
+        "f1": 0.757938149602102,
+        "high_recall": 0.5769230769230769
+      },
+      "confusion_matrix": [
+        [
+          3943,
+          273,
+          3
+        ],
+        [
+          29,
+          386,
+          23
+        ],
+        [
+          6,
+          38,
+          60
+        ]
+      ],
+      "skill_vs_persistence_nmae_pct": 17.69,
+      "beats_persistence_nmae": true,
+      "beats_persistence_macro_f1": true
+    },
+    {
+      "held_out_continent": "Oceania",
+      "basins": 1,
+      "samples": 1587,
+      "lstm": {
+        "mae": 50.989709857986554,
+        "rmse": 157.0852662108469,
+        "r2": 0.9153733140903265,
+        "nmae": 0.07140676130351875,
+        "nrmse": 0.21998458394563164,
+        "log_rmse": 0.14326519221817985
+      },
+      "persistence": {
+        "mae": 64.44882743465277,
+        "rmse": 160.87971506558395,
+        "r2": 0.911235562403666,
+        "nmae": 0.09025511323236317,
+        "nrmse": 0.22529838754253878,
+        "log_rmse": 0.1616050142155049,
+        "accuracy": 0.9388783868935098,
+        "macro_f1": 0.8006297301750754,
+        "high_recall": 0.924187725631769
+      },
+      "random_forest": {
+        "accuracy": 0.9376181474480151,
+        "precision": 0.8132999532122053,
+        "recall": 0.9038208623490034,
+        "f1": 0.842174474676753,
+        "high_recall": 0.9314079422382672
+      },
+      "confusion_matrix": [
+        [
+          1155,
+          65,
+          0
+        ],
+        [
+          7,
+          75,
+          8
+        ],
+        [
+          2,
+          17,
+          258
+        ]
+      ],
+      "skill_vs_persistence_nmae_pct": 20.88,
+      "beats_persistence_nmae": true,
+      "beats_persistence_macro_f1": true
+    },
+    {
+      "held_out_continent": "South America",
+      "basins": 3,
+      "samples": 4761,
+      "lstm": {
+        "mae": 3234.347271144743,
+        "rmse": 5402.754234310508,
+        "r2": 0.99572814319896,
+        "nmae": 0.022239879692522523,
+        "nrmse": 0.02952456265582369,
+        "log_rmse": 0.08963282864586795
+      },
+      "persistence": {
+        "mae": 1975.0228414809947,
+        "rmse": 3415.3630821850356,
+        "r2": 0.9982928958400454,
+        "nmae": 0.012944590401904115,
+        "nrmse": 0.01874293169753033,
+        "log_rmse": 0.051270638063212116,
+        "accuracy": 0.983826927116152,
+        "macro_f1": 0.9179544274573305,
+        "high_recall": 0.8375
+      },
+      "random_forest": {
+        "accuracy": 0.9527410207939508,
+        "precision": 0.8137636898721774,
+        "recall": 0.9485156550373942,
+        "f1": 0.8708073519305053,
+        "high_recall": 0.95
+      },
+      "confusion_matrix": [
+        [
+          3994,
+          192,
+          0
+        ],
+        [
+          2,
+          466,
+          27
+        ],
+        [
+          0,
+          4,
+          76
+        ]
+      ],
+      "skill_vs_persistence_nmae_pct": -71.81,
+      "beats_persistence_nmae": false,
+      "beats_persistence_macro_f1": false
+    }
+  ],
+  "notes": [
+    "All metrics reported strictly on held-out test years (final 15% of 1997-2025, ~2021-08 to 2025-12).",
+    "Basin log1p mean/std and p95 thresholds were fit exclusively on each station's training slice (first 70%).",
+    "Trained thresholds are internal dimensionless scaling references, never official government danger levels.",
+    "Future weather is not leaked: LSTM context uses recent observed 3-day persistence rainfall + target day-of-year sin/cos."
+  ]
+}

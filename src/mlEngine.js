@@ -197,3 +197,160 @@ export function createBrowserPredictor(lstmWeights, rfBuffer) {
 
   return { predict };
 }
+
+function dayOfYearUtc(isoDate) {
+  const [y, m, d] = isoDate.split("-").map(Number);
+  return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 1)) / 86400000) + 1;
+}
+
+/**
+ * Browser-side runtime for the Phase 5B Global Normalized Residual LSTM + Random Forest (V4).
+ * Matches backend/train_v4.py math (float32 log1p z-score normalization + seasonal sin/cos DOY).
+ */
+export function createV4BrowserPredictor(v4Weights, rfBuffer) {
+  const units = v4Weights.units;
+  const inDim = v4Weights.in_dim || 4;
+  const ctxDim = v4Weights.ctx_dim || 3;
+  const denseUnits = v4Weights.dense_units || 32;
+  const gateWidth = 4 * units;
+
+  const lk = new Float32Array(v4Weights.lk);
+  const lrk = new Float32Array(v4Weights.lrk);
+  const lb = new Float32Array(v4Weights.lb);
+  const d1k = new Float32Array(v4Weights.d1k);
+  const d1b = new Float32Array(v4Weights.d1b);
+  const d2k = new Float32Array(v4Weights.d2k);
+  const d2b = new Float32Array(v4Weights.d2b);
+
+  const rf = parseRfBinary(rfBuffer);
+  const h = new Float32Array(units);
+  const c = new Float32Array(units);
+  const gates = new Float32Array(gateWidth);
+  const xStep = new Float32Array(inDim);
+  const cat = new Float32Array(units + ctxDim);
+  const d1 = new Float32Array(denseUnits);
+  const featVec = new Float32Array(10);
+
+  function predict({ rain14, discharge14, windowDates, targetDate, muLog, sigmaLog, thresholdP95 }) {
+    h.fill(0);
+    c.fill(0);
+
+    let zLast = 0;
+    for (let t = 0; t < WINDOW; t++) {
+      const doyT = dayOfYearUtc(windowDates[t]);
+      const angle = (2.0 * Math.PI * doyT) / 365.25;
+      const r = Math.max(0, rain14[t]);
+      const q = Math.max(0, discharge14[t]);
+      const zVal = Math.max(-6.0, Math.min(6.0, (Math.log1p(q) - muLog) / sigmaLog));
+      zLast = Math.fround(zVal);
+
+      xStep[0] = Math.fround(Math.log1p(r) / 4.0);
+      xStep[1] = zLast;
+      xStep[2] = Math.fround(Math.sin(angle));
+      xStep[3] = Math.fround(Math.cos(angle));
+
+      for (let k = 0; k < gateWidth; k++) {
+        let sum = lb[k];
+        for (let f = 0; f < inDim; f++) {
+          sum += xStep[f] * lk[f * gateWidth + k];
+        }
+        for (let u = 0; u < units; u++) {
+          sum += h[u] * lrk[u * gateWidth + k];
+        }
+        gates[k] = sum;
+      }
+
+      for (let u = 0; u < units; u++) {
+        const ig = sigmoid(gates[u]);
+        const fg = sigmoid(gates[units + u]);
+        const cg = Math.tanh(gates[2 * units + u]);
+        const og = sigmoid(gates[3 * units + u]);
+        const cNew = fg * c[u] + ig * cg;
+        c[u] = cNew;
+        h[u] = og * Math.tanh(cNew);
+      }
+    }
+
+    const doyTarget = dayOfYearUtc(targetDate);
+    const tAngle = (2.0 * Math.PI * doyTarget) / 365.25;
+    const meanR3 = (Math.max(0, rain14[11]) + Math.max(0, rain14[12]) + Math.max(0, rain14[13])) / 3.0;
+    const sinT = Math.fround(Math.sin(tAngle));
+    const cosT = Math.fround(Math.cos(tAngle));
+
+    for (let u = 0; u < units; u++) cat[u] = h[u];
+    cat[units] = Math.fround(Math.log1p(meanR3) / 4.0);
+    cat[units + 1] = sinT;
+    cat[units + 2] = cosT;
+
+    const d1In = units + ctxDim;
+    for (let j = 0; j < denseUnits; j++) {
+      let sum = d1b[j];
+      for (let m = 0; m < d1In; m++) {
+        sum += cat[m] * d1k[m * denseUnits + j];
+      }
+      d1[j] = sum > 0 ? sum : 0;
+    }
+
+    let deltaZ = d2b[0];
+    for (let j = 0; j < denseUnits; j++) {
+      deltaZ += d1[j] * d2k[j];
+    }
+
+    const zHat = Math.max(-6.5, Math.min(6.5, zLast + deltaZ));
+    const predDischarge = Math.max(0.0, Math.expm1(zHat * sigmaLog + muLog));
+
+    let r3 = 0, r7 = 0, r14s = 0;
+    for (let t = 0; t < WINDOW; t++) {
+      const rv = Math.max(0, rain14[t]);
+      r14s += rv;
+      if (t >= WINDOW - 7) r7 += rv;
+      if (t >= WINDOW - 3) r3 += rv;
+    }
+    const qLast = Math.max(0, discharge14[WINDOW - 1]);
+    const qMinus4 = Math.max(0, discharge14[WINDOW - 4]);
+    const zPred = (Math.log1p(predDischarge) - muLog) / sigmaLog;
+
+    featVec[0] = Math.fround(Math.log1p(r3));
+    featVec[1] = Math.fround(Math.log1p(r7));
+    featVec[2] = Math.fround(Math.log1p(r14s));
+    featVec[3] = Math.fround(Math.min(8.0, qLast / thresholdP95));
+    featVec[4] = Math.fround(Math.max(-5.0, Math.min(5.0, (qLast - qMinus4) / thresholdP95)));
+    featVec[5] = Math.fround(Math.min(8.0, predDischarge / thresholdP95));
+    featVec[6] = zLast;
+    featVec[7] = Math.fround(zPred - zLast);
+    featVec[8] = sinT;
+    featVec[9] = cosT;
+
+    let p0 = 0, p1 = 0, p2 = 0;
+    const { nTrees, nClasses, treeOffsets, thresholds, probs, left, right, feature } = rf;
+    for (let t = 0; t < nTrees; t++) {
+      const base = treeOffsets[t];
+      let node = 0;
+      while (true) {
+        const fIdx = feature[base + node];
+        if (fIdx < 0) break;
+        node = featVec[fIdx] <= thresholds[base + node] ? left[base + node] : right[base + node];
+      }
+      const pBase = (base + node) * nClasses;
+      p0 += probs[pBase];
+      p1 += probs[pBase + 1];
+      p2 += probs[pBase + 2];
+    }
+
+    const probsOut = [p0 / nTrees, p1 / nTrees, p2 / nTrees];
+    let bestIdx = 0;
+    if (probsOut[1] > probsOut[bestIdx]) bestIdx = 1;
+    if (probsOut[2] > probsOut[bestIdx]) bestIdx = 2;
+
+    return {
+      predictedDischarge: predDischarge,
+      deltaZ,
+      riskLevel: CLASSES[bestIdx],
+      riskIndex: bestIdx,
+      probability: probsOut[2],
+      classProbabilities: probsOut,
+    };
+  }
+
+  return { predict };
+}
