@@ -21,4 +21,4 @@ celerybeat-schedule*
 backend/ml_candidates/
 
 # Local report screenshots
-screenshots/
+/screenshots/

@@ -116,7 +116,7 @@ python3 backend/train_v4.py
 
 ## GitHub Pages Deployment
 
-The repository deploys automatically via [deploy-pages.yml](file:///home/nikhil/DelugeCorp-live/.github/workflows/deploy-pages.yml) on every push to `main`:
+The repository deploys automatically via [deploy-pages.yml](.github/workflows/deploy-pages.yml) on every push to `main`:
 1. Installs Node dependencies (`npm ci`) and builds static assets with `base: "/DelugeCorp/"` (`npm run build`).
 2. Validates exported V2 and V4 model weights, binary Random Forest trees, evaluation JSONs, and `/DelugeCorp/` asset references.
 3. Publishes `dist/` directly to GitHub Pages via `actions/deploy-pages@v4`.
@@ -130,5 +130,5 @@ The repository deploys automatically via [deploy-pages.yml](file:///home/nikhil/
 
 ## Credits & License
 
-- Adapted from [FloodWatch-AI](https://github.com/anurag-2705/FloodWatch-AI) by Anurag Bhardwaj (MIT License retained in [LICENSE](file:///home/nikhil/DelugeCorp-live/LICENSE)).
+- Adapted from [FloodWatch-AI](https://github.com/anurag-2705/FloodWatch-AI) by Anurag Bhardwaj (MIT License retained in [LICENSE](LICENSE)).
 - Data courtesy of NASA EOSDIS GIBS, Open-Meteo (ECMWF ERA5 & Copernicus GloFAS v4), OpenStreetMap contributors, and Natural Earth.
