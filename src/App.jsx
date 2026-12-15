@@ -4,7 +4,10 @@ import { useEffect, useState } from "react";
 import { MapContainer, TileLayer, CircleMarker, Popup } from "react-leaflet";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ReferenceLine, ResponsiveContainer, Legend } from "recharts";
 
-const API = (import.meta.env.VITE_API || "http://127.0.0.1:8000/api").replace(/\/+$/, "");
+const API = (
+  import.meta.env.VITE_API ||
+  (import.meta.env.PROD ? "/api" : "http://127.0.0.1:8000/api")
+).replace(/\/+$/, "");
 const COLOR = { LOW: "#3fb27f", MEDIUM: "#e8b73a", HIGH: "#e5484d" };
 const get = (p) => fetch(API + p).then((r) => r.json());
 const post = (p, b) => fetch(API + p, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) });

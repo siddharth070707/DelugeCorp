@@ -1,11 +1,14 @@
 import csv
 import json
 import math
-from datetime import date
+import os
+from datetime import date, timedelta
 from functools import lru_cache
 from pathlib import Path
+from types import SimpleNamespace
 import numpy as np
 from django.conf import settings
+from django.http import Http404
 from django.shortcuts import get_object_or_404
 from rest_framework import generics, viewsets
 from rest_framework.decorators import api_view
@@ -15,28 +18,166 @@ from .models import Alert, Station
 from .serializers import AlertSerializer, PredictionSerializer, ReadingSerializer, StationSerializer
 
 
+def _use_readonly_store():
+    return os.environ.get("DJANGO_READ_ONLY") == "1" or os.environ.get("VERCEL") == "1"
+
+
+@lru_cache(maxsize=6)
+def _series(name):
+    base = Path(settings.BASE_DIR)
+    stations = json.loads((base / "stations.json").read_text())
+    slug = next(x["slug"] for x in stations if x["name"] == name)
+
+    dates, rain_vals, dis_vals = [], [], []
+    with open(base / "data" / f"{slug}.csv", newline="") as f:
+        for row in csv.DictReader(f):
+            dates.append(row["date"])
+            rain_vals.append(float(row["rain"]))
+            dis_vals.append(float(row["discharge"]))
+
+    return {
+        "dates": tuple(dates),
+        "index": {d: idx for idx, d in enumerate(dates)},
+        "rain": np.asarray(rain_vals, dtype=np.float32),
+        "discharge": np.asarray(dis_vals, dtype=np.float32),
+    }
+
+
+@lru_cache(maxsize=1)
+def _readonly_catalog():
+    """Build station, trailing-60 reading, and latest prediction payloads from read-only CSVs/models."""
+    base = Path(settings.BASE_DIR)
+    stations_meta = json.loads((base / "stations.json").read_text())
+    thresholds = json.loads((base / "ml_models" / "thresholds.json").read_text())
+
+    series_list, rain_seqs, dis_seqs, fut_rains, thrs = [], [], [], [], []
+    for st_meta in stations_meta:
+        s = _series(st_meta["name"])
+        thr = float(thresholds[st_meta["slug"]])
+        r_tail = s["rain"][-ml.WINDOW :]
+        d_tail = s["discharge"][-ml.WINDOW :]
+        series_list.append(s)
+        rain_seqs.append(r_tail)
+        dis_seqs.append(d_tail)
+        fut_rains.append([float(r_tail[-1])] * ml.HORIZON)
+        thrs.append(thr)
+
+    preds = []
+    for r_seq, d_seq, thr, fut in zip(rain_seqs, dis_seqs, thrs, fut_rains):
+        preds.append(ml.predict(r_seq, d_seq, thr, fut))
+
+    by_id = {}
+    ordered = []
+    for idx, (st_meta, s, thr, fut, (q, risk, prob)) in enumerate(
+        zip(stations_meta, series_list, thrs, fut_rains, preds), start=1
+    ):
+        dates, rain, dis = s["dates"], s["rain"], s["discharge"]
+        tail_start = max(0, len(dates) - 60)
+        readings = [
+            {
+                "id": k + 1,
+                "date": dates[k],
+                "rainfall": float(rain[k]),
+                "discharge": float(dis[k]),
+            }
+            for k in range(tail_start, len(dates))
+        ]
+        forecast_date = (date.fromisoformat(dates[-1]) + timedelta(days=ml.HORIZON)).isoformat()
+        latest_pred = {
+            "id": idx,
+            "created_at": f"{dates[-1]}T00:00:00Z",
+            "forecast_time": forecast_date,
+            "predicted_discharge": q,
+            "risk_level": risk,
+            "probability": prob,
+            "model_version": ml.VERSION,
+            "forecast_rain_mm": float(sum(fut)),
+            "station": idx,
+        }
+        station_dict = {
+            "id": idx,
+            "name": st_meta["name"],
+            "river": st_meta["river"],
+            "lat": st_meta["lat"],
+            "lon": st_meta["lon"],
+            "danger_level": thr,
+            "latest": latest_pred,
+        }
+        by_id[idx] = {
+            "station": station_dict,
+            "readings": readings,
+            "predictions": [latest_pred],
+        }
+        ordered.append(station_dict)
+
+    return {"ordered": ordered, "by_id": by_id}
+
+
+def _get_station_or_404(pk):
+    if _use_readonly_store():
+        entry = _readonly_catalog()["by_id"].get(int(pk))
+        if not entry:
+            raise Http404("Station not found.")
+        st = entry["station"]
+        return SimpleNamespace(id=st["id"], name=st["name"], danger_level=st["danger_level"])
+    return get_object_or_404(Station, pk=pk)
+
+
 class StationViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Station.objects.all()
     serializer_class = StationSerializer
+
+    def list(self, request, *args, **kwargs):
+        if _use_readonly_store():
+            return Response(_readonly_catalog()["ordered"])
+        return super().list(request, *args, **kwargs)
+
+    def retrieve(self, request, pk=None, *args, **kwargs):
+        if _use_readonly_store():
+            try:
+                entry = _readonly_catalog()["by_id"].get(int(pk))
+            except (TypeError, ValueError):
+                entry = None
+            if not entry:
+                raise Http404("Station not found.")
+            return Response(entry["station"])
+        return super().retrieve(request, pk=pk, *args, **kwargs)
 
 
 class AlertList(generics.ListAPIView):
     queryset = Alert.objects.all()[:50]
     serializer_class = AlertSerializer
 
+    def list(self, request, *args, **kwargs):
+        if _use_readonly_store():
+            return Response([])
+        return super().list(request, *args, **kwargs)
+
 
 @api_view(["GET"])
 def health(request):
+    if _use_readonly_store():
+        station_count = len(_readonly_catalog()["ordered"])
+        storage = "read-only"
+    else:
+        station_count = Station.objects.count()
+        storage = "sqlite"
     return Response({
         "status": "ok",
         "model_version": ml.VERSION,
-        "stations": Station.objects.count(),
+        "stations": station_count,
+        "storage": storage,
         "mode": "academic-historical-prototype",
     })
 
 
 @api_view(["GET"])
 def forecast(request, pk):
+    if _use_readonly_store():
+        entry = _readonly_catalog()["by_id"].get(int(pk))
+        if not entry:
+            raise Http404("Station not found.")
+        return Response(entry)
     st = get_object_or_404(Station, pk=pk)
     return Response({
         "station": StationSerializer(st).data,
@@ -75,28 +216,6 @@ def what_if(request):
     return Response({"predicted_discharge": round(out), "risk_level": risk, "probability": round(p, 3)})
 
 
-# ---------------- Replay: re-run the model on real past dates ----------------
-@lru_cache(maxsize=6)
-def _series(name):
-    base = Path(settings.BASE_DIR)
-    stations = json.loads((base / "stations.json").read_text())
-    slug = next(x["slug"] for x in stations if x["name"] == name)
-
-    dates, rain_vals, dis_vals = [], [], []
-    with open(base / "data" / f"{slug}.csv", newline="") as f:
-        for row in csv.DictReader(f):
-            dates.append(row["date"])
-            rain_vals.append(float(row["rain"]))
-            dis_vals.append(float(row["discharge"]))
-
-    return {
-        "dates": tuple(dates),
-        "index": {d: idx for idx, d in enumerate(dates)},
-        "rain": np.asarray(rain_vals, dtype=np.float32),
-        "discharge": np.asarray(dis_vals, dtype=np.float32),
-    }
-
-
 def _label(ratio):
     return "HIGH" if ratio >= ml.HIGH_AT else "MEDIUM" if ratio >= ml.MEDIUM_AT else "LOW"
 
@@ -122,7 +241,7 @@ def _replay_payload(st, s, i, pred_tuple):
 
 @api_view(["GET"])
 def replay(request, pk):
-    st = get_object_or_404(Station, pk=pk)
+    st = _get_station_or_404(pk)
     s = _series(st.name)
     date_str = str(request.query_params.get("date", "")).strip()
     try:
@@ -145,7 +264,7 @@ def replay(request, pk):
 @api_view(["GET"])
 def replay_events(request, pk):
     """Biggest past flood peaks (discharge >= threshold) with the forecast the model would have issued 3 days before."""
-    st = get_object_or_404(Station, pk=pk)
+    st = _get_station_or_404(pk)
     s = _series(st.name)
     dates, rain, dis = s["dates"], s["rain"], s["discharge"]
 
