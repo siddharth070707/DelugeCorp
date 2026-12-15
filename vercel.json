@@ -11,7 +11,7 @@
   "functions": {
     "api/**/*.py": {
       "maxDuration": 30,
-      "excludeFiles": "{.git/**,**/.git/**,node_modules/**,**/node_modules/**,dist/**,src/**,public/**,reports/**,backend/ml_candidates/**,**/ml_candidates/**,**/tests/**,**/test/**,**/__tests__/**,**/testing/**,**/doc/**,**/docs/**,**/examples/**,**/datasets/**,**/locale/**,**/__pycache__/**,**/*.pyc,**/*.pyo,**/*.pyi,**/django/contrib/admin/**,**/django/contrib/admindocs/**,**/django/contrib/gis/**,**/django/contrib/sitemaps/**,**/django/contrib/flatpages/**,**/django/contrib/redirects/**,**/django/contrib/syndication/**,backend/train*.py,backend/evaluate*.py,backend/download_data.py,backend/verify_runtime.py,backend/requirements*.txt,backend/Dockerfile,backend/.dockerignore,backend/config/celery.py,backend/flood/tasks.py,*.sh,*.md,LICENSE,docker-compose.yml,package*.json,vite.config.js,index.html,.env*}"
+      "excludeFiles": "{node_modules,dist,src,public,reports,.git,backend/ml_candidates}/**,**/{tests,test,docs,examples,__pycache__,locale}/**,**/*.pyc"
     }
   },
   "rewrites": [
@@ -28,9 +28,18 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
       ]
     }
   ]
